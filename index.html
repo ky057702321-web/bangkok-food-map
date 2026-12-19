@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>バンコク旅行 2026</title>
-<meta name="claude:search" content="男3人のバンコク旅行（12/29〜1/2）を一括管理するページ。出発日の予定と次にやること、フライト、検索とお気に入りができるご飯屋リスト（高級・中堅・低単価、店の雰囲気つき）、観光地や空港へのGoogleマップ道案内、年越し会場の候補、準備リスト、バーツと円の換算、宿へのナビをタブで使える。旅のしおり、トラベルアプリ風。">
+<meta name="claude:search" content="男3人のバンコク旅行（12/29〜1/2）を一括管理するページ。やることリストと出発日の予定、フライト、検索とお気に入りができるご飯屋リスト（高級・中堅・低単価、店の雰囲気つき）、観光地や空港へのGoogleマップ道案内、年越し会場の候補、準備リスト、バーツと円の換算、宿へのナビをタブで使える。旅のしおり、トラベルアプリ風。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -95,8 +95,6 @@ details.day.past{opacity:.6}
 .prog i{display:block;height:100%;background:var(--ok)}
 </style>
 <section data-tab="plan">
-  <div class="count" id="count"></div>
-  <div class="now" id="now"></div>
   <h2 class="sec-h">やることリスト</h2>
   <div class="card">
     <div class="sub" id="todoTxt"></div><div class="prog"><i id="todoBar"></i></div>
@@ -292,16 +290,8 @@ let nx=null;
 if(di>=0){const cur=now.getHours()*60+now.getMinutes();
   for(let d=di;d<DAYS.length&&!nx;d++)for(let i=0;i<DAYS[d].items.length;i++){const m=mins(DAYS[d].items[i][0]);if(d>di||m===null||m>=cur){nx=[d,i];break}}}
 else if(today<new Date(2026,11,29))nx=[0,0];
-const dleft=Math.round((new Date(2026,11,29)-today)/864e5);
-const tday=Math.round((today-new Date(2026,11,29))/864e5)+1;
-$("count").innerHTML=dleft>0?`<b>${dleft}</b><span>日後に出発（12/29）</span>`:tday>=1&&tday<=5?`<b>${tday}</b><span>日目</span>`:"";
-if(nx){const d=DAYS[nx[0]],it=d.items[nx[1]];$("now").innerHTML=`<div class="lab">次の予定</div><div class="big">${esc(d.d)}（${esc(d.w)}）${esc(it[0])}　${esc(it[1])}</div>${it[2]?`<div class="meta">${esc(it[2])}</div>`:""}`}
-else if(now<new Date(2027,0,2,9,45))$("now").innerHTML=`<div class="lab">帰りの便</div><div class="big">1/2（土）01:40　XJ602 ドンムアン発</div><div class="meta">1/1 22:40までに空港へ（遅くとも23:10）</div>`;
-else $("now").innerHTML=`<div class="lab">おつかれさまでした</div><div class="big">旅行は終了しました</div>`;
-if(dleft>0&&dleft<=9)$("now").innerHTML+=`<div class="meta" style="margin-top:8px;color:var(--acc);font-weight:700">TDAC（タイ入国カード）は12/26〜12/29に3人とも提出</div>`;
-
 $("days").innerHTML=DAYS.map((d,k)=>{const past=di>=0?k<di:today>new Date(2027,0,2);const open=di>=0?k===di:k===0&&!past;
-  return `<details class="day${past?" past":""}"${open?" open":""}><summary><h3>${esc(d.d)}（${esc(d.w)}）</h3><span class="tt">${esc(d.title)}</span>${k===di?`<span class="today">今日</span>`:""}</summary><ul class="tl">${d.items.map(([t,x,n],i)=>`<li${nx&&nx[0]===k&&nx[1]===i?' class="nx"':""}><div class="t">${esc(t)}</div><div>${esc(x)}${n?`<span class="n">${esc(n)}</span>`:""}</div></li>`).join("")}</ul></details>`}).join("");
+  return `<details class="day${past?" past":""}"${open?" open":""}><summary><h3>${esc(d.d)}（${esc(d.w)}）</h3><span class="tt">${esc(d.title)}</span>${k===di?`<span class="today">今日</span>`:""}</summary><ul class="tl">${d.items.map(([t,x,n],i)=>`<li><div class="t">${esc(t)}</div><div>${esc(x)}${n?`<span class="n">${esc(n)}</span>`:""}</div></li>`).join("")}</ul></details>`}).join("");
 
 let done=store.get("bkk-todo-v1",null);if(!done){done={};TODO.forEach(([t,,d])=>{if(d)done[t]=1})}
 function todo(){const n=TODO.filter(([t])=>done[t]).length;$("todoTxt").textContent=`${TODO.length}件中 ${n}件 完了`;$("todoBar").style.width=(n/TODO.length*100)+"%";
