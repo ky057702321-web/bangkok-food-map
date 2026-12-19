@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>バンコク旅行 2026</title>
-<meta name="claude:search" content="男3人のバンコク旅行（12/29〜1/2）を一括管理する、白ベースの旅行アプリ風ページ。出発日の予定、搭乗券風のフライト情報、検索とお気に入りができるご飯屋リスト（高級・中堅・低単価、店の雰囲気つき）、観光地や空港へのGoogleマップ道案内、年越し会場の候補、やることリストと準備、バーツと円の換算をタブで使える。旅のしおり。">
+<meta name="claude:search" content="男3人のバンコク旅行（12/29〜1/2）を一括管理する、白ベースの旅行アプリ風ページ。ローダーと大きな見出しのアニメーション、等角のスーツケースのイラスト、弧を描くダイヤルで各ページへ進むメニュー、出発日の予定、搭乗券風のフライト情報、検索とお気に入りができるご飯屋リスト（高級・中堅・低単価、店の雰囲気つき）、観光地や空港へのGoogleマップ道案内、年越し会場の候補、やることリストと準備、バーツと円の換算をタブで使える。旅のしおり。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#121212);--sf:light-dark(#f7f7f7,#1c1c1e);--card:light-dark(#ffffff,#1c1c1e);--ink:light-dark(#222222,#f2f2f2);--sub:light-dark(#6a6a6a,#a3a3a3);--line:light-dark(#ebebeb,#2c2c2e);--acc:light-dark(#d6334a,#ff6b7f);--ok:light-dark(#008a05,#4cd964);--sh:light-dark(0 6px 20px rgba(0,0,0,.08),0 0 0 1px #2c2c2e);--hi:#5b1a24;--mid:#d6334a;--lo:#c26a00}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -29,7 +29,172 @@ button,input,select{font:inherit;color:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
-<body>
+<body class="home">
+<style>
+/* ===== home ===== */
+:root{--pk:#fbe5e1;--or:#ff4f1f;--ink2:#151515}
+body.home{background:var(--pk);color:var(--ink2);padding-bottom:0}
+body.home header.dh,body.home nav.tabs,body.home main.wrap{display:none}
+body:not(.home) #home{display:none}
+#home{overflow-x:clip}html{overflow-x:clip}
+@media(max-width:430px){header.dh .ttl span{display:none}}
+.tw{position:relative;display:inline-block}
+.disp{font-family:"Anton","Noto Sans JP",sans-serif;font-weight:400;letter-spacing:.01em;text-transform:uppercase}
+.hb{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:16px max(20px,4vw);color:#fff;mix-blend-mode:difference;pointer-events:none}
+.hb a{pointer-events:auto;color:#fff;text-decoration:none}
+.hb .logo{font-size:24px}
+.hb .br{font:600 12px/1 "Inter",sans-serif;letter-spacing:.12em;text-transform:uppercase;border:1px solid #fff;padding:12px 14px}
+
+/* loader */
+#ld{position:fixed;inset:0;z-index:50;background:var(--pk);display:grid;place-items:center;transition:transform .8s cubic-bezier(.77,0,.18,1)}
+#ld svg{width:min(70vw,360px);overflow:visible}
+#ld path{fill:none;stroke:var(--or);stroke-width:7;stroke-linecap:round;stroke-dasharray:1000;stroke-dashoffset:1000;animation:draw 1.3s cubic-bezier(.6,0,.2,1) forwards}
+#ld .pl{opacity:0;animation:pop .35s 1.15s cubic-bezier(.3,1.6,.5,1) forwards;transform-origin:center;transform-box:fill-box}
+#ld.out{transform:translateY(-100%)}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes pop{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:scale(1)}}
+
+/* FV */
+.fv{position:relative;height:100svh;min-height:560px;display:grid;place-items:center;overflow:hidden}
+.fv .obj{width:min(92vw,620px);margin-top:4svh;will-change:transform}
+.fv .obj .float{animation:fl 4s ease-in-out infinite}
+.fv .obj .shd{animation:sh 4s ease-in-out infinite;transform-origin:260px 330px}
+@keyframes fl{50%{transform:translateY(-10px)}}
+@keyframes sh{50%{transform:scale(.94);opacity:.7}}
+.fv .cue{position:absolute;right:max(20px,4vw);bottom:22px;font:600 12px/1 "Inter",sans-serif;letter-spacing:.14em;text-transform:uppercase;display:flex;align-items:center;gap:8px}
+.fv .cue i{width:8px;height:8px;background:var(--ink2);display:block;animation:blink 1.2s steps(2) infinite}
+.fv .cap{position:absolute;left:max(20px,4vw);bottom:22px;font:500 12px/1.5 "Inter","Noto Sans JP",sans-serif;letter-spacing:.06em;color:#6b4a45}
+@keyframes blink{50%{opacity:0}}
+
+/* title */
+.ti{position:relative;padding:10svh max(20px,4vw) 12svh;overflow:hidden;text-align:center}
+.ti .k{font:600 12px/1 "Inter","Noto Sans JP",sans-serif;letter-spacing:.14em;color:#6b4a45}
+.ti h1{font-size:clamp(78px,24vw,220px);line-height:.9;color:var(--or);margin:14px 0 0;position:relative;z-index:2}
+.ti h1 .l{display:inline-block;overflow:hidden;vertical-align:top}
+.ti h1 .l span{display:inline-block;transform:translateY(105%);transition:transform .9s cubic-bezier(.2,.9,.1,1)}
+.ti.in h1 .l span{transform:none}
+.ti .dates{font-size:clamp(30px,8vw,64px);margin-top:6px;color:var(--ink2)}
+.ti p{max-width:30em;margin:22px auto 0;font-size:16px;line-height:1.8;position:relative;z-index:2}
+.ti .links{margin-top:18px;display:flex;justify-content:center;gap:18px;flex-wrap:wrap;position:relative;z-index:2}
+.ti .links a{font:600 13px/1 "Inter","Noto Sans JP",sans-serif;letter-spacing:.1em;text-decoration:none;color:var(--ink2);padding:10px 2px}
+.pill{position:absolute;z-index:3;background:var(--ink2);color:#fff;font:500 13px/1 "Inter","Noto Sans JP",sans-serif;padding:10px 16px;border-radius:999px;white-space:nowrap;transform:scale(0) rotate(var(--r));transition:transform .6s cubic-bezier(.3,1.7,.5,1)}
+.ti.in .pill{transform:scale(1) rotate(var(--r))}
+.loop{position:absolute;z-index:1;width:46vw;max-width:340px;pointer-events:none}
+.loop path{fill:none;stroke:var(--or);stroke-width:22;stroke-linecap:round;stroke-dasharray:1400;stroke-dashoffset:1400;transition:stroke-dashoffset 2s cubic-bezier(.5,0,.2,1)}
+.ti.in .loop path{stroke-dashoffset:0}
+.mq{background:var(--ink2);color:#fff;transform:rotate(-3deg);margin:0 -10px;overflow:hidden;white-space:nowrap;padding:14px 0}
+.mq div{display:inline-block;font-size:26px;animation:mq 22s linear infinite}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* dial */
+.dial{position:relative;height:calc(var(--n) * 100svh)}
+.dial .st{position:sticky;top:0;height:100svh;overflow:hidden;color:#fff;background:#111}
+.bgs .bg{position:absolute;inset:0;opacity:0;transform:scale(1.08);transition:opacity .7s ease,transform 1.4s cubic-bezier(.2,.8,.2,1)}
+.bgs .bg.on{opacity:1;transform:none}
+.bgs .bg svg{width:100%;height:100%;display:block}
+.shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.42),rgba(0,0,0,.08) 60%,transparent),linear-gradient(0deg,rgba(0,0,0,.45),transparent 45%)}
+.arc{position:absolute;inset:0;pointer-events:none}
+.arc svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.arc circle.ring{fill:none;stroke:rgba(255,255,255,.85);stroke-width:1.5}
+.lab{position:absolute;left:0;top:0;pointer-events:auto;cursor:pointer;background:none;border:0;color:#fff;font:700 14px/1.2 "Inter","Noto Sans JP",sans-serif;padding:8px 0 8px 18px;white-space:nowrap;text-shadow:0 1px 8px rgba(0,0,0,.35)}
+.dot{position:absolute;left:0;top:0;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#fff}
+.cur{position:absolute;left:0;top:0;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:1.5px solid #fff}
+.cur::after{content:"";position:absolute;inset:12px;border-radius:50%;background:#fff}
+.big{position:absolute;top:50%;transform:translateY(-50%);right:20px}
+.big h2{font-size:clamp(40px,11vw,92px);line-height:.95;margin:0;text-shadow:0 2px 18px rgba(0,0,0,.25)}
+.big h2 .l{display:inline-block;overflow:hidden;vertical-align:top}
+.big h2 .l span{display:inline-block;animation:up .7s cubic-bezier(.2,.9,.1,1) both;animation-delay:calc(var(--i) * 35ms)}
+.big .jp{font:700 16px/1 "Noto Sans JP",sans-serif;letter-spacing:.2em;margin-top:10px;animation:fade .6s .2s both}
+@keyframes up{from{transform:translateY(105%)}to{transform:none}}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.desc{position:absolute;right:max(20px,4vw);bottom:calc(40px + env(safe-area-inset-bottom,0px));width:min(62%,380px);font:500 13px/1.9 "Noto Sans JP",sans-serif;letter-spacing:.08em;text-shadow:0 1px 6px rgba(0,0,0,.4);animation:fade .6s .25s both}
+.desc .open{display:inline-flex;margin-top:12px;color:#fff;text-decoration:none;font:600 13px/1 "Inter","Noto Sans JP",sans-serif;letter-spacing:.12em;border:1px solid #fff;padding:12px 16px;background:rgba(0,0,0,.12)}
+.desc .open:hover{background:#fff;color:#111}
+.cnt2{position:absolute;left:max(20px,4vw);bottom:calc(40px + env(safe-area-inset-bottom,0px));font:600 12px/1 "Inter",sans-serif;letter-spacing:.14em}
+.steam path{animation:steam 3s ease-in-out infinite}
+@keyframes steam{50%{transform:translateY(-14px);opacity:.4}}
+.fw{animation:fw 2.6s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes fw{0%{transform:scale(.2);opacity:0}25%{opacity:1}100%{transform:scale(1.15);opacity:0}}
+.foot{background:var(--pk);text-align:center;padding:60px 20px 50px;font:500 13px/1.8 "Inter","Noto Sans JP",sans-serif;color:#6b4a45}
+.foot b{display:block;font-size:64px;line-height:1;color:var(--or);margin-bottom:10px}
+
+/* curtain */
+#cur{position:fixed;inset:0;z-index:60;pointer-events:none;clip-path:circle(0% at var(--x,50%) var(--y,50%));background:var(--or)}
+#cur.go{transition:clip-path .55s cubic-bezier(.7,0,.3,1);clip-path:circle(150% at var(--x,50%) var(--y,50%))}
+#cur.up{transition:transform .55s cubic-bezier(.7,0,.3,1);transform:translateY(-100%);clip-path:circle(150% at 50% 50%)}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+header.dh .back{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);text-decoration:none;margin-right:2px}
+header.dh .back svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (prefers-reduced-motion:reduce){.ti h1 .l span,.pill{transform:none!important}.loop path{stroke-dashoffset:0!important}.bgs .bg{transform:none!important}.rv{opacity:1;transform:none}}
+</style>
+
+<div id="ld" aria-hidden="true"><svg viewBox="0 0 360 160"><path d="M10 130 C 60 130 70 40 130 40 C 190 40 160 120 210 110 C 260 100 250 30 330 28"/><g class="pl" transform="translate(330 28)"><path d="M-14 6 L16 -2 L13 -6 L4 -4 L-4 -14 L-9 -14 L-5 -3 L-12 -1 L-16 -5 L-19 -5 L-16 3 Z" style="fill:#151515;stroke:none;animation:none;stroke-dasharray:0"/></g></svg></div>
+<div id="cur" aria-hidden="true"></div>
+
+<div id="home">
+  <div class="hb"><a class="logo disp" href="#home">BKK ’26</a><a class="br" href="#plan">( しおりを開く )</a></div>
+
+  <section class="fv" aria-label="バンコク旅行">
+    <svg class="obj" id="obj" viewBox="0 0 520 420" role="img" aria-label="BKKのステッカーを貼ったオレンジのスーツケースと、パスポートと搭乗券">
+      <g class="shd"><polygon points="196,355 260,392 394,315 440,342 330,405 238,405" fill="#2a1712" opacity=".16"/></g>
+      <!-- passport -->
+      <g><polygon points="118,368 170,338 112,304 60,334" fill="#8e1d1d"/><polygon points="118,368 170,338 170,343 118,373" fill="#5f1111"/><polygon points="60,334 118,368 118,373 60,339" fill="#6e1515"/><ellipse cx="115" cy="336" rx="15" ry="9" fill="none" stroke="#e7b75c" stroke-width="2.4"/><path d="M98 348 l30 -17" stroke="#e7b75c" stroke-width="2"/></g>
+      <!-- boarding pass -->
+      <g><polygon points="372,392 466,338 430,317 336,371" fill="#fffaf5"/><polygon points="372,392 466,338 466,341 372,395" fill="#d8cfc7"/><path d="M394 380 l-36 -21" stroke="#ff4f1f" stroke-width="2.2" stroke-dasharray="4 4"/><path d="M405 358 l34 -20M412 363 l22 -13" stroke="#151515" stroke-width="3" stroke-linecap="round"/></g>
+      <g class="float">
+        <!-- suitcase: right face, left face, top -->
+        <polygon points="250,350 372,280 372,96 250,166" fill="#ff4f1f"/>
+        <polygon points="250,350 194,318 194,134 250,166" fill="#d83a0d"/>
+        <polygon points="250,166 372,96 316,64 194,134" fill="#ff8456"/>
+        <path d="M291 327 V143 M331 304 V120" stroke="#e5420f" stroke-width="5"/>
+        <path d="M250 350 V166" stroke="#f9b398" stroke-width="2"/>
+        <!-- handle -->
+        <path d="M262 133 V110 L302 87 V110" fill="none" stroke="#151515" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+        <!-- stickers -->
+        <g transform="matrix(0.866,-0.5,0,1,262,262)"><rect x="0" y="0" width="62" height="34" rx="5" fill="#fffaf5"/><text x="31" y="25" text-anchor="middle" font-family="Anton,sans-serif" font-size="22" fill="#151515">BKK</text></g>
+        <g transform="matrix(0.866,-0.5,0,1,300,196)"><rect x="0" y="0" width="50" height="24" rx="12" fill="#151515"/><text x="25" y="17" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="12" fill="#fff">NRT→DMK</text></g>
+        <g transform="matrix(0.866,0.5,0,1,204,190)"><circle cx="22" cy="22" r="20" fill="#fbe5e1"/><text x="22" y="29" text-anchor="middle" font-family="Anton,sans-serif" font-size="20" fill="#ff4f1f">26</text></g>
+        <!-- wheels -->
+        <g fill="#151515"><ellipse cx="256" cy="356" rx="8" ry="5"/><ellipse cx="364" cy="290" rx="8" ry="5"/><ellipse cx="200" cy="324" rx="8" ry="5"/></g>
+      </g>
+    </svg>
+    <div class="cap">男3人旅<br>12.29 — 1.02</div>
+    <div class="cue"><i></i>SCROLL TO TAKE OFF</div>
+  </section>
+
+  <section class="ti" id="ti">
+    <svg class="loop" style="left:-22vw;top:6%" viewBox="0 0 300 300"><path d="M300 40 C 120 0 0 100 60 190 C 120 280 260 220 210 140 C 160 60 20 140 -40 280"/></svg>
+    <svg class="loop" style="right:-24vw;bottom:4%" viewBox="0 0 300 300"><path d="M0 260 C 140 300 300 220 250 120 C 210 40 90 70 120 150 C 150 230 290 180 340 20"/></svg>
+    <div class="k">男3人旅・3泊5日</div>
+    <div class="tw">
+      <h1 class="disp" id="ttl">BANGKOK</h1>
+      <div class="dates disp">12.29 — 1.02</div>
+      <span class="pill" style="--r:-8deg;left:-2%;top:46%;transition-delay:.5s">NRT → DMK</span>
+      <span class="pill" style="--r:6deg;right:-2%;top:2%;transition-delay:.65s">サトーン泊</span>
+      <span class="pill" style="--r:-4deg;right:2%;bottom:-14%;transition-delay:.8s">ご飯 29軒</span>
+    </div>
+    <p>12/29の朝に成田を出て、1/2に帰ってくる。旅程、フライト、ご飯、年越しまで、この旅のことは全部ここに。</p>
+    <div class="links"><a href="#plan">( 旅程 )</a><a href="#food">( ご飯 )</a><a href="#nye">( 年越し )</a></div>
+  </section>
+
+  <div class="mq" aria-hidden="true"><div class="disp" id="mq"></div></div>
+  <div style="height:56px;background:var(--pk)"></div>
+
+  <section class="dial" id="dial" aria-label="メニュー">
+    <div class="st" id="st">
+      <div class="bgs" id="bgs"></div>
+      <div class="shade"></div>
+      <div class="arc" id="arc"></div>
+      <div class="big" id="big"></div>
+      <div class="desc" id="desc"></div>
+      <div class="cnt2" id="cnt2"></div>
+    </div>
+  </section>
+
+  <footer class="foot"><b class="disp">สวัสดี</b>よい旅を。<br>BKK ’26 · 12.29 — 1.02</footer>
+</div>
+
 
 <style>
 header{position:sticky;top:0;z-index:6;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:saturate(1.6) blur(14px);-webkit-backdrop-filter:saturate(1.6) blur(14px);border-bottom:1px solid var(--line)}
@@ -46,8 +211,9 @@ header .q svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:
 .conv .eq{text-align:center;padding-bottom:12px;color:var(--sub)}
 .conv p{margin:8px 0 0;font-size:13px;color:var(--sub)}
 </style>
-<header>
+<header class="dh">
   <div class="wrap bar">
+    <a class="back" href="#home" aria-label="トップに戻る"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a>
     <div class="ttl">バンコク<span>12/29 – 1/2</span></div>
     <a class="q" href="https://www.google.com/maps/dir/?api=1&destination=36+Thanon+Naradhiwat+Rajanagarindra+Sathon+Bangkok+10120" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/></svg>宿へ</a>
     <button class="q" id="convBtn" aria-expanded="false" aria-controls="conv"><svg viewBox="0 0 24 24"><path d="M7 7h13l-3-3M17 17H4l3 3"/></svg>฿ ⇄ 円</button>
@@ -394,11 +560,117 @@ function nye(){chips("nchips",NK,nk);$("nye").innerHTML=NYE.filter(x=>nk==="all"
 on("nchips",k=>{nk=k;nye()});nye();
 
 /* tabs */
+/* ===== home: scenes, dial, loader, transitions ===== */
+const SK=(a,b)=>`<defs><linearGradient id="g${a.slice(1)}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="400" height="800" fill="url(#g${a.slice(1)})"/>`;
+const SCENE={
+plan:SK("#ff6a3a","#ffd2a6")+`<circle cx="250" cy="470" r="130" fill="#fff0d9" opacity=".9"/>
+<path d="M-20 700 C 80 600 120 420 230 360 S 380 200 420 120" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="2 14" stroke-linecap="round"/>
+<g transform="translate(330 170) rotate(-32)"><path d="M-26 8 L30 -4 L24 -11 L7 -8 L-8 -26 L-17 -26 L-10 -6 L-22 -3 L-29 -10 L-35 -10 L-30 4 Z" fill="#fff"/></g>
+<g fill="#c4482a"><path d="M0 800 V690 H40 V650 H70 V700 H96 V600 l10 -40 l10 40 V700 H140 V672 H170 V800Z"/><path d="M170 800 V660 l16 -22 l6 -60 l6 60 l16 22 V800Z"/><path d="M222 800 V560 H262 V800Z"/><path d="M270 800 V680 H300 V630 H330 V700 H360 V640 l12 -18 l12 18 V800Z"/></g>
+<g fill="#a8371d"><path d="M0 800 V740 H400 V800Z"/></g>`,
+flight:SK("#4f9fe8","#cde8ff")+`<g fill="#fff" opacity=".95"><ellipse cx="80" cy="640" rx="140" ry="50"/><ellipse cx="300" cy="680" rx="170" ry="60"/><ellipse cx="200" cy="740" rx="260" ry="70"/><ellipse cx="320" cy="250" rx="80" ry="26" opacity=".7"/><ellipse cx="90" cy="180" rx="60" ry="20" opacity=".6"/></g>
+<polygon points="430,330 60,470 70,492 430,420" fill="#eef2f7"/><polygon points="430,420 70,492 82,505 430,440" fill="#b9c4d2"/>
+<rect x="180" y="455" width="70" height="34" rx="17" transform="rotate(-14 215 472)" fill="#d6dde7"/><ellipse cx="180" cy="481" rx="9" ry="16" transform="rotate(-14 180 481)" fill="#7d8796"/>
+<path d="M70 470 L52 432 L64 430 L88 468Z" fill="#ff4f1f"/>`,
+food:SK("#c9301b","#f0703f")+`<g class="steam" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".8"><path d="M150 430 c-20 -30 20 -50 0 -80 s20 -50 0 -80"/><path d="M210 410 c-20 -30 20 -50 0 -80 s20 -50 0 -80" style="animation-delay:.6s"/><path d="M270 430 c-20 -30 20 -50 0 -80 s20 -50 0 -80" style="animation-delay:1.2s"/></g>
+<path d="M40 500 H360 A160 160 0 0 1 40 500Z" fill="#fff4ea"/><path d="M40 500 H360" stroke="#ffd8c2" stroke-width="10"/><path d="M60 520 H340 A140 140 0 0 1 60 520Z" fill="#ffe6d6"/>
+<g fill="none" stroke="#f2b24a" stroke-width="5" stroke-linecap="round"><path d="M90 500 c20 -20 40 20 60 0 s40 20 60 0 s40 20 60 0 s30 20 50 0"/></g>
+<g fill="#2f8f3a"><ellipse cx="150" cy="490" rx="16" ry="8" transform="rotate(-20 150 490)"/><ellipse cx="250" cy="488" rx="16" ry="8" transform="rotate(25 250 488)"/></g>
+<path d="M300 470 q30 -10 40 -40 q4 18 -8 34 q-14 12 -32 6z" fill="#e8231a"/>
+<path d="M120 640 L80 790 M150 640 L170 790" stroke="#3b1d12" stroke-width="7" stroke-linecap="round"/>`,
+map:SK("#2c6a5c","#5aa58f")+`<g stroke="#ffffff" stroke-opacity=".18" stroke-width="2"><path d="M-20 120 L440 40M-20 260 L440 180M-20 400 L440 320M-20 540 L440 460M-20 680 L440 600M60 -10 L140 820M200 -10 L280 820M340 -10 L420 820"/></g>
+<path d="M-20 300 C 120 330 90 480 200 500 S 330 620 260 820" fill="none" stroke="#9ad7ea" stroke-width="44" stroke-linecap="round"/>
+<path d="M120 640 C 160 560 250 520 300 380" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="3 12" stroke-linecap="round"/>
+<g fill="#ff4f1f"><path d="M300 380 c-22 0 -36 -18 -36 -34 a36 36 0 0 1 72 0 c0 16 -14 34 -36 34z" transform="translate(0 -30)"/><path d="M120 640 c-16 0 -26 -13 -26 -25 a26 26 0 0 1 52 0 c0 12 -10 25 -26 25z" transform="translate(0 -22)"/><path d="M90 260 c-14 0 -22 -11 -22 -21 a22 22 0 0 1 44 0 c0 10 -8 21 -22 21z"/></g>
+<g fill="#fff"><circle cx="300" cy="316" r="12"/><circle cx="120" cy="593" r="9"/><circle cx="90" cy="239" r="8"/></g>`,
+nye:SK("#0e1236","#2a2e6d")+`<g fill="none" stroke-width="4" stroke-linecap="round">
+<g class="fw" stroke="#ffb03b"><path d="M120 220 l0 -60M120 220 l42 -42M120 220 l60 0M120 220 l42 42M120 220 l0 60M120 220 l-42 42M120 220 l-60 0M120 220 l-42 -42"/></g>
+<g class="fw" stroke="#ff6b9a" style="animation-delay:.9s"><path d="M290 330 l0 -50M290 330 l35 -35M290 330 l50 0M290 330 l35 35M290 330 l0 50M290 330 l-35 35M290 330 l-50 0M290 330 l-35 -35"/></g>
+<g class="fw" stroke="#ffe27a" style="animation-delay:1.6s"><path d="M220 140 l0 -34M220 140 l24 -24M220 140 l34 0M220 140 l24 24M220 140 l0 34M220 140 l-24 24M220 140 l-34 0M220 140 l-24 -24"/></g></g>
+<g fill="#fff" opacity=".7"><circle cx="40" cy="80" r="2"/><circle cx="350" cy="120" r="1.6"/><circle cx="330" cy="40" r="2"/><circle cx="60" cy="400" r="1.4"/></g>
+<g fill="#070a22"><path d="M0 620 H60 V560 H90 V620 H120 V520 l10 -30 l10 30 V620 H160 V600 l14 -24 l4 -50 l4 50 l14 24 V620 H240 V470 H280 V620 H300 V540 H340 V620 H400 V660 H0Z"/></g>
+<rect y="660" width="400" height="140" fill="#141a4a"/>
+<g stroke="#ffb03b" stroke-width="3" opacity=".5"><path d="M110 690 h30M270 700 h40M200 730 h24M60 760 h30"/></g>`,
+prep:SK("#7a6ee0","#c7c1f6")+`<rect x="90" y="250" width="220" height="300" rx="20" fill="#fffdf8"/><rect x="155" y="232" width="90" height="36" rx="10" fill="#151515"/>
+<g stroke-linecap="round"><rect x="120" y="300" width="26" height="26" rx="7" fill="#151515"/><path d="M126 313 l6 6 l10 -12" stroke="#fff" stroke-width="3.5" fill="none"/><path d="M162 313 H280" stroke="#c7c1f6" stroke-width="8"/>
+<rect x="120" y="360" width="26" height="26" rx="7" fill="#151515"/><path d="M126 373 l6 6 l10 -12" stroke="#fff" stroke-width="3.5" fill="none"/><path d="M162 373 H260" stroke="#c7c1f6" stroke-width="8"/>
+<rect x="120" y="420" width="26" height="26" rx="7" fill="none" stroke="#151515" stroke-width="3"/><path d="M162 433 H285" stroke="#e4e1f9" stroke-width="8"/>
+<rect x="120" y="480" width="26" height="26" rx="7" fill="none" stroke="#151515" stroke-width="3"/><path d="M162 493 H240" stroke="#e4e1f9" stroke-width="8"/></g>
+<g transform="translate(250 560) rotate(8)"><rect width="110" height="150" rx="16" fill="#ff4f1f"/><path d="M30 0 V-24 H80 V0" fill="none" stroke="#151515" stroke-width="8"/><path d="M36 20 V130 M74 20 V130" stroke="#d83a0d" stroke-width="5"/></g>`
+};
+const DIAL=[
+ ["plan","Itinerary","旅程","午前2時のお迎えから、14:40のドンムアン着まで。出発日の流れをひと目で。","#ff6a3a"],
+ ["flight","Flight","フライト","XJ601とXJ602。搭乗券のように便の情報をまとめ、座席と荷物の手続き先もここから。","#4f9fe8"],
+ ["food","Eat","ご飯","地元の人が通う29軒。高級・中堅・低単価、屋台から高級店まで探せる。","#c9301b"],
+ ["map","Map","マップ","宿、空港、寺院、花火のエリアへ。押せばGoogleマップで道案内が始まる。","#2c6a5c"],
+ ["nye","New Year","年越し","12/31の夜。川沿いとルーフトップ、花火を見る会場の候補。","#1b1f52"],
+ ["prep","To-do","やること","出発までのチェックリストと、TDACなどの準備。","#7a6ee0"]
+];
+document.querySelector("#dial").style.setProperty("--n",DIAL.length);
+const split=(s)=>[...s].map((c,i)=>`<span class="l"><span style="--i:${i}">${c===" "?"&nbsp;":c}</span></span>`).join("");
+$("bgs").innerHTML=DIAL.map(([k])=>`<div class="bg"><svg viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${SCENE[k]}</svg></div>`).join("");
+$("arc").innerHTML=`<svg aria-hidden="true"><circle class="ring" id="ring"/></svg><div class="cur" id="curm"></div>`+DIAL.map(([k,en],i)=>`<div class="dot" data-i="${i}"></div><button class="lab" data-i="${i}">${en}</button>`).join("");
+$("mq").textContent="SAWASDEE KRAP • BANGKOK 2026 • 12.29 — 1.02 • ".repeat(6);
+$("ttl").innerHTML=[..."BANGKOK"].map((c,i)=>`<span class="l"><span style="transition-delay:${.1+i*.06}s">${c}</span></span>`).join("");
+
+let act=-1;
+function geo(){const W=innerWidth,H=innerHeight,R=Math.max(H*.62,360),cx=-R+Math.min(78,W*.2),cy=H/2;return{W,H,R,cx,cy}}
+function dial(){
+  const d=$("dial"),top=d.offsetTop,H=innerHeight;
+  const p=Math.max(0,Math.min(DIAL.length-1,(scrollY-top)/H));
+  const g=geo(),step=.36;
+  const ring=$("ring");ring.setAttribute("cx",g.cx);ring.setAttribute("cy",g.cy);ring.setAttribute("r",g.R);
+  const cm=$("curm");cm.style.transform=`translate(${g.cx+g.R}px,${g.cy}px)`;
+  document.querySelectorAll("#arc .lab,#arc .dot").forEach(el=>{const i=+el.dataset.i,t=(i-p)*step,x=g.cx+g.R*Math.cos(t),y=g.cy+g.R*Math.sin(t),a=Math.abs(i-p);
+    if(el.classList.contains("dot")){el.style.transform=`translate(${x}px,${y}px)`;el.style.opacity=a<.35?0:Math.max(0,1-a/3.2)}
+    else{el.style.transform=`translate(${x+4}px,${y}px) translateY(-50%)`;el.style.opacity=a<.6?0:Math.max(0,1-(a-.6)/1.6)}});
+  $("big").style.left=(g.cx+g.R+34)+"px";
+  const i=Math.round(p);
+  if(i!==act){act=i;const[k,en,jp,ds]=DIAL[i];
+    document.querySelectorAll("#bgs .bg").forEach((b,j)=>b.classList.toggle("on",j===i));
+    $("big").innerHTML=`<h2 class="disp">${split(en)}</h2><div class="jp">${jp}</div>`;
+    $("desc").innerHTML=`${ds}<br><a class="open" href="#${k}">( ${jp}を開く )</a>`;
+    $("cnt2").textContent=`${String(i+1).padStart(2,"0")} / ${String(DIAL.length).padStart(2,"0")}`;}
+}
+$("arc").addEventListener("click",e=>{const b=e.target.closest(".lab");if(!b)return;scrollTo({top:$("dial").offsetTop+ +b.dataset.i*innerHeight,behavior:"smooth"})});
+
+/* FV parallax + title reveal */
+function fvScroll(){const y=scrollY,h=innerHeight;if(y<h*1.2)$("obj").style.transform=`translateY(${y*.25}px) rotate(${y*.01}deg) scale(${1-y/h*.12})`}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.25});
+io.observe($("ti"));
+let ticking=false;
+addEventListener("scroll",()=>{if(!document.body.classList.contains("home")||ticking)return;ticking=true;requestAnimationFrame(()=>{fvScroll();dial();ticking=false})},{passive:true});
+addEventListener("resize",()=>{if(document.body.classList.contains("home"))dial()});
+
+/* loader */
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+setTimeout(()=>$("ld").classList.add("out"),RM?0:1700);
+
 const tabs=["plan","flight","food","map","nye","prep"];
-function route(){const h=location.hash.slice(1),k=tabs.includes(h)?h:"plan";
-  document.querySelectorAll("section[data-tab]").forEach(s=>s.classList.toggle("on",s.dataset.tab===k));
-  document.querySelectorAll("nav.tabs a").forEach(a=>{if(a.getAttribute("href")==="#"+k)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
-  scrollTo(0,0)}
+let first=true,lastK=null,px=innerWidth/2,py=innerHeight/2;
+addEventListener("pointerdown",e=>{px=e.clientX;py=e.clientY},true);
+const rvSel=".card,.pass,.shop,.spot,.nye,.prep,.todo li,.tl li,.hero,.callout,.h2";
+const rio=new IntersectionObserver(es=>es.forEach((e,n)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add("in"),n*60);rio.unobserve(e.target)}}),{threshold:.08});
+function show(k){
+  if(k){document.body.classList.remove("home");
+    document.querySelectorAll("section[data-tab]").forEach(s=>s.classList.toggle("on",s.dataset.tab===k));
+    document.querySelectorAll("nav.tabs a").forEach(a=>{if(a.getAttribute("href")==="#"+k)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+    scrollTo(0,0);
+    if(!RM)document.querySelectorAll(`section[data-tab="${k}"] :is(${rvSel})`).forEach(el=>{el.classList.remove("in");el.classList.add("rv");rio.observe(el)});
+    lastK=k;
+  }else{document.body.classList.add("home");
+    const i=DIAL.findIndex(d=>d[0]===lastK);
+    if(i>=0)scrollTo(0,$("dial").offsetTop+i*innerHeight);else if(!first)scrollTo(0,0);
+    act=-1;dial();fvScroll();}
+}
+function route(){
+  const h=location.hash.slice(1),k=tabs.includes(h)?h:null;
+  if(first||RM){show(k);first=false;return}
+  const c=$("cur"),d=DIAL.find(x=>x[0]===k);
+  c.style.background=k?(d?d[4]:"#ff4f1f"):"#fbe5e1";c.style.setProperty("--x",px+"px");c.style.setProperty("--y",py+"px");
+  c.className="";void c.offsetWidth;c.className="go";
+  setTimeout(()=>{show(k);c.className="go up";setTimeout(()=>{c.className=""},600)},560);
+}
 addEventListener("hashchange",route);route();
 addEventListener("claude:export",e=>e.detail.setRows("#shops",S.map(s=>({"価格帯":TIER[s.tier][0],"店名":s.n,"雰囲気":VB[s.vibe][0],"名物":s.dish,"価格":s.price,"営業":s.hours,"Google評価":s.r,"お気に入り":fav[s.n]?"♥":"","地図":gm(s)}))));
 }
