@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>バンコク ローカル飯マップ</title>
+<meta name="claude:search" content="バンコクで地元の人が通う食堂やレストランを、高級・中堅・低単価の3つの価格帯に分けた男3人旅用のご飯リスト。価格帯、時間帯、エリアで絞り込み、各店をGoogleマップで開ける。観光客向けとして外した店の一覧も載せている。グルメガイド、食べ歩きリスト。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#170b0d);--ink:light-dark(#1d1012,#f6ecea);--sub:light-dark(#6d5b5d,#c3adaa);--red:#c8102e;--yel:#f2b705;--line:light-dark(#eadfdd,#3a2528);--card:light-dark(#ffffff,#211215);--tint:light-dark(#fbeef0,#341a1f);--hi:#7a0f22;--mid:#c8102e;--lo:#e08a00}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Dela Gothic One","Zen Kaku Gothic New",sans-serif;font-weight:400;line-height:1.1;margin:0}
+.band{padding-block:clamp(20px,3vw,40px);padding-inline:max(4vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--red);color:#fff}
+header h1{font-size:clamp(30px,6vw,48px)}
+header p{margin:.5em 0 0;max-width:62ch;color:#ffe9ec}
+.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}
+@media(max-width:560px){.tiers{grid-template-columns:minmax(0,1fr)}}
+.tier{display:block;width:100%;text-align:start;border:2px solid rgba(255,255,255,.35);border-radius:16px;padding:14px 16px;background:rgba(0,0,0,.16);color:#fff;cursor:pointer;min-height:44px}
+.tier[aria-pressed=true]{background:#fff;color:#1d1012;border-color:#fff}
+.tier .k{font-family:"Dela Gothic One",sans-serif;font-size:22px;line-height:1.1}
+.tier .y{font-size:15px;margin-top:4px}
+.tier .c{font-size:13px;opacity:.85}
+.allbtn{margin-top:10px;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid rgba(255,255,255,.5);background:transparent;color:#fff;cursor:pointer}
+.allbtn[aria-pressed=true]{background:#fff;color:#1d1012}
+</style>
+<header class="band"><div class="wrap">
+  <h1>バンコク ローカル飯マップ</h1>
+  <p>地元の人が通う店だけを、1人あたりの予算で3つに分けました。観光客向けの店は外しています。</p>
+  <div class="tiers" id="tiers"></div>
+  <button class="allbtn" id="all" aria-pressed="true">すべての価格帯を表示</button>
+</div></header>
+
+<style>
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:24px;align-items:start}
+@media(max-width:900px){.top{grid-template-columns:minmax(0,1fr)}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.chips button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:15px}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.count{font-size:14px;color:var(--sub);margin:6px 0 12px}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:12px;list-style:none;padding:0;margin:0}
+.shop{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column}
+.shop .hd{display:flex;gap:10px;align-items:flex-start}
+.badge{flex:none;border-radius:8px;color:#fff;font-weight:700;font-size:13px;padding:3px 8px;line-height:1.4}
+.shop h3{margin:0;font-size:18px;line-height:1.3}
+.shop .th{font-size:13px;color:var(--sub)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.tags span{font-size:13px;padding:2px 9px;border-radius:999px;background:var(--tint)}
+.tags .warn{background:var(--yel);color:#1d1012}
+.shop p{margin:4px 0;font-size:15px}
+.shop dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;margin:8px 0;font-size:14px}
+.shop dt{color:var(--sub)}
+.shop dd{margin:0}
+.shop a.go{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;background:var(--red);color:#fff;text-decoration:none;font-weight:700;font-size:15px}
+aside.map{position:sticky;top:12px;background:var(--tint);border-radius:16px;padding:18px}
+@media(max-width:900px){aside.map{position:static;order:-1}}
+aside.map h2{font-size:22px;margin-bottom:8px}
+aside.map ol{margin:8px 0;padding-inline-start:1.3em;font-size:15px}
+aside.map li{margin:4px 0}
+aside.map p{font-size:14px;margin:6px 0;color:var(--sub)}
+</style>
+<main class="band"><div class="wrap top">
+  <section aria-label="店のリスト">
+    <div class="chips" id="tchips" role="group" aria-label="時間帯で絞る"></div>
+    <div class="chips" id="achips" role="group" aria-label="エリアで絞る"></div>
+    <p class="count" id="count"></p>
+    <ul class="list" id="list"></ul>
+  </section>
+  <aside class="map">
+    <h2>地図で見るには</h2>
+    <p>このページには地図を表示できないため、全店をGoogleマイマップに入れて見るのがおすすめです（無料）。</p>
+    <ol>
+      <li>チャットで送ったKMLファイルを保存</li>
+      <li>パソコンのブラウザで Googleマイマップ（google.com/mymaps）を開き「新しい地図を作成」</li>
+      <li>「インポート」でKMLを選ぶ</li>
+      <li>「共有」でリンクを作り、LINEのグループに貼る</li>
+    </ol>
+    <p>価格帯ごとに色分けされたピンになり、スマホのGoogleマップアプリでも開けます。各店の「Googleマップで開く」はそのまま道案内に使えます。</p>
+  </aside>
+</div></main>
+
+<style>
+.ng{background:var(--ink);color:var(--bg)}
+.ng h2{font-size:clamp(24px,4vw,34px);margin-bottom:6px}
+.ng p.lead{margin:0 0 16px;opacity:.8}
+.ngl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px;list-style:none;padding:0;margin:0}
+.ngl li{border:1px solid color-mix(in srgb,var(--bg) 35%,transparent);border-radius:12px;padding:12px 14px}
+.ngl b{display:block;font-size:16px}
+.ngl span{font-size:14px;opacity:.85}
+.foot{font-size:13px;color:var(--sub)}
+.foot p{margin:.3em 0;max-width:80ch}
+</style>
+<section class="band ng"><div class="wrap">
+  <h2>観光客向けとして外した店</h2>
+  <p class="lead">口コミに「観光客でいっぱい」などとある店、評価が不自然に高い店は外しました。</p>
+  <ul class="ngl" id="ng"></ul>
+</div></section>
+
+<section class="band foot"><div class="wrap">
+  <p>価格帯の目安（1人あたり、飲み物込み）：高級 約2,000฿（1万円）／中堅 約1,000฿（5千円）／低単価 200〜400฿（1〜2千円）。1฿＝5円で換算。口コミの金額がない店は、Googleマップの価格帯表示から分類しています。</p>
+  <p>評価と営業時間はGoogleマップ（2026/12/20時点）。12/31と1/1はローカル店の臨時休業が多いので、前日に確認してください。距離は宿からの直線距離です。</p>
+  <p>調べた情報源：Googleマップの口コミ、Wongnai、Grab Food Blog、ミシュランガイド、Time Out Bangkok。InstagramとXはログインが必要なため直接は見ていません。</p>
+</div></section>
+
+<script>
+{
+const HOME={lat:13.7163511,lng:100.5315878};
+const TIER={hi:{n:"高級",y:"1人 約2,000฿（1万円）",c:"var(--hi)"},mid:{n:"中堅",y:"1人 約1,000฿（5千円）",c:"var(--mid)"},lo:{n:"低単価",y:"1人 200〜400฿（1〜2千円）",c:"var(--lo)"}};
+const T={am:"朝",lu:"昼",ev:"夜",lt:"深夜OK"};
+const A={home:"宿の近く・チャン通り",silom:"シーロム・サトーン",city:"中心部・スクンビット",china:"チャイナタウン",old:"旧市街（三大寺院）",thon:"トンブリー（川向こう）"};
+const S=[{"n": "Saneh Jaan", "th": "เสน่ห์จันทน์", "tier": "hi", "a": "city", "t": ["lu", "ev"], "lat": 13.7355537, "lng": 100.5457857, "id": "ChIJUWI9ztie4jARZTiHjCyTWao", "dish": "宮廷系の伝統タイ料理、カオチェー", "price": "1人1,500〜3,000฿（約7,500〜15,000円）", "hours": "毎日 11:30–14:00／18:00–22:00", "r": "4.4（1,018件）", "why": "ミシュラン1つ星。タイ人の接待や記念日に使われる店。コースでもアラカルトでも頼める。", "warn": "要予約"}, {"n": "Si Sawat", "th": "ศรีสวัสดิ์", "tier": "hi", "a": "silom", "t": ["lu", "ev"], "lat": 13.7260409, "lng": 100.5418823, "id": "ChIJwWJFYkWf4jARP7qsoGwGqX4", "dish": "川エビ焼き、牛ほほ肉のグリーンカレー、牛タン焼き", "price": "高め（口コミで「タイ料理としては高い」）", "hours": "月〜金 11:30–14:30／18:00–22:00、土日 11:30–22:00", "r": "4.4（210件）", "why": "2026年版ミシュラン掲載の新しめの店。小さな店内でにぎやか。", "warn": "要予約"}, {"n": "Supanniga Eating Room（サトーン10）", "th": "ห้องทานข้าวสุพรรณิการ์ สาทร 10", "tier": "mid", "a": "silom", "t": ["lu", "ev"], "lat": 13.7231675, "lng": 100.5272183, "id": "ChIJafNEfM2Y4jARfWaQCWh02Ro", "dish": "カニカレー、キャベツの魚醤炒め、豚の干し肉", "price": "中堅（Google価格帯 ฿฿฿）", "hours": "毎日 11:30–24:00", "r": "4.5（1,591件）", "why": "祖母のトラート料理を出す店。宿から近く、遅くまで開いているので夜に使いやすい。"}, {"n": "Krua Je Ngor（クルア・ジェー・ゴー）", "th": "ครัวเจ๊ง้อ", "tier": "mid", "a": "silom", "t": ["lu", "ev"], "lat": 13.7298872, "lng": 100.5182312, "id": "ChIJLzl6_tmY4jARzLErJC-pBR0", "dish": "潮州料理、カニの黒胡椒炒め、蒸し魚", "price": "中堅（大皿を取り分け）", "hours": "毎日 11:00–21:00（土日は21:30まで）", "r": "4.3（1,178件）", "why": "口コミに「ほぼ地元客」。タイの家族が集まりに使う中華系の海鮮店。英語は通じにくい。"}, {"n": "Khua Kling Pak Sod（トンロー）", "th": "คั่วกลิ้งผักสด ทองหล่อ", "tier": "mid", "a": "city", "t": ["lu", "ev"], "lat": 13.7290461, "lng": 100.5793108, "id": "ChIJe26gkKuf4jARIiXTKzB4REo", "dish": "南部タイ料理、クアクリン（辛い炒め）、ムーホン", "price": "中堅（Google価格帯 ฿฿฿）", "hours": "毎日 9:00–23:00", "r": "4.5（1,574件）", "why": "週末はタイの富裕層の家族客が多いという口コミ。かなり辛い。", "warn": "宿から遠め"}, {"n": "Kuang Seafood（ラチャダー）", "th": "กวงทะเลเผา", "tier": "mid", "a": "city", "t": ["lu", "ev", "lt"], "lat": 13.772712, "lng": 100.5736138, "id": "ChIJoXJxdl2f4jAR196vS65Fl0k", "dish": "カニのカレー炒め、焼き海鮮、パイナップル炒飯", "price": "中堅（Google価格帯 ฿฿฿）", "hours": "毎日 11:00–23:30", "r": "4.3（4,094件）", "why": "地元客と観光客が半々という口コミ。夜遅くまで海鮮を食べたい日に。", "warn": "宿から遠め"}, {"n": "Tee Seafood（ラーンナーム）", "th": "ตี๋ซีฟู้ด รางน้ำ", "tier": "mid", "a": "city", "t": ["lu", "ev", "lt"], "lat": 13.7590311, "lng": 100.5421687, "id": "ChIJzXJUgLee4jARbqed9eaEhqs", "dish": "カニのカレー炒め、牡蠣揚げ、カニ炒飯", "price": "1人分で550฿（約2,750円）の口コミ。3人でカニを頼むと中堅", "hours": "毎日 11:00–翌0:30", "r": "4.3（2,391件）", "why": "「地元では有名だが観光客は少ない」という口コミ。カード払いできる。", "warn": "宿から遠め"}, {"n": "Hia Wan Khao Tom Pla", "th": "เฮียหวาน ข้าวต้มปลา", "tier": "lo", "a": "home", "t": ["ev"], "lat": 13.7077863, "lng": 100.5194527, "id": "ChIJm9g6QbeY4jAR4GzLDQVEpHM", "dish": "魚介を選ぶタイ式雑炊（カオトム）", "price": "安い", "hours": "毎日 16:00–23:00", "r": "4.4（2,249件）", "why": "冷房なしのオープンな食堂。新鮮な魚介が評判で、到着日の夕食に一番おすすめ。"}, {"n": "Heng Heng Korat BBQ", "th": "เฮงเฮง หมูกระทะโคราช", "tier": "lo", "a": "home", "t": ["ev"], "lat": 13.7098391, "lng": 100.5114221, "id": "ChIJ628iIL-Y4jARiSqIZmJ9Xig", "dish": "炭火のタイ式焼肉（ムーガタ）", "price": "セット300฿（約1,500円）2〜3人前", "hours": "毎日 15:30–23:00頃", "r": "4.3（860件）", "why": "道端の席で焼く地元の人気店。行列あり。ビールで盛り上がる夜向き。", "warn": "現金のみ"}, {"n": "カオトム・ペッ サパーン3", "th": "ข้าวต้มเป็ด สะพาน 3", "tier": "lo", "a": "home", "t": ["ev"], "lat": 13.7062525, "lng": 100.5261793, "id": "ChIJ-VtveLSY4jARNfZGaMditAE", "dish": "アヒルの雑炊、モツ、アヒルの血", "price": "安い", "hours": "毎日 16:00–22:00", "r": "4.3（256件）", "why": "チャン通りの定番。アヒルの血は珍食枠。"}, {"n": "Suan Ruen Fish Porridge", "th": "สวนเรือน ข้าวต้มปลา", "tier": "lo", "a": "home", "t": ["ev", "lt"], "lat": 13.7085035, "lng": 100.5156633, "id": "ChIJiZrSoLmY4jARaAIABG_tfHk", "dish": "ハタの魚粥、牡蠣", "price": "安い〜普通", "hours": "毎日 17:30–24:00", "r": "4.2（167件）", "why": "2代続く魚粥の店。口コミに「観光客向けではない」とある。"}, {"n": "Esarn Laan Shop", "th": "อีสานหลาน", "tier": "lo", "a": "home", "t": ["ev", "lt"], "lat": 13.7063371, "lng": 100.5253312, "id": "ChIJNerEdLSY4jARfHXx_IYX5rU", "dish": "イサーン料理、ラープ、チムチュム鍋", "price": "安い〜普通", "hours": "火〜日 18:00–翌2:00（月休）", "r": "4.2（169件）", "why": "屋台から始まって店舗を構えた人気店。18時台に行くのが確実。"}, {"n": "Kimpo Fish Porridge", "th": "ข้าวต้มปลากิมโป้", "tier": "lo", "a": "home", "t": ["ev"], "lat": 13.7098633, "lng": 100.5112686, "id": "ChIJ41uFH7-Y4jARb8Eil67i7io", "dish": "マナガツオの魚粥、牡蠣の卵焼き", "price": "2品で450฿（約2,250円）の口コミ", "hours": "毎日 16:30–23:00", "r": "4.5（1,565件）", "why": "チャルンクルン通りの老舗カオトム。Heng Hengの隣なのではしごもできる。"}, {"n": "ホー・ジア", "th": "หอเจี๊ยะ นราธิวาสฯ17", "tier": "lo", "a": "home", "t": ["ev", "lt"], "lat": 13.714037, "lng": 100.5345541, "id": "ChIJffaFRbmf4jAR-U8O1vBxODs", "dish": "雑炊、トムヤムクン、カニ炒飯", "price": "安い", "hours": "毎日 17:00–翌3:00", "r": "4.7（83件）", "why": "宿から一番近い深夜営業。飲んだ後の締めに。"}, {"n": "プレーウ・ナコンパトム", "th": "เปลวนครปฐม ก๋วยเตี๋ยวต้มยำโบราณ", "tier": "lo", "a": "home", "t": ["am", "lu"], "lat": 13.7135069, "lng": 100.5266649, "id": "ChIJUUaqOwCZ4jAR-8lsIuJqIkE", "dish": "昔ながらのトムヤム麺", "price": "安い", "hours": "月〜土 9:00–21:00（日休）", "r": "4.6（54件）", "why": "ミシュラン掲載店のサトーン支店。朝食や軽い昼に。"}, {"n": "チムチュム・チャルンラート", "th": "จิ้มจุ่มเจริญราษฎร์", "tier": "lo", "a": "home", "t": ["ev", "lt"], "lat": 13.6944619, "lng": 100.5120218, "id": "ChIJwXqAVqGY4jARLB7ZH11onwg", "dish": "チムチュム鍋、豚トロ焼き、レバー", "price": "安い〜普通", "hours": "毎日 15:00–翌2:00", "r": "4.3（124件）", "why": "路上の鍋屋。ソムタムはかなり辛いので注意。"}, {"n": "Makor TumKongMueng", "th": "มะกอก ตำของเมือง", "tier": "lo", "a": "home", "t": ["lu", "ev"], "lat": 13.6908598, "lng": 100.5026027, "id": "ChIJU7FxF56Y4jARNoe9fVved7o", "dish": "イサーン料理、焼き魚、ソムタム・プー", "price": "安い〜普通", "hours": "毎日 10:30–21:30", "r": "4.3（273件）", "why": "地元の人が何年も通う店。辛いもの好き向け。"}, {"n": "Som Tam Jay So", "th": "ส้มตำเจ๊โส", "tier": "lo", "a": "silom", "t": ["lu"], "lat": 13.7250673, "lng": 100.5325952, "id": "ChIJi6rkpi2f4jAR2Bf4L22I7As", "dish": "ソムタム、ガイヤーン、豚トロ", "price": "1品40〜80฿（約200〜400円）", "hours": "月〜土 11:00–17:30（日休）", "r": "4.2（1,133件）", "why": "オフィス街裏の屋外食堂。昼に売り切れ次第終了。", "warn": "辛さ調整なし"}, {"n": "Baan Somtum Sathorn", "th": "บ้านส้มตำ สาทร", "tier": "lo", "a": "silom", "t": ["lu", "ev"], "lat": 13.7207012, "lng": 100.5205297, "id": "ChIJKyRwBs-Y4jARYGe3Dw40LoI", "dish": "ソムタム各種、手羽先", "price": "安い〜普通", "hours": "毎日 11:00–22:00", "r": "4.4（3,818件）", "why": "タイ人が外国人の同僚を連れて行く店。冷房あり、カード可。"}, {"n": "Grand Sanyod", "th": "แสนยอด", "tier": "lo", "a": "silom", "t": ["lu", "ev"], "lat": 13.7188385, "lng": 100.5176718, "id": "ChIJi8XyU9Oe4jARrOjDdixXim0", "dish": "炭火焼きのアヒル、広東料理", "price": "100〜500฿（約500〜2,500円）", "hours": "毎日 10:00–21:00", "r": "4.2（2,266件）", "why": "小さな麺屋から始まった60年の老舗。3人で取り分けるのに向く。"}, {"n": "Laem Charoen Seafood（シーロム）", "th": "แหลมเจริญซีฟู้ด สีลม", "tier": "lo", "a": "silom", "t": ["lu", "ev"], "lat": 13.7283844, "lng": 100.5346196, "id": "ChIJ06KZDhuZ4jARqd0uECJtFAA", "dish": "名物の白身魚の揚げ物、カニ、トムヤム", "price": "3人で989฿（約4,950円）の口コミ", "hours": "Googleに記載なし（店に確認）", "r": "4.1（676件）", "why": "タイの家族連れが使う海鮮チェーン。BTSから近く、冷房のある店で海鮮を安く。"}, {"n": "Prachak（ローストダック）", "th": "ประจักษ์เป็ดย่าง", "tier": "lo", "a": "silom", "t": ["am", "lu"], "lat": 13.7203757, "lng": 100.5160568, "id": "ChIJVR1_rsWY4jAR0BqRhCK_sbM", "dish": "アヒルのせ麺、ワンタン、焼豚", "price": "安い", "hours": "毎日 8:00–20:30", "r": "4.3（4,326件）", "why": "1909年創業の4代目。BTSサパーンタクシン駅から歩ける。"}, {"n": "Jok Prince", "th": "โจ๊กปรินซ์ บางรัก", "tier": "lo", "a": "silom", "t": ["am", "lt"], "lat": 13.7208579, "lng": 100.516151, "id": "ChIJ-bdNrsWY4jARg21vixZMkKc", "dish": "炭火で炊くお粥と肉団子", "price": "安い", "hours": "毎日 6:00–13:00／15:00–翌3:00", "r": "4.3（3,503件）", "why": "観光客が見落としがちという口コミ。朝食にも深夜にも使える。"}, {"n": "ナイレック・ウアン", "th": "ก๋วยจั๊บนายเล็ก(อ้วน)", "tier": "lo", "a": "china", "t": ["ev", "lt"], "lat": 13.7409757, "lng": 100.5083863, "id": "ChIJ-WLr9CGZ4jARupTfwI9F3wg", "dish": "胡椒スープの巻き麺（クイジャップ）", "price": "60฿（約300円）", "hours": "火〜日 18:00–翌0:30（月休）", "r": "4.3（322件）", "why": "子どもの頃から通うという地元客の口コミ。スープはかなり胡椒が辛い。"}, {"n": "Jok One Table", "th": "จกโต๊ะเดียว", "tier": "lo", "a": "china", "t": ["am", "lu"], "lat": 13.7434771, "lng": 100.5099772, "id": "ChIJB6taHcCZ4jARwVGY20Vy5dI", "dish": "エビワンタン、浮き袋のスープ", "price": "スープ100฿（約500円）", "hours": "毎日 8:00–18:30", "r": "4.4（589件）", "why": "市場の中の小さな店。フードツアーも来るので朝早めが空いている。"}, {"n": "Kolun.H（海南麺）", "th": "ขนมจีนไหหลำโกหลุ่น", "tier": "lo", "a": "old", "t": ["am", "lu"], "lat": 13.7535363, "lng": 100.4999961, "id": "ChIJAeSw3ROZ4jARDkZrxFVX6JI", "dish": "海南風の米麺、カリカリ豚", "price": "安い", "hours": "火〜日 8:00–15:00（月休）", "r": "4.4（947件）", "why": "1997年から地域の人に愛される店。三大寺院の日の昼に。"}, {"n": "カオゲーン・トンポー", "th": "ร้านข้าวแกงต้นโพธิ์", "tier": "lo", "a": "old", "t": ["am"], "lat": 13.7534812, "lng": 100.4894573, "id": "ChIJd-UucKaZ4jARbw7h2utFBZw", "dish": "ぶっかけ飯（カレー2品のせ）", "price": "2品40฿の口コミ（2023年）", "hours": "毎日 6:00–13:00", "r": "4.5（15件）", "why": "王宮近くの路地の大きな菩提樹の下の食堂。10時を過ぎると品切れが増える。"}, {"n": "タラートプルー市場", "th": "ตลาดพลู", "tier": "lo", "a": "thon", "t": ["lu", "ev"], "lat": 13.720867, "lng": 100.4773391, "id": "ChIJKbaIf16Y4jARc0vDYRX4Bi8", "dish": "屋台の食べ歩き、海鮮粥、卵黄のかき氷", "price": "安い", "hours": "毎日 9:00–24:00頃", "r": "4.5（4,963件）", "why": "「観光客を一人も見なかった」という口コミ。14時以降が店がそろう。"}, {"n": "ピムムーチュム", "th": "พิมหมูจุ่ม เจริญนคร48", "tier": "lo", "a": "thon", "t": ["ev"], "lat": 13.7093023, "lng": 100.4953157, "id": "ChIJQ8y9l2KZ4jARth5Z20m6WRI", "dish": "ムーチュム鍋、豚トロ焼き、トムヤム", "price": "安い", "hours": "木〜火 16:30–23:00（水休）", "r": "4.3（129件）", "why": "扇風機だけの地元店。待ち時間は長め。", "warn": "12/30（水）休み"}];
+const NG=[["Lon Lon Local Diner", "口コミに「観光客でいっぱい」「外国人向けの味」"], ["The Local Canteen", "Lon Lonと同じ系列・同じ場所。外国人客が中心"], ["Thai Lert ムーガタ（チャン通り）", "★4.9・3,139件と不自然に高評価。外国人への接客が悪いという口コミ"], ["Tuengnua Tuengtua", "TikTokで話題の眺め目当て。料理は普通との口コミ"], ["Aroy Tatien", "ワット・アルンの写真スポット横。★4.8と高すぎ"], ["Somsak Pu-ob", "料理まで3時間待ちの口コミ。費用対効果が低い"], ["タラートプルーのボートヌードル店", "★5.0・18件と件数が少なく評価が不自然"], ["Baan Ice（ICONSIAM店）", "★4.8・2,513件と高すぎ。観光モール内"], ["nahm", "ホテル内で、口コミの大半が宿泊客と旅行者"], ["Khua Kling Pak Sod（スリウォン店）", "ホテル内の店舗で口コミが旅行者中心。トンロー本店を採用"]];
+const rad=d=>d*Math.PI/180;
+const dist=(a,b)=>{const x=Math.sin(rad(b.lat-a.lat)/2)**2+Math.cos(rad(a.lat))*Math.cos(rad(b.lat))*Math.sin(rad(b.lng-a.lng)/2)**2;return 12742*Math.asin(Math.sqrt(x))};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const gm=s=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(s.th)+"&query_place_id="+s.id;
+S.forEach(s=>s.km=dist(HOME,s));
+let fr="all",ft="all",fa="all";
+const show=s=>(fr==="all"||s.tier===fr)&&(ft==="all"||s.t.includes(ft))&&(fa==="all"||s.a===fa);
+const chip=(id,obj,cur)=>document.getElementById(id).innerHTML=[["all","すべて"],...Object.entries(obj)].map(([k,v])=>`<button data-k="${k}" aria-pressed="${k===cur}">${esc(v)}</button>`).join("");
+function render(){
+  document.getElementById("tiers").innerHTML=Object.entries(TIER).map(([k,v])=>`<button class="tier" data-k="${k}" aria-pressed="${fr===k}"><div class="k">${v.n}</div><div class="y">${v.y}</div><div class="c">${S.filter(s=>s.tier===k).length}軒</div></button>`).join("");
+  document.getElementById("all").setAttribute("aria-pressed",fr==="all");
+  chip("tchips",T,ft);chip("achips",A,fa);
+  const rows=S.filter(show);
+  document.getElementById("count").textContent=rows.length+"軒を表示中";
+  document.getElementById("list").innerHTML=rows.map(s=>`<li class="shop">
+  <div class="hd"><span class="badge" style="background:${TIER[s.tier].c}">${TIER[s.tier].n}</span><div><h3>${esc(s.n)}</h3><div class="th">${esc(s.th)}</div></div></div>
+  <div class="tags">${s.t.map(t=>`<span>${T[t]}</span>`).join("")}<span>${esc(A[s.a])}</span><span>宿から約${s.km.toFixed(1)}km</span>${s.warn?`<span class="warn">${esc(s.warn)}</span>`:""}</div>
+  <p>${esc(s.why)}</p>
+  <dl><dt>名物</dt><dd>${esc(s.dish)}</dd><dt>価格</dt><dd>${esc(s.price)}</dd><dt>営業</dt><dd>${esc(s.hours)}</dd><dt>Google</dt><dd>★${esc(s.r)}</dd></dl>
+  <a class="go" href="${gm(s)}" target="_blank" rel="noopener">Googleマップで開く</a></li>`).join("")||`<li class="shop"><p>条件に合う店がありません。絞り込みを変えてください。</p></li>`;
+}
+document.getElementById("tiers").addEventListener("click",e=>{const b=e.target.closest("button");if(b){fr=fr===b.dataset.k?"all":b.dataset.k;render()}});
+document.getElementById("all").addEventListener("click",()=>{fr="all";render()});
+document.getElementById("tchips").addEventListener("click",e=>{const b=e.target.closest("button");if(b){ft=b.dataset.k;render()}});
+document.getElementById("achips").addEventListener("click",e=>{const b=e.target.closest("button");if(b){fa=b.dataset.k;render()}});
+document.getElementById("ng").innerHTML=NG.map(([n,w])=>`<li><b>${esc(n)}</b><span>${esc(w)}</span></li>`).join("");
+addEventListener("claude:export",e=>e.detail.setRows("#list",S.map(s=>({"価格帯":TIER[s.tier].n,"店名":s.n,"タイ語名":s.th,"エリア":A[s.a],"時間帯":s.t.map(t=>T[t]).join("・"),"名物":s.dish,"価格":s.price,"営業":s.hours,"Google評価":s.r,"宿から":s.km.toFixed(1)+"km","メモ":s.why+(s.warn?"（"+s.warn+"）":""),"地図":gm(s)}))));
+render();
+}
+</script>
+</body>
+</html>
