@@ -4,150 +4,194 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>バンコク旅行 2026</title>
-<meta name="claude:search" content="男3人のバンコク旅行（12/29〜1/2）を一括管理するページ。旅程、フライト、ご飯屋リスト（高級・中堅・低単価）、年越し会場の候補、準備と持ち物、未決事項をタブで切り替えて見られる。旅のしおり、トラベルハブ。">
+<meta name="claude:search" content="男3人のバンコク旅行（12/29〜1/2）を一括管理するページ。今日の予定と次にやること、フライト、検索とお気に入りができるご飯屋リスト（高級・中堅・低単価）、年越し会場の候補、準備と常備薬、バーツと円の換算、宿へのナビをタブで使える。旅のしおり、トラベルアプリ風。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f4f5f7,#111214);--card:light-dark(#ffffff,#1c1d21);--ink:light-dark(#1b1c1f,#eef0f3);--sub:light-dark(#5f6368,#a9adb4);--line:light-dark(#e3e5e8,#2c2e33);--acc:light-dark(#c8102e,#ff5a6e);--soft:light-dark(#fdecee,#3a1a20);--ok:light-dark(#1e8e3e,#5bd17f);--hi:#7a0f22;--mid:#c8102e;--lo:#d47800}
+:root{color-scheme:light dark;--bg:light-dark(#f3f4f6,#101113);--card:light-dark(#ffffff,#1b1c20);--ink:light-dark(#16171a,#f1f2f4);--sub:light-dark(#575b61,#aeb2b9);--line:light-dark(#e2e4e8,#2b2d32);--acc:light-dark(#c8102e,#ff5c70);--soft:light-dark(#fdecee,#3a1a20);--ok:light-dark(#1e8e3e,#5bd17f);--hl:light-dark(#fff6d6,#3a3112);--hi:#7a0f22;--mid:#c8102e;--lo:#c56f00}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:17px/1.7 "Noto Sans JP","Hiragino Sans","Yu Gothic",system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
-h1,h2,h3{line-height:1.3;margin:0;font-weight:700}
+body{background:var(--bg);color:var(--ink);font:17px/1.75 "BIZ UDPGothic","Hiragino Sans","Yu Gothic",system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
+h1,h2,h3{line-height:1.35;margin:0;font-weight:700}
 a{color:var(--acc)}
-button{font:inherit;color:inherit}
+button,input,select{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .wrap{max-width:760px;margin-inline:auto;padding-inline:16px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:12px}
 .sub{color:var(--sub);font-size:15px}
-.pill{display:inline-block;font-size:14px;padding:2px 10px;border-radius:999px;background:var(--soft);color:var(--acc);font-weight:500}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.sec-h{font-size:22px;margin:20px 0 10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:0 18px;border-radius:12px;background:var(--acc);color:#fff;text-decoration:none;font-weight:700;font-size:16px;border:0;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--acc);border:1.5px solid var(--acc)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 
 <style>
-header{background:var(--acc);color:#fff;padding:22px 0 20px}
-header h1{font-size:clamp(28px,6vw,36px)}
-header .facts{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:8px;font-size:15px}
-header .facts b{font-weight:700}
-.next{margin-top:14px;background:rgba(255,255,255,.14);border-radius:14px;padding:12px 14px;font-size:16px}
-.next b{font-size:20px;display:block}
+header{position:sticky;top:0;z-index:6;background:var(--acc);color:#fff}
+header .bar{display:flex;align-items:center;gap:8px;min-height:58px}
+header h1{font-size:19px;flex:1}
+header h1 small{display:block;font-size:13px;font-weight:400;opacity:.9;line-height:1.2}
+header .q{min-height:44px;padding:0 12px;border-radius:12px;border:1.5px solid rgba(255,255,255,.6);background:transparent;color:#fff;font-size:14px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;cursor:pointer;white-space:nowrap}
+.conv{display:none;background:var(--card);border-bottom:1px solid var(--line);color:var(--ink)}
+.conv.on{display:block}
+.conv .in{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:end;padding-block:12px}
+.conv label{font-size:14px;color:var(--sub);display:block}
+.conv input{width:100%;min-height:48px;font-size:20px;font-weight:700;border:1.5px solid var(--line);border-radius:12px;padding:0 12px;background:var(--bg)}
+.conv .eq{padding-bottom:12px;color:var(--sub)}
+.conv p{margin:0 0 10px;font-size:14px;color:var(--sub)}
 </style>
-<header><div class="wrap">
-  <h1>バンコク旅行 2026</h1>
-  <div class="facts"><span><b>12/29（火）〜 1/2（土）</b></span><span>山下・かず・大関の3人</span><span>宿：サトーン（3泊）</span></div>
-  <div class="next" id="next"></div>
-</div></header>
+<header>
+  <div class="wrap bar">
+    <h1>バンコク旅行 2026<small>12/29〜1/2・山下／かず／大関</small></h1>
+    <a class="q" href="https://www.google.com/maps/dir/?api=1&destination=36+Thanon+Naradhiwat+Rajanagarindra+Sathon+Bangkok+10120" target="_blank" rel="noopener">宿へ帰る</a>
+    <button class="q" id="convBtn" aria-expanded="false" aria-controls="conv">円換算</button>
+  </div>
+  <div class="conv" id="conv"><div class="wrap">
+    <div class="in">
+      <div><label for="thb">バーツ（฿）</label><input id="thb" type="number" inputmode="decimal" value="100"></div>
+      <div class="eq">＝</div>
+      <div><label for="jpy">日本円（円）</label><input id="jpy" type="number" inputmode="decimal" value="500"></div>
+    </div>
+    <p>1฿＝5円で計算（両替手数料込みの概算）</p>
+  </div></div>
+</header>
 
-<main class="wrap" style="padding-top:16px">
+<main class="wrap" style="padding-top:14px">
 
 <style>
 section[data-tab]{display:none}
 section[data-tab].on{display:block}
-.sec-h{font-size:24px;margin:8px 0 12px}
-.day h3{font-size:20px}
-.day .dt{display:flex;align-items:baseline;gap:10px;margin-bottom:8px}
-.day .dt span{font-size:15px;color:var(--sub)}
-.tl{list-style:none;margin:0;padding:0}
-.tl li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;padding:8px 0;border-top:1px solid var(--line)}
-.tl li:first-child{border-top:0}
+.now{background:var(--card);border:2px solid var(--acc);border-radius:18px;padding:16px 18px;margin-bottom:12px}
+.now .lab{font-size:14px;color:var(--acc);font-weight:700}
+.now .big{font-size:22px;font-weight:700;line-height:1.4;margin-top:2px}
+.now .meta{font-size:15px;color:var(--sub);margin-top:4px}
+.count{display:flex;align-items:baseline;gap:6px;margin-bottom:12px}
+.count b{font-size:40px;line-height:1;color:var(--acc)}
+details.day{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:10px}
+details.day>summary{list-style:none;cursor:pointer;padding:14px 18px;display:flex;align-items:center;gap:10px;min-height:56px}
+details.day>summary::-webkit-details-marker{display:none}
+details.day>summary::after{content:"";margin-left:auto;width:10px;height:10px;border-right:2px solid var(--sub);border-bottom:2px solid var(--sub);transform:rotate(45deg);transition:transform .2s}
+details.day[open]>summary::after{transform:rotate(-135deg)}
+details.day h3{font-size:19px}
+details.day .tt{font-size:15px;color:var(--sub)}
+details.day .today{font-size:13px;background:var(--acc);color:#fff;border-radius:999px;padding:1px 9px;font-weight:700}
+details.day.past{opacity:.6}
+.tl{list-style:none;margin:0;padding:0 18px 12px}
+.tl li{display:grid;grid-template-columns:62px minmax(0,1fr);gap:10px;padding:9px 0;border-top:1px solid var(--line)}
+.tl li.nx{background:var(--hl);margin-inline:-10px;padding-inline:10px;border-radius:10px;border-top-color:transparent}
 .tl .t{font-weight:700;font-variant-numeric:tabular-nums}
 .tl .n{font-size:14px;color:var(--sub);display:block}
 .todo{list-style:none;margin:0;padding:0}
-.todo li{display:flex;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.todo li{border-top:1px solid var(--line)}
 .todo li:first-child{border-top:0}
-.todo .mk{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:15px;font-weight:700;margin-top:2px}
-.todo .done .mk{background:var(--ok);border-color:var(--ok);color:#fff}
-.todo .done b{color:var(--sub);text-decoration:line-through}
+.todo button{display:flex;gap:12px;width:100%;text-align:start;background:none;border:0;padding:12px 0;cursor:pointer;min-height:52px}
+.todo .mk{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--sub);display:grid;place-items:center;font-weight:700;color:#fff}
+.todo [aria-pressed=true] .mk{background:var(--ok);border-color:var(--ok)}
+.todo [aria-pressed=true] b{color:var(--sub);text-decoration:line-through}
 .todo span{display:block;font-size:14px;color:var(--sub)}
+.prog{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin:4px 0 10px}
+.prog i{display:block;height:100%;background:var(--ok)}
 </style>
 <section data-tab="plan">
-  <h2 class="sec-h">未決事項</h2>
-  <div class="card"><ul class="todo" id="todo"></ul></div>
+  <div class="count" id="count"></div>
+  <div class="now" id="now"></div>
+  <h2 class="sec-h">やることリスト</h2>
+  <div class="card">
+    <div class="sub" id="todoTxt"></div><div class="prog"><i id="todoBar"></i></div>
+    <ul class="todo" id="todo"></ul>
+    <p class="sub" style="margin:8px 0 0">チェックはこのスマホにだけ保存されます。</p>
+  </div>
   <h2 class="sec-h">旅程</h2>
   <div id="days"></div>
 </section>
 
 <style>
 .fl{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px;margin:10px 0}
-.fl .ap{font-size:28px;font-weight:700;line-height:1.1}
-.fl .tm{font-size:20px;font-weight:700}
-.fl .arrow{color:var(--sub);text-align:center;font-size:14px}
+.fl .ap{font-size:30px;font-weight:700;line-height:1.1}
+.fl .tm{font-size:21px;font-weight:700}
+.fl .arrow{color:var(--sub);text-align:center;font-size:14px;line-height:1.4}
 .fl .r{text-align:end}
-dl.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:10px 0 0;font-size:16px}
+.tag{display:inline-block;font-size:14px;padding:2px 10px;border-radius:999px;background:var(--soft);color:var(--acc);font-weight:700}
+dl.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:10px 0 0;font-size:16px}
 dl.kv dt{color:var(--sub)}
 dl.kv dd{margin:0}
-.st-ok{color:var(--ok);font-weight:700}
-.st-ng{color:var(--acc);font-weight:700}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;border-radius:12px;background:var(--acc);color:#fff;text-decoration:none;font-weight:700;font-size:16px}
-.btn.ghost{background:transparent;color:var(--acc);border:1.5px solid var(--acc)}
+.ok{color:var(--ok);font-weight:700}
+.ng{color:var(--acc);font-weight:700}
 </style>
 <section data-tab="flight">
   <h2 class="sec-h">フライト</h2>
   <div class="card">
-    <div class="pill">往路 12/29（火）</div>
-    <div class="fl"><div><div class="ap">NRT</div><div class="tm">09:15</div><div class="sub">成田 第2ターミナル</div></div><div class="arrow">XJ601<br>7時間25分</div><div class="r"><div class="ap">DMK</div><div class="tm">14:40</div><div class="sub">ドンムアン（現地）</div></div></div>
-    <dl class="kv"><dt>空港到着</dt><dd>06:45まで（スカイライナー3号で06:22着）</dd><dt>座席</dt><dd class="st-ok">指定済み</dd><dt>受託手荷物</dt><dd class="st-ng">未追加</dd></dl>
+    <span class="tag">往路 12/29（火）</span>
+    <div class="fl"><div><div class="ap">NRT</div><div class="tm">09:15</div><div class="sub">成田 第2</div></div><div class="arrow">XJ601<br>7時間25分</div><div class="r"><div class="ap">DMK</div><div class="tm">14:40</div><div class="sub">ドンムアン</div></div></div>
+    <dl class="kv"><dt>空港着</dt><dd>06:45まで</dd><dt>座席</dt><dd class="ok">指定済み</dd><dt>預け荷物</dt><dd class="ng">未追加</dd></dl>
   </div>
   <div class="card">
-    <div class="pill">復路 1/2（土）</div>
+    <span class="tag">復路 1/2（土）</span>
     <div class="fl"><div><div class="ap">DMK</div><div class="tm">01:40</div><div class="sub">ドンムアン</div></div><div class="arrow">XJ602<br>6時間05分</div><div class="r"><div class="ap">NRT</div><div class="tm">09:45</div><div class="sub">成田（日本時間）</div></div></div>
-    <dl class="kv"><dt>空港到着</dt><dd>1/1 22:40（遅くとも23:10）</dd><dt>座席</dt><dd class="st-ng">未確認</dd><dt>受託手荷物</dt><dd class="st-ng">未追加</dd></dl>
+    <dl class="kv"><dt>空港着</dt><dd>1/1 22:40（遅くとも23:10）</dd><dt>座席</dt><dd class="ng">未確認</dd><dt>預け荷物</dt><dd class="ng">未追加</dd></dl>
   </div>
   <div class="card">
     <h3 style="font-size:18px">座席変更・荷物追加</h3>
-    <p style="margin:6px 0">AirAsiaの「Check-in & Add-ons」で、予約番号と名字を入れて手続きします。12/20時点の表示では、受託手荷物20kgが1人5,440円（通常6,050円）でした。機内持ち込みは7kgまでです。</p>
-    <p class="sub" style="margin:0 0 12px">予約番号はこのページには載せていません（誰でも予約を変更できてしまうため）。メールかLINEで確認してください。</p>
+    <p style="margin:6px 0">AirAsiaの「Check-in & Add-ons」で、予約番号と名字を入れて手続きします。12/20時点の表示では、預け荷物20kgが1人5,440円（通常6,050円）。機内持ち込みは7kgまで。</p>
+    <p class="sub" style="margin:0 0 12px">予約番号はこのページに載せていません（誰でも予約を変更できてしまうため）。</p>
     <a class="btn" href="https://www.airasia.com/check-in/v2/en/gb" target="_blank" rel="noopener">AirAsiaで手続きする</a>
   </div>
   <div class="card">
     <h3 style="font-size:18px">スカイライナー（12/29）</h3>
-    <dl class="kv"><dt>列車</dt><dd>3号　日暮里 05:45 → 空港第2ビル 06:22</dd><dt>座席</dt><dd class="st-ok">指定済み</dd></dl>
+    <dl class="kv"><dt>列車</dt><dd>3号　日暮里 05:45 → 空港第2ビル 06:22</dd><dt>座席</dt><dd class="ok">指定済み</dd></dl>
   </div>
 </section>
 
 <style>
-.seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px;gap:4px;margin-bottom:10px;position:sticky;top:8px;z-index:2}
-.seg button{min-height:46px;border:0;border-radius:10px;background:transparent;cursor:pointer;font-size:15px;font-weight:500;line-height:1.2}
+.tools{position:sticky;top:58px;z-index:3;background:var(--bg);padding:8px 0 6px;margin-inline:-16px;padding-inline:16px}
+.search{display:flex;gap:8px;margin-bottom:8px}
+.search input{flex:1;min-height:48px;border:1.5px solid var(--line);border-radius:14px;padding:0 14px;background:var(--card);font-size:16px}
+.search select{min-height:48px;border:1.5px solid var(--line);border-radius:14px;padding:0 10px;background:var(--card);font-size:15px}
+.seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px;gap:4px}
+.seg button{min-height:46px;border:0;border-radius:10px;background:transparent;cursor:pointer;font-size:15px;font-weight:700;line-height:1.2}
 .seg button small{display:block;font-size:12px;color:var(--sub);font-weight:400}
 .seg button[aria-pressed=true]{background:var(--acc);color:#fff}
 .seg button[aria-pressed=true] small{color:#ffe1e5}
-.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:6px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:8px 0 2px;scrollbar-width:none}
 .chips button{flex:none;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:15px}
 .chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.shop h3{font-size:19px}
-.shop .th{font-size:14px;color:var(--sub)}
-.shop .row{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
-.shop .row span{font-size:14px;padding:2px 10px;border-radius:999px;background:var(--bg);border:1px solid var(--line)}
-.shop .row .tier{color:#fff;border:0;font-weight:700}
-.shop .row .w{background:#ffe08a;color:#3a2a00;border:0}
-.shop p{margin:6px 0}
-.shop .acts{display:flex;gap:8px;margin-top:10px}
-.cnt{font-size:15px;color:var(--sub);margin:4px 0 10px}
+.cnt{font-size:15px;color:var(--sub);margin:8px 0}
+.shop{padding:14px 16px}
+.shop .top{display:flex;gap:10px;align-items:flex-start}
+.shop h3{font-size:18px;flex:1}
+.fav{flex:none;width:44px;height:44px;margin:-8px -8px 0 0;border:0;background:none;cursor:pointer;font-size:26px;line-height:1;color:var(--sub)}
+.fav[aria-pressed=true]{color:#e8a200}
+.shop .row{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0;font-size:14px;color:var(--sub);align-items:center}
+.shop .tier{color:#fff;font-weight:700;border-radius:6px;padding:1px 8px;font-size:13px}
+.shop .w{background:#ffe08a;color:#3a2a00;border-radius:6px;padding:1px 8px;font-size:13px}
+.shop .dish{margin:2px 0 0;font-weight:700}
+.shop details summary{cursor:pointer;color:var(--acc);font-size:15px;min-height:40px;display:flex;align-items:center}
+.shop details p{margin:4px 0;font-size:15px}
+.shop .acts{display:flex;gap:8px;margin-top:6px}
+.shop .acts .btn{flex:1;min-height:44px;font-size:15px;padding:0 10px}
 </style>
 <section data-tab="food">
-  <h2 class="sec-h">ご飯</h2>
-  <div class="seg" id="seg" role="group" aria-label="価格帯"></div>
+  <div class="tools">
+    <div class="search"><input id="q" type="search" placeholder="店名・料理で検索（例：カニ、粥）" aria-label="検索"><select id="sort" aria-label="並べ替え"><option value="rec">おすすめ順</option><option value="near">宿から近い順</option></select></div>
+    <div class="seg" id="seg" role="group" aria-label="価格帯"></div>
+  </div>
   <div class="chips" id="tchips" role="group" aria-label="時間帯"></div>
   <div class="chips" id="achips" role="group" aria-label="エリア"></div>
   <p class="cnt" id="cnt"></p>
   <div id="shops"></div>
   <details class="card"><summary style="cursor:pointer;font-weight:700">観光客向けとして外した店（<span id="ngc"></span>軒）</summary><ul id="ng" style="padding-inline-start:1.2em;margin:10px 0 0"></ul></details>
-  <p class="sub">予算の目安（1人、飲み物込み）：高級 約2,000฿（1万円）／中堅 約1,000฿（5千円）／低単価 200〜400฿（1〜2千円）。評価と営業時間はGoogleマップの12/20時点の情報です。12/31と1/1は臨時休業が多いので前日に確認してください。</p>
+  <p class="sub">予算の目安（1人、飲み物込み）：高級 約2,000฿（1万円）／中堅 約1,000฿（5千円）／低単価 200〜400฿（1〜2千円）。評価と営業時間はGoogleマップの12/20時点。12/31と1/1は臨時休業が多いので前日に確認を。★はこのスマホにだけ保存されます。</p>
 </section>
 
-<style>
-.nye h3{font-size:18px}
-.nye .price{font-weight:700;font-size:17px}
-</style>
 <section data-tab="nye">
   <h2 class="sec-h">年越し（12/31）</h2>
   <div class="card" style="background:var(--soft);border-color:transparent">
     <b>決め方</b>
-    <p style="margin:6px 0 0">巨大花火を、混雑を避けて3人で楽しむのが最優先です。ICONSIAMの花火なら川沿いか船、CentralWorldの花火なら中心部の屋外会場が向いています。高額なルーフトップは別の日に回す案もあります。</p>
+    <p style="margin:6px 0 0">巨大花火を、混雑を避けて3人で楽しむのが最優先。ICONSIAMの花火なら川沿いか船、CentralWorldの花火なら中心部の屋外会場が向いています。高額なルーフトップは別の日に回す案もあります。</p>
   </div>
-  <p class="sub">11月に調べた候補です。今年の開催・空席・税込総額・花火が見えるかは、予約前に必ず各リンク先で確認してください。</p>
+  <p class="sub">11月に調べた候補です。今年の開催・空席・税込総額・花火が見えるかは、予約前に必ずリンク先で確認してください。</p>
   <div class="chips" id="nchips" role="group" aria-label="種類"></div>
   <div id="nye"></div>
 </section>
@@ -169,7 +213,7 @@ dl.kv dd{margin:0}
 <style>
 nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
 nav.tabs .in{max-width:760px;margin:auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
-nav.tabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:62px;text-decoration:none;color:var(--sub);font-size:13px;font-weight:500}
+nav.tabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:62px;text-decoration:none;color:var(--sub);font-size:13px;font-weight:700}
 nav.tabs a svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 nav.tabs a[aria-current=page]{color:var(--acc)}
 </style>
@@ -184,48 +228,76 @@ nav.tabs a[aria-current=page]{color:var(--acc)}
 <script>
 {
 const S=[{"n": "Saneh Jaan", "th": "เสน่ห์จันทน์", "tier": "hi", "a": "city", "t": ["lu", "ev"], "lat": 13.7355537, "lng": 100.5457857, "id": "ChIJUWI9ztie4jARZTiHjCyTWao", "dish": "宮廷系の伝統タイ料理、カオチェー", "price": "1人1,500〜3,000฿（約7,500〜15,000円）", "hours": "毎日 11:30–14:00／18:00–22:00", "r": "4.4（1,018件）", "why": "ミシュラン1つ星。タイ人の接待や記念日に使われる店。コースでもアラカルトでも頼める。", "warn": "要予約"}, {"n": "Si Sawat", "th": "ศรีสวัสดิ์", "tier": "hi", "a": "silom", "t": ["lu", "ev"], "lat": 13.7260409, "lng": 100.5418823, "id": "ChIJwWJFYkWf4jARP7qsoGwGqX4", "dish": "川エビ焼き、牛ほほ肉のグリーンカレー、牛タン焼き", "price": "高め（口コミで「タイ料理としては高い」）", "hours": "月〜金 11:30–14:30／18:00–22:00、土日 11:30–22:00", "r": "4.4（210件）", "why": "2026年版ミシュラン掲載の新しめの店。小さな店内でにぎやか。", "warn": "要予約"}, {"n": "Supanniga Eating Room（サトーン10）", "th": "ห้องทานข้าวสุพรรณิการ์ สาทร 10", "tier": "mid", "a": "silom", "t": ["lu", "ev"], "lat": 13.7231675, "lng": 100.5272183, "id": "ChIJafNEfM2Y4jARfWaQCWh02Ro", "dish": "カニカレー、キャベツの魚醤炒め、豚の干し肉", "price": "中堅（Google価格帯 ฿฿฿）", "hours": "毎日 11:30–24:00", "r": "4.5（1,591件）", "why": "祖母のトラート料理を出す店。宿から近く、遅くまで開いているので夜に使いやすい。"}, {"n": "Krua Je Ngor（クルア・ジェー・ゴー）", "th": "ครัวเจ๊ง้อ", "tier": "mid", "a": "silom", "t": ["lu", "ev"], "lat": 13.7298872, "lng": 100.5182312, "id": "ChIJLzl6_tmY4jARzLErJC-pBR0", "dish": "潮州料理、カニの黒胡椒炒め、蒸し魚", "price": "中堅（大皿を取り分け）", "hours": "毎日 11:00–21:00（土日は21:30まで）", "r": "4.3（1,178件）", "why": "口コミに「ほぼ地元客」。タイの家族が集まりに使う中華系の海鮮店。英語は通じにくい。"}, {"n": "Khua Kling Pak Sod（トンロー）", "th": "คั่วกลิ้งผักสด ทองหล่อ", "tier": "mid", "a": "city", "t": ["lu", "ev"], "lat": 13.7290461, "lng": 100.5793108, "id": "ChIJe26gkKuf4jARIiXTKzB4REo", "dish": "南部タイ料理、クアクリン（辛い炒め）、ムーホン", "price": "中堅（Google価格帯 ฿฿฿）", "hours": "毎日 9:00–23:00", "r": "4.5（1,574件）", "why": "週末はタイの富裕層の家族客が多いという口コミ。かなり辛い。", "warn": "宿から遠め"}, {"n": "Kuang Seafood（ラチャダー）", "th": "กวงทะเลเผา", "tier": "mid", "a": "city", "t": ["lu", "ev", "lt"], "lat": 13.772712, "lng": 100.5736138, "id": "ChIJoXJxdl2f4jAR196vS65Fl0k", "dish": "カニのカレー炒め、焼き海鮮、パイナップル炒飯", "price": "中堅（Google価格帯 ฿฿฿）", "hours": "毎日 11:00–23:30", "r": "4.3（4,094件）", "why": "地元客と観光客が半々という口コミ。夜遅くまで海鮮を食べたい日に。", "warn": "宿から遠め"}, {"n": "Tee Seafood（ラーンナーム）", "th": "ตี๋ซีฟู้ด รางน้ำ", "tier": "mid", "a": "city", "t": ["lu", "ev", "lt"], "lat": 13.7590311, "lng": 100.5421687, "id": "ChIJzXJUgLee4jARbqed9eaEhqs", "dish": "カニのカレー炒め、牡蠣揚げ、カニ炒飯", "price": "1人分で550฿（約2,750円）の口コミ。3人でカニを頼むと中堅", "hours": "毎日 11:00–翌0:30", "r": "4.3（2,391件）", "why": "「地元では有名だが観光客は少ない」という口コミ。カード払いできる。", "warn": "宿から遠め"}, {"n": "Hia Wan Khao Tom Pla", "th": "เฮียหวาน ข้าวต้มปลา", "tier": "lo", "a": "home", "t": ["ev"], "lat": 13.7077863, "lng": 100.5194527, "id": "ChIJm9g6QbeY4jAR4GzLDQVEpHM", "dish": "魚介を選ぶタイ式雑炊（カオトム）", "price": "安い", "hours": "毎日 16:00–23:00", "r": "4.4（2,249件）", "why": "冷房なしのオープンな食堂。新鮮な魚介が評判で、到着日の夕食に一番おすすめ。"}, {"n": "Heng Heng Korat BBQ", "th": "เฮงเฮง หมูกระทะโคราช", "tier": "lo", "a": "home", "t": ["ev"], "lat": 13.7098391, "lng": 100.5114221, "id": "ChIJ628iIL-Y4jARiSqIZmJ9Xig", "dish": "炭火のタイ式焼肉（ムーガタ）", "price": "セット300฿（約1,500円）2〜3人前", "hours": "毎日 15:30–23:00頃", "r": "4.3（860件）", "why": "道端の席で焼く地元の人気店。行列あり。ビールで盛り上がる夜向き。", "warn": "現金のみ"}, {"n": "カオトム・ペッ サパーン3", "th": "ข้าวต้มเป็ด สะพาน 3", "tier": "lo", "a": "home", "t": ["ev"], "lat": 13.7062525, "lng": 100.5261793, "id": "ChIJ-VtveLSY4jARNfZGaMditAE", "dish": "アヒルの雑炊、モツ、アヒルの血", "price": "安い", "hours": "毎日 16:00–22:00", "r": "4.3（256件）", "why": "チャン通りの定番。アヒルの血は珍食枠。"}, {"n": "Suan Ruen Fish Porridge", "th": "สวนเรือน ข้าวต้มปลา", "tier": "lo", "a": "home", "t": ["ev", "lt"], "lat": 13.7085035, "lng": 100.5156633, "id": "ChIJiZrSoLmY4jARaAIABG_tfHk", "dish": "ハタの魚粥、牡蠣", "price": "安い〜普通", "hours": "毎日 17:30–24:00", "r": "4.2（167件）", "why": "2代続く魚粥の店。口コミに「観光客向けではない」とある。"}, {"n": "Esarn Laan Shop", "th": "อีสานหลาน", "tier": "lo", "a": "home", "t": ["ev", "lt"], "lat": 13.7063371, "lng": 100.5253312, "id": "ChIJNerEdLSY4jARfHXx_IYX5rU", "dish": "イサーン料理、ラープ、チムチュム鍋", "price": "安い〜普通", "hours": "火〜日 18:00–翌2:00（月休）", "r": "4.2（169件）", "why": "屋台から始まって店舗を構えた人気店。18時台に行くのが確実。"}, {"n": "Kimpo Fish Porridge", "th": "ข้าวต้มปลากิมโป้", "tier": "lo", "a": "home", "t": ["ev"], "lat": 13.7098633, "lng": 100.5112686, "id": "ChIJ41uFH7-Y4jARb8Eil67i7io", "dish": "マナガツオの魚粥、牡蠣の卵焼き", "price": "2品で450฿（約2,250円）の口コミ", "hours": "毎日 16:30–23:00", "r": "4.5（1,565件）", "why": "チャルンクルン通りの老舗カオトム。Heng Hengの隣なのではしごもできる。"}, {"n": "ホー・ジア", "th": "หอเจี๊ยะ นราธิวาสฯ17", "tier": "lo", "a": "home", "t": ["ev", "lt"], "lat": 13.714037, "lng": 100.5345541, "id": "ChIJffaFRbmf4jAR-U8O1vBxODs", "dish": "雑炊、トムヤムクン、カニ炒飯", "price": "安い", "hours": "毎日 17:00–翌3:00", "r": "4.7（83件）", "why": "宿から一番近い深夜営業。飲んだ後の締めに。"}, {"n": "プレーウ・ナコンパトム", "th": "เปลวนครปฐม ก๋วยเตี๋ยวต้มยำโบราณ", "tier": "lo", "a": "home", "t": ["am", "lu"], "lat": 13.7135069, "lng": 100.5266649, "id": "ChIJUUaqOwCZ4jAR-8lsIuJqIkE", "dish": "昔ながらのトムヤム麺", "price": "安い", "hours": "月〜土 9:00–21:00（日休）", "r": "4.6（54件）", "why": "ミシュラン掲載店のサトーン支店。朝食や軽い昼に。"}, {"n": "チムチュム・チャルンラート", "th": "จิ้มจุ่มเจริญราษฎร์", "tier": "lo", "a": "home", "t": ["ev", "lt"], "lat": 13.6944619, "lng": 100.5120218, "id": "ChIJwXqAVqGY4jARLB7ZH11onwg", "dish": "チムチュム鍋、豚トロ焼き、レバー", "price": "安い〜普通", "hours": "毎日 15:00–翌2:00", "r": "4.3（124件）", "why": "路上の鍋屋。ソムタムはかなり辛いので注意。"}, {"n": "Makor TumKongMueng", "th": "มะกอก ตำของเมือง", "tier": "lo", "a": "home", "t": ["lu", "ev"], "lat": 13.6908598, "lng": 100.5026027, "id": "ChIJU7FxF56Y4jARNoe9fVved7o", "dish": "イサーン料理、焼き魚、ソムタム・プー", "price": "安い〜普通", "hours": "毎日 10:30–21:30", "r": "4.3（273件）", "why": "地元の人が何年も通う店。辛いもの好き向け。"}, {"n": "Som Tam Jay So", "th": "ส้มตำเจ๊โส", "tier": "lo", "a": "silom", "t": ["lu"], "lat": 13.7250673, "lng": 100.5325952, "id": "ChIJi6rkpi2f4jAR2Bf4L22I7As", "dish": "ソムタム、ガイヤーン、豚トロ", "price": "1品40〜80฿（約200〜400円）", "hours": "月〜土 11:00–17:30（日休）", "r": "4.2（1,133件）", "why": "オフィス街裏の屋外食堂。昼に売り切れ次第終了。", "warn": "辛さ調整なし"}, {"n": "Baan Somtum Sathorn", "th": "บ้านส้มตำ สาทร", "tier": "lo", "a": "silom", "t": ["lu", "ev"], "lat": 13.7207012, "lng": 100.5205297, "id": "ChIJKyRwBs-Y4jARYGe3Dw40LoI", "dish": "ソムタム各種、手羽先", "price": "安い〜普通", "hours": "毎日 11:00–22:00", "r": "4.4（3,818件）", "why": "タイ人が外国人の同僚を連れて行く店。冷房あり、カード可。"}, {"n": "Grand Sanyod", "th": "แสนยอด", "tier": "lo", "a": "silom", "t": ["lu", "ev"], "lat": 13.7188385, "lng": 100.5176718, "id": "ChIJi8XyU9Oe4jARrOjDdixXim0", "dish": "炭火焼きのアヒル、広東料理", "price": "100〜500฿（約500〜2,500円）", "hours": "毎日 10:00–21:00", "r": "4.2（2,266件）", "why": "小さな麺屋から始まった60年の老舗。3人で取り分けるのに向く。"}, {"n": "Laem Charoen Seafood（シーロム）", "th": "แหลมเจริญซีฟู้ด สีลม", "tier": "lo", "a": "silom", "t": ["lu", "ev"], "lat": 13.7283844, "lng": 100.5346196, "id": "ChIJ06KZDhuZ4jARqd0uECJtFAA", "dish": "名物の白身魚の揚げ物、カニ、トムヤム", "price": "3人で989฿（約4,950円）の口コミ", "hours": "Googleに記載なし（店に確認）", "r": "4.1（676件）", "why": "タイの家族連れが使う海鮮チェーン。BTSから近く、冷房のある店で海鮮を安く。"}, {"n": "Prachak（ローストダック）", "th": "ประจักษ์เป็ดย่าง", "tier": "lo", "a": "silom", "t": ["am", "lu"], "lat": 13.7203757, "lng": 100.5160568, "id": "ChIJVR1_rsWY4jAR0BqRhCK_sbM", "dish": "アヒルのせ麺、ワンタン、焼豚", "price": "安い", "hours": "毎日 8:00–20:30", "r": "4.3（4,326件）", "why": "1909年創業の4代目。BTSサパーンタクシン駅から歩ける。"}, {"n": "Jok Prince", "th": "โจ๊กปรินซ์ บางรัก", "tier": "lo", "a": "silom", "t": ["am", "lt"], "lat": 13.7208579, "lng": 100.516151, "id": "ChIJ-bdNrsWY4jARg21vixZMkKc", "dish": "炭火で炊くお粥と肉団子", "price": "安い", "hours": "毎日 6:00–13:00／15:00–翌3:00", "r": "4.3（3,503件）", "why": "観光客が見落としがちという口コミ。朝食にも深夜にも使える。"}, {"n": "ナイレック・ウアン", "th": "ก๋วยจั๊บนายเล็ก(อ้วน)", "tier": "lo", "a": "china", "t": ["ev", "lt"], "lat": 13.7409757, "lng": 100.5083863, "id": "ChIJ-WLr9CGZ4jARupTfwI9F3wg", "dish": "胡椒スープの巻き麺（クイジャップ）", "price": "60฿（約300円）", "hours": "火〜日 18:00–翌0:30（月休）", "r": "4.3（322件）", "why": "子どもの頃から通うという地元客の口コミ。スープはかなり胡椒が辛い。"}, {"n": "Jok One Table", "th": "จกโต๊ะเดียว", "tier": "lo", "a": "china", "t": ["am", "lu"], "lat": 13.7434771, "lng": 100.5099772, "id": "ChIJB6taHcCZ4jARwVGY20Vy5dI", "dish": "エビワンタン、浮き袋のスープ", "price": "スープ100฿（約500円）", "hours": "毎日 8:00–18:30", "r": "4.4（589件）", "why": "市場の中の小さな店。フードツアーも来るので朝早めが空いている。"}, {"n": "Kolun.H（海南麺）", "th": "ขนมจีนไหหลำโกหลุ่น", "tier": "lo", "a": "old", "t": ["am", "lu"], "lat": 13.7535363, "lng": 100.4999961, "id": "ChIJAeSw3ROZ4jARDkZrxFVX6JI", "dish": "海南風の米麺、カリカリ豚", "price": "安い", "hours": "火〜日 8:00–15:00（月休）", "r": "4.4（947件）", "why": "1997年から地域の人に愛される店。三大寺院の日の昼に。"}, {"n": "カオゲーン・トンポー", "th": "ร้านข้าวแกงต้นโพธิ์", "tier": "lo", "a": "old", "t": ["am"], "lat": 13.7534812, "lng": 100.4894573, "id": "ChIJd-UucKaZ4jARbw7h2utFBZw", "dish": "ぶっかけ飯（カレー2品のせ）", "price": "2品40฿の口コミ（2023年）", "hours": "毎日 6:00–13:00", "r": "4.5（15件）", "why": "王宮近くの路地の大きな菩提樹の下の食堂。10時を過ぎると品切れが増える。"}, {"n": "タラートプルー市場", "th": "ตลาดพลู", "tier": "lo", "a": "thon", "t": ["lu", "ev"], "lat": 13.720867, "lng": 100.4773391, "id": "ChIJKbaIf16Y4jARc0vDYRX4Bi8", "dish": "屋台の食べ歩き、海鮮粥、卵黄のかき氷", "price": "安い", "hours": "毎日 9:00–24:00頃", "r": "4.5（4,963件）", "why": "「観光客を一人も見なかった」という口コミ。14時以降が店がそろう。"}, {"n": "ピムムーチュム", "th": "พิมหมูจุ่ม เจริญนคร48", "tier": "lo", "a": "thon", "t": ["ev"], "lat": 13.7093023, "lng": 100.4953157, "id": "ChIJQ8y9l2KZ4jARth5Z20m6WRI", "dish": "ムーチュム鍋、豚トロ焼き、トムヤム", "price": "安い", "hours": "木〜火 16:30–23:00（水休）", "r": "4.3（129件）", "why": "扇風機だけの地元店。待ち時間は長め。", "warn": "12/30（水）休み"}], NG=[["Lon Lon Local Diner", "口コミに「観光客でいっぱい」「外国人向けの味」"], ["The Local Canteen", "Lon Lonと同じ系列・同じ場所。外国人客が中心"], ["Thai Lert ムーガタ（チャン通り）", "★4.9・3,139件と不自然に高評価。外国人への接客が悪いという口コミ"], ["Tuengnua Tuengtua", "TikTokで話題の眺め目当て。料理は普通との口コミ"], ["Aroy Tatien", "ワット・アルンの写真スポット横。★4.8と高すぎ"], ["Somsak Pu-ob", "料理まで3時間待ちの口コミ。費用対効果が低い"], ["タラートプルーのボートヌードル店", "★5.0・18件と件数が少なく評価が不自然"], ["Baan Ice（ICONSIAM店）", "★4.8・2,513件と高すぎ。観光モール内"], ["nahm", "ホテル内で、口コミの大半が宿泊客と旅行者"], ["Khua Kling Pak Sod（スリウォン店）", "ホテル内の店舗で口コミが旅行者中心。トンロー本店を採用"]], DAYS=[{"d": "12/29", "w": "火", "title": "出発・バンコク到着", "items": [["02:00", "大関さんお迎え（八王子）", ""], ["05:20", "かずお迎え", ""], ["05:30", "日暮里駅に到着", ""], ["05:45", "スカイライナー3号 日暮里発", "座席指定済み"], ["06:22", "空港第2ビル駅に到着", ""], ["06:45", "成田空港に到着（出発2時間半前）", ""], ["09:15", "XJ601 成田発", "往路の座席は指定済み"], ["14:40", "ドンムアン空港着（現地時間）", "入国にはTDACのQRコードが必要"], ["夕方", "宿（サトーン）へ移動、チェックイン", "空港からの交通は未定"], ["夜", "夕食：Hia Wan Khao Tom Pla か Heng Heng Korat BBQ", "宿から車で5〜15分"]]}, {"d": "12/30", "w": "水", "title": "三大寺院とローカル飯", "items": [["午前", "ワット・アルン → 渡し船 → ワット・ポー → 王宮", "ツアー不要。日本語の客引きに注意"], ["昼", "昼食：Kolun.H（海南麺）か カオゲーン・トンポー", "王宮周辺"], ["午後", "運河のロングテールボート など", "未定"], ["夜", "ムエタイ観戦 または ナイトライフ", "未定。ピムムーチュムは水曜定休"]]}, {"d": "12/31", "w": "木", "title": "大晦日・年越し花火", "items": [["日中", "ローカル観光・休憩", "未定"], ["夜", "予約した年越し会場で花火", "会場は未定（年越しタブ参照）"]]}, {"d": "1/1", "w": "金", "title": "最終日", "items": [["午前", "チェックアウト、荷物を預ける", "預け先は未定"], ["日中", "グルメ・買い物", ""], ["22:40", "ドンムアン空港に到着（余裕を持つ案）", "遅くとも23:10まで"]]}, {"d": "1/2", "w": "土", "title": "帰国", "items": [["01:40", "XJ602 ドンムアン発", "復路の座席は未確認"], ["09:45", "成田着（日本時間）", ""]]}], TODO=[["年越し会場を決めて予約", "3人の予算上限を決める。巨大花火を混雑なしで見るのが最優先", false], ["復路（XJ602）の座席指定", "往路は指定済み", false], ["受託手荷物の追加", "AirAsiaの表示：20kgで1人5,440円（通常6,050円）。12/20時点", false], ["TDAC（タイ入国カード）を3人とも提出", "12/26〜12/29の間に公式サイトで", false], ["空港（ドンムアン）→宿の交通", "Grab・Bolt・タクシーなど", false], ["1/1の荷物預け先", "宿で預かってもらえるか確認", false], ["12/30夜の予定（ムエタイ or ナイトライフ）", "", false], ["常備薬を買う", "準備タブの一覧参照", false], ["スカイライナーの座席指定", "3号（05:45日暮里発）", true], ["往路（XJ601）の座席指定", "", true]], NYE=[["The Salil Riverside", "川沿い・立ち見", "3,025฿〜（約15,000円）", "2ドリンク付き。ICONSIAMの花火方面", "https://megatix.in.th/events/new-years-eve-party-2027", "river"], ["Bangkok Island Party Boat", "DJ船", "料金要確認", "船上パーティー", "https://megatix.in.th/events/nye-boat-party", "river"], ["Viva Alangka / Opulence", "クルーズ", "5,900 / 6,900฿", "過去の候補", "https://praewbkk.com/event.php?e=newyear&lang=en", "river"], ["sala rattanakosin", "川沿い・ワットアルン方面", "8,900฿++", "高め", "https://www.salahospitality.com/rattanakosin-bangkok/happenings/chao-phraya-new-years-eve/", "river"], ["The Siam", "ディナー・船", "19,710฿++", "かなり高額", "https://www.thesiamhotel.com/offers/new-years-eve-dinner-countdown-celebration", "river"], ["MIDNIGHT BLOOM（Gaysorn Tower）", "屋外ガーデン・DJ", "2,350฿〜（約11,750円）", "CentralWorld方面の花火", "https://megatix.in.th/events/midnight-bloom-nye-countdown-gathering-27", "outdoor"], ["RedSquare", "DJ・飲み放題", "4,950฿", "街の花火", "https://megatix.in.th/events/midnight-luminance-new-years-eve-party-2027", "outdoor"], ["Bar.Yard（キンプトン・マーライ）", "40階", "1,590฿〜", "開催年を要確認", "https://megatix.in.th/events/countdown-party-2026-at-baryard-kimpton-maa-lai-bangkok", "outdoor"], ["Pastel", "DJ", "3,500฿", "街の花火", "https://pastelbangkok.com/new-year-eve/", "outdoor"], ["Nimitr Terrace", "立ち見・飲み放題", "2,000฿++", "", "https://137pillarshotels.com/ja/offers/nimitr-countdown-beverage-package/", "outdoor"], ["Westin Beyond Altitude", "アソーク・DJ", "1,000฿〜", "花火が見えるか未確認", "https://megatix.in.th/events/madstashwestin-nye2027", "outdoor"], ["Rum & Orange Rooftop", "アフロ系DJ", "700฿〜", "花火の方向未確認", "https://megatix.in.th/events/afro-groove-new-year-rum-orange-rooftop", "outdoor"], ["la Luna", "BBQ・DJ", "早割1,290฿", "花火未確認", "https://www.lumenbkkudomsuk.com/copy-of-offer/udomsuk-muanjoy-rooftop-countdown-part", "outdoor"], ["Sky on 20", "DJ・飲み放題", "早割4,500฿", "", "https://www.novotelbangkoksukhumvit20.com/festive-season-in-bangkok/midnight-snowfall/", "outdoor"], ["View Rooftop", "CentralWorld至近", "条件要確認", "ディナー予約特典・VIP席", "https://viewrooftopbarbangkok.com/offer/bangkok-new-years-eve-countdown/", "outdoor"], ["Sky Beach Mahanakhon", "高層ルーフトップ", "12,000฿++〜", "高額", "https://megatix.in.th/events/new-years-eve-skybeach", "outdoor"], ["Cloud 36", "川を見下ろす高層", "4人席35,000฿", "高額", "https://megatix.in.th/events/take-off-above-the-river-into-2027", "outdoor"], ["Octave", "ルーフトップ", "10,999฿〜", "高額", "https://megatix.in.th/events/octave-rooftop-present-wonderscape-countdown-party-2027", "outdoor"]], MEDS=[["新ビオフェルミンSプラス", "整腸。旅行者下痢の予防効果は確立していない", "https://www.amazon.co.jp/s?k=新ビオフェルミンSプラス"], ["ピタリット", "急な下痢の対症療法（ロペラミド）。予防には飲まない。発熱・血便・強い腹痛のときは使わず受診", "https://www.amazon.co.jp/s?k=ピタリット"], ["タイレノールA", "痛み止め（アセトアミノフェン）。デング熱が疑われるときはイブプロフェン等を避けて受診", "https://www.amazon.co.jp/s?k=タイレノールA"], ["OS-1パウダー", "下痢・嘔吐のときの脱水対策", "https://www.amazon.co.jp/s?k=OS-1+パウダー"]], PREP=[["TDAC（タイ入国カード）", "到着前3日以内に、3人それぞれ公式サイトで提出。QRコードを保存。名前の似た代行サイトに注意", "https://tdac.immigration.go.th/"], ["配車アプリ", "Grab と Bolt を入れておく", ""], ["通信", "eSIM か SIM を用意", ""], ["お金", "現金（バーツ）とカード。換算は1฿＝約5円", ""], ["機内持ち込み", "AirAsiaは7kgまで。空港で超えると追加料金", ""], ["電子タバコ", "タイでは規制が厳しいので持ち込まない", ""]];
+const DATES=[[2026,11,29],[2026,11,30],[2026,11,31],[2027,0,1],[2027,0,2]];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=id=>document.getElementById(id);
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const HOME={lat:13.7163511,lng:100.5315878},rad=d=>d*Math.PI/180;
 const dist=(a,b)=>{const x=Math.sin(rad(b.lat-a.lat)/2)**2+Math.cos(rad(a.lat))*Math.cos(rad(b.lat))*Math.sin(rad(b.lng-a.lng)/2)**2;return 12742*Math.asin(Math.sqrt(x))};
 const TIER={hi:["高級","1万円","var(--hi)"],mid:["中堅","5千円","var(--mid)"],lo:["低単価","1〜2千円","var(--lo)"]};
 const T={am:"朝",lu:"昼",ev:"夜",lt:"深夜OK"};
 const A={home:"宿の近く",silom:"シーロム・サトーン",city:"中心部",china:"中華街",old:"旧市街",thon:"川向こう"};
 const gm=s=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(s.th)+"&query_place_id="+s.id;
+const nav=s=>"https://www.google.com/maps/dir/?api=1&destination="+encodeURIComponent(s.th)+"&destination_place_id="+s.id;
 
-/* next up */
-{const now=new Date(),dep=new Date(2026,11,29,2,0),ret=new Date(2027,0,2,9,45);
- const days=Math.ceil((new Date(2026,11,29)-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5);
- $("next").innerHTML=now<dep?`<b>出発まであと${days}日</b>次の締め切り：TDACは12/26〜12/29に提出`:now<ret?`<b>旅行中</b>帰りの便は1/2 01:40 ドンムアン発（1/1 22:40までに空港へ）`:`<b>おつかれさまでした</b>`;}
+/* converter */
+const RATE=5;
+$("convBtn").addEventListener("click",()=>{const o=$("conv").classList.toggle("on");$("convBtn").setAttribute("aria-expanded",o);if(o)$("thb").focus()});
+$("thb").addEventListener("input",()=>{const v=parseFloat($("thb").value);$("jpy").value=isNaN(v)?"":Math.round(v*RATE)});
+$("jpy").addEventListener("input",()=>{const v=parseFloat($("jpy").value);$("thb").value=isNaN(v)?"":Math.round(v/RATE)});
 
-/* plan */
-$("todo").innerHTML=TODO.map(([t,n,d])=>`<li class="${d?"done":""}"><div class="mk">${d?"✓":""}</div><div><b>${esc(t)}</b>${n?`<span>${esc(n)}</span>`:""}</div></li>`).join("");
-$("days").innerHTML=DAYS.map(d=>`<div class="card day"><div class="dt"><h3>${esc(d.d)}（${esc(d.w)}）</h3><span>${esc(d.title)}</span></div><ul class="tl">${d.items.map(([t,x,n])=>`<li><div class="t">${esc(t)}</div><div>${esc(x)}${n?`<span class="n">${esc(n)}</span>`:""}</div></li>`).join("")}</ul></div>`).join("");
+/* plan: today and next */
+const now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+const di=DATES.findIndex(([y,m,d])=>+new Date(y,m,d)===+today);
+const mins=t=>/^\d\d:\d\d$/.test(t)?+t.slice(0,2)*60+ +t.slice(3):null;
+let nx=null;
+if(di>=0){const cur=now.getHours()*60+now.getMinutes();
+  for(let d=di;d<DAYS.length&&!nx;d++)for(let i=0;i<DAYS[d].items.length;i++){const m=mins(DAYS[d].items[i][0]);if(d>di||m===null||m>=cur){nx=[d,i];break}}}
+else if(today<new Date(2026,11,29))nx=[0,0];
+const dleft=Math.round((new Date(2026,11,29)-today)/864e5);
+$("count").innerHTML=dleft>0?`<b>${dleft}</b><span>日後に出発（12/29）</span>`:di>=0?`<b>${di+1}</b><span>日目（${DAYS[di].d}）</span>`:"";
+if(nx){const d=DAYS[nx[0]],it=d.items[nx[1]];$("now").innerHTML=`<div class="lab">次の予定</div><div class="big">${esc(d.d)}（${esc(d.w)}）${esc(it[0])}　${esc(it[1])}</div>${it[2]?`<div class="meta">${esc(it[2])}</div>`:""}`}
+else $("now").innerHTML=`<div class="lab">おつかれさまでした</div><div class="big">旅行は終了しました</div>`;
+if(dleft>0&&dleft<=9)$("now").innerHTML+=`<div class="meta" style="margin-top:8px;color:var(--acc);font-weight:700">TDAC（タイ入国カード）は12/26〜12/29に3人とも提出</div>`;
+
+$("days").innerHTML=DAYS.map((d,k)=>{const past=di>=0?k<di:today>new Date(2027,0,2);const open=di>=0?k===di:k===0&&!past;
+  return `<details class="day${past?" past":""}"${open?" open":""}><summary><h3>${esc(d.d)}（${esc(d.w)}）</h3><span class="tt">${esc(d.title)}</span>${k===di?`<span class="today">今日</span>`:""}</summary><ul class="tl">${d.items.map(([t,x,n],i)=>`<li${nx&&nx[0]===k&&nx[1]===i?' class="nx"':""}><div class="t">${esc(t)}</div><div>${esc(x)}${n?`<span class="n">${esc(n)}</span>`:""}</div></li>`).join("")}</ul></details>`}).join("");
+
+let done=store.get("bkk-todo-v1",null);if(!done){done={};TODO.forEach(([t,,d])=>{if(d)done[t]=1})}
+function todo(){const n=TODO.filter(([t])=>done[t]).length;$("todoTxt").textContent=`${TODO.length}件中 ${n}件 完了`;$("todoBar").style.width=(n/TODO.length*100)+"%";
+  $("todo").innerHTML=TODO.map(([t,note])=>`<li><button data-t="${esc(t)}" aria-pressed="${!!done[t]}"><span class="mk">${done[t]?"✓":""}</span><span><b>${esc(t)}</b>${note?`<span>${esc(note)}</span>`:""}</span></button></li>`).join("")}
+$("todo").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const t=b.dataset.t;if(done[t])delete done[t];else done[t]=1;store.set("bkk-todo-v1",done);todo()});
+todo();
 
 /* food */
-let fr="all",ft="all",fa="all";
-S.forEach(s=>s.km=dist(HOME,s));
-const seg=()=>{$("seg").innerHTML=[["all","すべて",S.length+"軒"],...Object.entries(TIER).map(([k,v])=>[k,v[0],v[1]])].map(([k,a,b])=>`<button data-k="${k}" aria-pressed="${fr===k}">${a}<small>${b}</small></button>`).join("")};
-const chips=(id,obj,cur)=>$(id).innerHTML=[["all","すべて"],...Object.entries(obj)].map(([k,v])=>`<button data-k="${k}" aria-pressed="${k===cur}">${esc(v)}</button>`).join("");
+let fr="all",ft="all",fa="all",q="",sort="rec",fav=store.get("bkk-fav-v1",{});
+S.forEach((s,i)=>{s.km=dist(HOME,s);s.i=i});
+const chips=(id,obj,cur)=>$(id).innerHTML=Object.entries(obj).map(([k,v])=>`<button data-k="${k}" aria-pressed="${k===cur}">${esc(v)}</button>`).join("");
 function food(){
-  seg();chips("tchips",T,ft);chips("achips",A,fa);
-  const rows=S.filter(s=>(fr==="all"||s.tier===fr)&&(ft==="all"||s.t.includes(ft))&&(fa==="all"||s.a===fa));
+  $("seg").innerHTML=[["all","すべて",S.length+"軒"],...Object.entries(TIER).map(([k,v])=>[k,v[0],v[1]])].map(([k,a,b])=>`<button data-k="${k}" aria-pressed="${fr===k}">${a}<small>${b}</small></button>`).join("");
+  chips("tchips",{all:"すべての時間",fav:"★ お気に入り",...T},ft);chips("achips",{all:"すべてのエリア",...A},fa);
+  const ql=q.trim().toLowerCase();
+  let rows=S.filter(s=>(fr==="all"||s.tier===fr)&&(ft==="all"||(ft==="fav"?fav[s.n]:s.t.includes(ft)))&&(fa==="all"||s.a===fa)&&(!ql||[s.n,s.th,s.dish,s.why].join(" ").toLowerCase().includes(ql)));
+  if(sort==="near")rows=rows.slice().sort((a,b)=>a.km-b.km);
   $("cnt").textContent=rows.length+"軒";
-  $("shops").innerHTML=rows.map(s=>`<div class="card shop"><h3>${esc(s.n)}</h3><div class="th">${esc(s.th)}</div>
-  <div class="row"><span class="tier" style="background:${TIER[s.tier][2]}">${TIER[s.tier][0]}</span>${s.t.map(t=>`<span>${T[t]}</span>`).join("")}<span>${esc(A[s.a])}・宿から${s.km.toFixed(1)}km</span>${s.warn?`<span class="w">${esc(s.warn)}</span>`:""}</div>
-  <p><b>${esc(s.dish)}</b></p><p>${esc(s.why)}</p>
-  <p class="sub">${esc(s.price)}<br>${esc(s.hours)}<br>Google ★${esc(s.r)}</p>
-  <div class="acts"><a class="btn" href="${gm(s)}" target="_blank" rel="noopener">Googleマップで開く</a></div></div>`).join("")||`<div class="card">条件に合う店がありません。</div>`;
+  $("shops").innerHTML=rows.map(s=>`<div class="card shop"><div class="top"><h3>${esc(s.n)}</h3><button class="fav" data-n="${esc(s.n)}" aria-pressed="${!!fav[s.n]}" aria-label="お気に入り">${fav[s.n]?"★":"☆"}</button></div>
+  <div class="row"><span class="tier" style="background:${TIER[s.tier][2]}">${TIER[s.tier][0]}</span><span>${s.t.map(t=>T[t]).join("・")}</span><span>・宿から${s.km.toFixed(1)}km</span>${s.warn?`<span class="w">${esc(s.warn)}</span>`:""}</div>
+  <p class="dish">${esc(s.dish)}</p>
+  <details><summary>くわしく</summary><p>${esc(s.why)}</p><p class="sub">${esc(s.th)}<br>価格：${esc(s.price)}<br>営業：${esc(s.hours)}<br>Google ★${esc(s.r)}</p></details>
+  <div class="acts"><a class="btn" href="${nav(s)}" target="_blank" rel="noopener">ここへ行く</a><a class="btn ghost" href="${gm(s)}" target="_blank" rel="noopener">店の情報</a></div></div>`).join("")||`<div class="card">条件に合う店がありません。</div>`;
 }
 $("seg").addEventListener("click",e=>{const b=e.target.closest("button");if(b){fr=b.dataset.k;food()}});
 $("tchips").addEventListener("click",e=>{const b=e.target.closest("button");if(b){ft=b.dataset.k;food()}});
 $("achips").addEventListener("click",e=>{const b=e.target.closest("button");if(b){fa=b.dataset.k;food()}});
+$("q").addEventListener("input",()=>{q=$("q").value;food()});
+$("sort").addEventListener("change",()=>{sort=$("sort").value;food()});
+$("shops").addEventListener("click",e=>{const b=e.target.closest(".fav");if(!b)return;const n=b.dataset.n;if(fav[n])delete fav[n];else fav[n]=1;store.set("bkk-fav-v1",fav);food()});
 $("ng").innerHTML=NG.map(([n,w])=>`<li><b>${esc(n)}</b>：${esc(w)}</li>`).join("");$("ngc").textContent=NG.length;
 food();
 
 /* nye */
-let nk="all";const NK={river:"川沿い・船",outdoor:"屋外・ルーフトップ"};
-function nye(){chips("nchips",NK,nk);$("nye").innerHTML=NYE.filter(x=>nk==="all"||x[5]===nk).map(([n,a,p,note,u])=>`<div class="card nye"><h3>${esc(n)}</h3><div class="sub">${esc(a)}</div><div class="price">${esc(p)}</div>${note?`<p style="margin:4px 0">${esc(note)}</p>`:""}<a class="btn ghost" style="margin-top:8px" href="${esc(u)}" target="_blank" rel="noopener">予約ページを見る</a></div>`).join("")}
+let nk="all";const NK={all:"すべて",river:"川沿い・船",outdoor:"屋外・ルーフトップ"};
+function nye(){chips("nchips",NK,nk);$("nye").innerHTML=NYE.filter(x=>nk==="all"||x[5]===nk).map(([n,a,p,note,u])=>`<div class="card"><h3 style="font-size:18px">${esc(n)}</h3><div class="sub">${esc(a)}</div><div style="font-weight:700;font-size:17px">${esc(p)}</div>${note?`<p style="margin:4px 0">${esc(note)}</p>`:""}<a class="btn ghost" style="margin-top:8px" href="${esc(u)}" target="_blank" rel="noopener">予約ページを見る</a></div>`).join("")}
 $("nchips").addEventListener("click",e=>{const b=e.target.closest("button");if(b){nk=b.dataset.k;nye()}});nye();
 
 /* prep */
@@ -234,10 +306,14 @@ $("meds").innerHTML=MEDS.map(([t,n,u])=>`<div class="card"><b>${esc(t)}</b><p st
 
 /* tabs */
 const tabs=["plan","flight","food","nye","prep"];
-function route(){const h=location.hash.slice(1),k=tabs.includes(h)?h:"plan";document.querySelectorAll("section[data-tab]").forEach(s=>s.classList.toggle("on",s.dataset.tab===k));document.querySelectorAll("nav.tabs a").forEach(a=>{if(a.getAttribute("href")==="#"+k)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});scrollTo(0,0)}
+function route(){const h=location.hash.slice(1),k=tabs.includes(h)?h:"plan";
+  document.querySelectorAll("section[data-tab]").forEach(s=>s.classList.toggle("on",s.dataset.tab===k));
+  document.querySelectorAll("nav.tabs a").forEach(a=>{if(a.getAttribute("href")==="#"+k)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+  scrollTo(0,0)}
 addEventListener("hashchange",route);route();
-addEventListener("claude:export",e=>e.detail.setRows("#shops",S.map(s=>({"価格帯":TIER[s.tier][0],"店名":s.n,"名物":s.dish,"価格":s.price,"営業":s.hours,"Google評価":s.r,"地図":gm(s)}))));
+addEventListener("claude:export",e=>e.detail.setRows("#shops",S.map(s=>({"価格帯":TIER[s.tier][0],"店名":s.n,"名物":s.dish,"価格":s.price,"営業":s.hours,"Google評価":s.r,"お気に入り":fav[s.n]?"★":"","地図":gm(s)}))));
 }
 </script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
