@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>バンコク旅行 2026</title>
-<meta name="claude:search" content="男3人のバンコク旅行（12/29〜1/2）を一括管理するページ。やることリストと出発日の予定、フライト、検索とお気に入りができるご飯屋リスト（高級・中堅・低単価、店の雰囲気つき）、観光地や空港へのGoogleマップ道案内、年越し会場の候補、準備リスト、バーツと円の換算、宿へのナビをタブで使える。旅のしおり、トラベルアプリ風。">
+<meta name="claude:search" content="男3人のバンコク旅行（12/29〜1/2）を一括管理するページ。出発日の予定、やることリスト、フライト、検索とお気に入りができるご飯屋リスト（高級・中堅・低単価、店の雰囲気つき）、観光地や空港へのGoogleマップ道案内、年越し会場の候補、準備リスト、バーツと円の換算、宿へのナビをタブで使える。旅のしおり、トラベルアプリ風。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -95,12 +95,6 @@ details.day.past{opacity:.6}
 .prog i{display:block;height:100%;background:var(--ok)}
 </style>
 <section data-tab="plan">
-  <h2 class="sec-h">やることリスト</h2>
-  <div class="card">
-    <div class="sub" id="todoTxt"></div><div class="prog"><i id="todoBar"></i></div>
-    <ul class="todo" id="todo"></ul>
-    <p class="sub" style="margin:8px 0 0">チェックはこのスマホにだけ保存されます。</p>
-  </div>
   <h2 class="sec-h">旅程</h2>
   <p class="sub" style="margin-top:-4px">12/30以降は未定です。帰りの便はフライトタブにあります。</p>
   <div id="days"></div>
@@ -223,6 +217,12 @@ dl.kv dd{margin:0}
 </section>
 
 <section data-tab="prep">
+  <h2 class="sec-h">やることリスト</h2>
+  <div class="card">
+    <div class="sub" id="todoTxt"></div><div class="prog"><i id="todoBar"></i></div>
+    <ul class="todo" id="todo"></ul>
+    <p class="sub" style="margin:8px 0 0">チェックはこのスマホにだけ保存されます。</p>
+  </div>
   <h2 class="sec-h">準備</h2>
   <div id="prep"></div>
   <h2 class="sec-h">宿</h2>
