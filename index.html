@@ -214,9 +214,9 @@ header .q svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:
 <header class="dh">
   <div class="wrap bar">
     <a class="back" href="#home" aria-label="トップに戻る"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a>
-    <div class="ttl">バンコク<span>12/29 – 1/2</span></div>
-    <a class="q" href="https://www.google.com/maps/dir/?api=1&destination=36+Thanon+Naradhiwat+Rajanagarindra+Sathon+Bangkok+10120" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/></svg>宿へ</a>
-    <button class="q" id="convBtn" aria-expanded="false" aria-controls="conv"><svg viewBox="0 0 24 24"><path d="M7 7h13l-3-3M17 17H4l3 3"/></svg>฿ ⇄ 円</button>
+    <a class="ttl disp" href="#home">BKK ’26</a>
+    <a class="q" href="https://www.google.com/maps/dir/?api=1&destination=36+Thanon+Naradhiwat+Rajanagarindra+Sathon+Bangkok+10120" target="_blank" rel="noopener">( 宿へ )</a>
+    <button class="q" id="convBtn" aria-expanded="false" aria-controls="conv">( ฿⇄円 )</button>
   </div>
   <div class="wrap conv" id="conv">
     <div class="in">
@@ -288,7 +288,7 @@ section[data-tab].on{display:block}
 .info p{margin:0 0 14px;font-size:15px}
 </style>
 <section data-tab="flight">
-  <h2 class="h2">フライト</h2>
+  <h2 class="h2 t0">フライト</h2>
   <p class="lead">タイ・エアアジアX</p>
   <div class="pass">
     <div class="top">
@@ -405,7 +405,7 @@ section[data-tab].on{display:block}
 @media(max-width:430px){.spot{flex-wrap:wrap}.spot .bt{width:100%;padding-left:58px}.spot .bt a{flex:1;justify-content:center}}
 </style>
 <section data-tab="map">
-  <h2 class="h2">マップ</h2>
+  <h2 class="h2 t0">マップ</h2>
   <p class="lead">押すとGoogleマップが開きます。「行く」は今いる場所からの道案内です。</p>
   <div class="card info">
     <h3>宿からの移動のコツ</h3>
@@ -432,7 +432,7 @@ section[data-tab].on{display:block}
 .callout p{margin:0;font-size:15px}
 </style>
 <section data-tab="nye">
-  <h2 class="h2">年越し</h2>
+  <h2 class="h2 t0">年越し</h2>
   <p class="lead">12月31日（木）の夜</p>
   <div class="callout"><b>決め方</b><p>巨大花火を、混雑を避けて3人で楽しむのが最優先。ICONSIAMの花火なら川沿いか船、CentralWorldの花火なら中心部の屋外会場が向いています。</p></div>
   <h2 class="h2">おすすめ3案</h2>
@@ -473,7 +473,7 @@ section[data-tab].on{display:block}
 .prep a{display:inline-flex;margin-top:6px;font-size:14px;font-weight:600;text-underline-offset:3px;min-height:32px;align-items:center}
 </style>
 <section data-tab="prep">
-  <h2 class="h2">やること</h2>
+  <h2 class="h2 t0">やること</h2>
   <p class="lead">チェックはこのスマホにだけ保存されます。</p>
   <div class="prog"><span id="todoTxt"></span><i><em id="todoBar"></em></i></div>
   <ul class="todo" id="todo"></ul>
@@ -501,6 +501,87 @@ nav.tabs a[aria-current=page]{color:var(--acc)}
   <a href="#prep"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 3h6v3H9zM8.5 13l2.5 2.5 4.5-5"/></svg>やること</a>
 </div></nav>
 
+<style>
+/* ===== detail pages: front-page tone ===== */
+body:not(.home){--bg:#fbe5e1;--sf:#fff2ee;--card:#fffaf8;--ink:#151515;--sub:#6b4a45;--line:#ecc8c0;--acc:#ff4f1f;--ok:#1f8a3b;--sh:none;color-scheme:light;background:var(--bg)}
+body:not(.home) .h2.t0,body:not(.home) .hero{display:none}
+header.dh{background:var(--bg);border-bottom:1.5px solid var(--ink);backdrop-filter:none;-webkit-backdrop-filter:none}
+header.dh .ttl{flex:1;font-size:24px;text-decoration:none;color:var(--ink);font-weight:400}
+header.dh .back{border:1.5px solid var(--ink);background:transparent}
+header.dh .q{border:1.5px solid var(--ink);border-radius:0;background:transparent;font:600 12px/1 "Inter","Noto Sans JP",sans-serif;letter-spacing:.08em;min-height:38px;padding:0 10px}
+.conv input{background:var(--card);border:1.5px solid var(--ink)}
+/* section band */
+.sh{position:relative;margin:0 -20px 22px;height:46svh;min-height:280px;max-height:460px;overflow:hidden;color:#fff;background:#151515}
+.sh img,.sh svg.sc{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:kb 9s ease-out both}
+@keyframes kb{from{transform:scale(1.12)}to{transform:none}}
+.sh::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.6),rgba(0,0,0,.05) 60%),linear-gradient(90deg,rgba(0,0,0,.3),transparent 60%)}
+.sh .ring{position:absolute;z-index:1;left:-62%;top:50%;width:84%;aspect-ratio:1;transform:translateY(-50%);border:1.5px solid rgba(255,255,255,.85);border-radius:50%}
+.sh .tx{position:absolute;z-index:2;left:20px;right:20px;bottom:22px}
+.sh h1{font-family:"Anton","Noto Sans JP",sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(54px,16vw,112px);line-height:.92;margin:0}
+.sh h1 .l{display:inline-block;overflow:hidden;vertical-align:top}
+.sh h1 .l span{display:inline-block;animation:up .8s cubic-bezier(.2,.9,.1,1) both;animation-delay:calc(.15s + var(--i) * 40ms)}
+.sh .jp{font:700 15px/1 "Noto Sans JP",sans-serif;letter-spacing:.24em;margin-top:10px;animation:fade .6s .35s both}
+.sh .no{position:absolute;z-index:2;right:20px;top:18px;font:600 12px/1 "Inter",sans-serif;letter-spacing:.14em}
+.sh .pl{position:absolute;z-index:2;right:20px;bottom:26px;background:#151515;color:#fff;font:500 12px/1 "Inter","Noto Sans JP",sans-serif;padding:9px 14px;border-radius:999px;transform:rotate(-6deg);animation:pop2 .5s .6s cubic-bezier(.3,1.7,.5,1) both}
+@keyframes pop2{from{transform:scale(0) rotate(-6deg)}to{transform:scale(1) rotate(-6deg)}}
+/* type */
+body:not(.home) .h2{font-size:24px;display:flex;align-items:center;gap:10px}
+body:not(.home) .h2::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--acc);flex:none}
+body:not(.home) .lead{color:var(--sub)}
+/* surfaces */
+body:not(.home) .card,body:not(.home) .pass{background:var(--card);border:1.5px solid var(--ink);box-shadow:none;border-radius:20px}
+body:not(.home) .callout,body:not(.home) .note,body:not(.home) .hero{background:var(--card);border:1.5px dashed var(--ink)}
+body:not(.home) .btn{border-radius:999px;background:var(--ink);color:#fff;gap:10px;padding:0 8px 0 20px;justify-content:space-between}
+body:not(.home) .btn::after{content:"↗";display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--acc);color:#fff;font-size:14px;flex:none}
+body:not(.home) .btn.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink);padding:0 18px;justify-content:center}
+body:not(.home) .btn.line::after{display:none}
+.draft{border-color:var(--ink)!important;color:var(--ink)!important;background:transparent}
+/* timeline */
+body:not(.home) .tl .t{font:400 19px/1.3 "Anton","Inter",sans-serif;color:var(--acc);letter-spacing:.02em}
+body:not(.home) .tl .dot{box-shadow:inset 0 0 0 2.5px var(--acc);background:var(--bg)}
+body:not(.home) .tl li::before{background:var(--ink);opacity:.25}
+/* pass */
+.pass .ap{font:400 46px/1 "Anton",sans-serif!important;letter-spacing:.01em}
+.pass .cut{border-top-color:var(--ink)}
+.pass .lab{color:var(--ink)}
+.pass .bot b.ng{color:var(--acc)}
+.big2{font-family:"Anton","Inter",sans-serif!important;font-weight:400!important;font-size:40px!important;color:var(--acc)}
+/* food */
+.fbar{background:var(--bg)}
+.search{box-shadow:none;border:1.5px solid var(--ink);background:var(--card)}
+.search select{background:var(--bg);border:1px solid var(--ink)}
+.tiers{border-bottom:1.5px solid var(--ink)}
+.tiers button{color:var(--sub)}
+.tiers button[aria-pressed=true]{color:var(--ink);border-bottom:3px solid var(--acc)}
+body:not(.home) .chips button{border:1.5px solid var(--ink);background:transparent;font-weight:500}
+body:not(.home) .chips button[aria-pressed=true]{background:var(--ink);color:#fff;box-shadow:none}
+.shop .ph{border:1.5px solid var(--ink)}
+.shop .vb{background:#151515;color:#fff;transform:rotate(-4deg)}
+.shop .tierb{background:var(--acc)!important}
+.shop .km{font-family:"Anton","Inter",sans-serif;font-weight:400;font-size:17px;color:var(--acc)}
+.shop summary{text-decoration:none}
+.shop summary::before{content:"( ";}.shop summary::after{content:" )"}
+/* map / nye / todo */
+.spot,.nye,.prep{border-bottom:1.5px solid var(--line)}
+.spot .ic{background:var(--card);border:1.5px solid var(--ink)}
+.spot .ic svg{stroke:var(--ink)}
+.spot .bt a{border:1.5px solid var(--ink)}
+.spot .bt a.go{background:var(--ink);color:#fff}
+.grp h3{color:var(--acc)!important;font:400 18px/1 "Anton","Noto Sans JP",sans-serif!important;letter-spacing:.06em}
+.nye .p{font-family:"Anton","Noto Sans JP",sans-serif;font-weight:400;color:var(--acc);font-size:17px}
+.nye a::before{content:"( "}.nye a::after{content:" )"}.nye a{text-decoration:none}
+.prep a::before{content:"( "}.prep a::after{content:" )"}.prep a{text-decoration:none}
+.todo button{border-bottom:1.5px solid var(--line)}
+.todo .mk{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.todo [aria-pressed=true] .mk{background:var(--acc)}
+.prog i{background:var(--line)}.prog i em{background:var(--acc)}
+.excl{border-top:1.5px solid var(--ink)}
+/* nav */
+nav.tabs{background:var(--bg);border-top:1.5px solid var(--ink);backdrop-filter:none;-webkit-backdrop-filter:none}
+nav.tabs a{color:var(--ink)}
+nav.tabs a[aria-current=page]{color:var(--acc)}
+@media (prefers-reduced-motion:reduce){.sh img,.sh svg.sc,.sh h1 .l span,.sh .jp,.sh .pl{animation:none}}
+</style>
 <script>
 {
 const S=[{"n": "Saneh Jaan", "th": "เสน่ห์จันทน์", "tier": "hi", "a": "city", "t": ["lu", "ev"], "lat": 13.7355537, "lng": 100.5457857, "id": "ChIJUWI9ztie4jARZTiHjCyTWao", "dish": "宮廷系の伝統タイ料理、カオチェー", "price": "1人1,500〜3,000฿（約7,500〜15,000円）", "hours": "毎日 11:30–14:00／18:00–22:00", "r": "4.4（1,018件）", "why": "ミシュラン1つ星。タイ人の接待や記念日に使われる店。コースでもアラカルトでも頼める。", "warn": "要予約", "ic": "fine", "vibe": "fine"}, {"n": "Si Sawat", "th": "ศรีสวัสดิ์", "tier": "hi", "a": "silom", "t": ["lu", "ev"], "lat": 13.7260409, "lng": 100.5418823, "id": "ChIJwWJFYkWf4jARP7qsoGwGqX4", "dish": "川エビ焼き、牛ほほ肉のグリーンカレー、牛タン焼き", "price": "高め（口コミで「タイ料理としては高い」）", "hours": "月〜金 11:30–14:30／18:00–22:00、土日 11:30–22:00", "r": "4.4（210件）", "why": "2026年版ミシュラン掲載の新しめの店。小さな店内でにぎやか。", "warn": "要予約", "ic": "fine", "vibe": "rest"}, {"n": "Supanniga Eating Room（サトーン10）", "th": "ห้องทานข้าวสุพรรณิการ์ สาทร 10", "tier": "mid", "a": "silom", "t": ["lu", "ev"], "lat": 13.7231675, "lng": 100.5272183, "id": "ChIJafNEfM2Y4jARfWaQCWh02Ro", "dish": "カニカレー、キャベツの魚醤炒め、豚の干し肉", "price": "中堅（Google価格帯 ฿฿฿）", "hours": "毎日 11:30–24:00", "r": "4.5（1,591件）", "why": "祖母のトラート料理を出す店。宿から近く、遅くまで開いているので夜に使いやすい。", "ic": "thai", "vibe": "rest"}, {"n": "Krua Je Ngor（クルア・ジェー・ゴー）", "th": "ครัวเจ๊ง้อ", "tier": "mid", "a": "silom", "t": ["lu", "ev"], "lat": 13.7298872, "lng": 100.5182312, "id": "ChIJLzl6_tmY4jARzLErJC-pBR0", "dish": "潮州料理、カニの黒胡椒炒め、蒸し魚", "price": "中堅（大皿を取り分け）", "hours": "毎日 11:00–21:00（土日は21:30まで）", "r": "4.3（1,178件）", "why": "口コミに「ほぼ地元客」。タイの家族が集まりに使う中華系の海鮮店。英語は通じにくい。", "ic": "seafood", "vibe": "rest"}, {"n": "Khua Kling Pak Sod（トンロー）", "th": "คั่วกลิ้งผักสด ทองหล่อ", "tier": "mid", "a": "city", "t": ["lu", "ev"], "lat": 13.7290461, "lng": 100.5793108, "id": "ChIJe26gkKuf4jARIiXTKzB4REo", "dish": "南部タイ料理、クアクリン（辛い炒め）、ムーホン", "price": "中堅（Google価格帯 ฿฿฿）", "hours": "毎日 9:00–23:00", "r": "4.5（1,574件）", "why": "週末はタイの富裕層の家族客が多いという口コミ。かなり辛い。", "warn": "宿から遠め", "ic": "thai", "vibe": "rest"}, {"n": "Kuang Seafood（ラチャダー）", "th": "กวงทะเลเผา", "tier": "mid", "a": "city", "t": ["lu", "ev", "lt"], "lat": 13.772712, "lng": 100.5736138, "id": "ChIJoXJxdl2f4jAR196vS65Fl0k", "dish": "カニのカレー炒め、焼き海鮮、パイナップル炒飯", "price": "中堅（Google価格帯 ฿฿฿）", "hours": "毎日 11:00–23:30", "r": "4.3（4,094件）", "why": "地元客と観光客が半々という口コミ。夜遅くまで海鮮を食べたい日に。", "warn": "宿から遠め", "ic": "seafood", "vibe": "rest"}, {"n": "Tee Seafood（ラーンナーム）", "th": "ตี๋ซีฟู้ด รางน้ำ", "tier": "mid", "a": "city", "t": ["lu", "ev", "lt"], "lat": 13.7590311, "lng": 100.5421687, "id": "ChIJzXJUgLee4jARbqed9eaEhqs", "dish": "カニのカレー炒め、牡蠣揚げ、カニ炒飯", "price": "1人分で550฿（約2,750円）の口コミ。3人でカニを頼むと中堅", "hours": "毎日 11:00–翌0:30", "r": "4.3（2,391件）", "why": "「地元では有名だが観光客は少ない」という口コミ。カード払いできる。", "warn": "宿から遠め", "ic": "seafood", "vibe": "ac"}, {"n": "Hia Wan Khao Tom Pla", "th": "เฮียหวาน ข้าวต้มปลา", "tier": "lo", "a": "home", "t": ["ev"], "lat": 13.7077863, "lng": 100.5194527, "id": "ChIJm9g6QbeY4jAR4GzLDQVEpHM", "dish": "魚介を選ぶタイ式雑炊（カオトム）", "price": "安い", "hours": "毎日 16:00–23:00", "r": "4.4（2,249件）", "why": "冷房なしのオープンな食堂。新鮮な魚介が評判で、到着日の夕食に一番おすすめ。", "ic": "bowl", "vibe": "local"}, {"n": "Heng Heng Korat BBQ", "th": "เฮงเฮง หมูกระทะโคราช", "tier": "lo", "a": "home", "t": ["ev"], "lat": 13.7098391, "lng": 100.5114221, "id": "ChIJ628iIL-Y4jARiSqIZmJ9Xig", "dish": "炭火のタイ式焼肉（ムーガタ）", "price": "セット300฿（約1,500円）2〜3人前", "hours": "毎日 15:30–23:00頃", "r": "4.3（860件）", "why": "道端の席で焼く地元の人気店。行列あり。ビールで盛り上がる夜向き。", "warn": "現金のみ", "ic": "grill", "vibe": "street"}, {"n": "カオトム・ペッ サパーン3", "th": "ข้าวต้มเป็ด สะพาน 3", "tier": "lo", "a": "home", "t": ["ev"], "lat": 13.7062525, "lng": 100.5261793, "id": "ChIJ-VtveLSY4jARNfZGaMditAE", "dish": "アヒルの雑炊、モツ、アヒルの血", "price": "安い", "hours": "毎日 16:00–22:00", "r": "4.3（256件）", "why": "チャン通りの定番。アヒルの血は珍食枠。", "ic": "bowl", "vibe": "local"}, {"n": "Suan Ruen Fish Porridge", "th": "สวนเรือน ข้าวต้มปลา", "tier": "lo", "a": "home", "t": ["ev", "lt"], "lat": 13.7085035, "lng": 100.5156633, "id": "ChIJiZrSoLmY4jARaAIABG_tfHk", "dish": "ハタの魚粥、牡蠣", "price": "安い〜普通", "hours": "毎日 17:30–24:00", "r": "4.2（167件）", "why": "2代続く魚粥の店。口コミに「観光客向けではない」とある。", "ic": "bowl", "vibe": "local"}, {"n": "Esarn Laan Shop", "th": "อีสานหลาน", "tier": "lo", "a": "home", "t": ["ev", "lt"], "lat": 13.7063371, "lng": 100.5253312, "id": "ChIJNerEdLSY4jARfHXx_IYX5rU", "dish": "イサーン料理、ラープ、チムチュム鍋", "price": "安い〜普通", "hours": "火〜日 18:00–翌2:00（月休）", "r": "4.2（169件）", "why": "屋台から始まって店舗を構えた人気店。18時台に行くのが確実。", "ic": "somtam", "vibe": "local"}, {"n": "Kimpo Fish Porridge", "th": "ข้าวต้มปลากิมโป้", "tier": "lo", "a": "home", "t": ["ev"], "lat": 13.7098633, "lng": 100.5112686, "id": "ChIJ41uFH7-Y4jARb8Eil67i7io", "dish": "マナガツオの魚粥、牡蠣の卵焼き", "price": "2品で450฿（約2,250円）の口コミ", "hours": "毎日 16:30–23:00", "r": "4.5（1,565件）", "why": "チャルンクルン通りの老舗カオトム。Heng Hengの隣なのではしごもできる。", "ic": "bowl", "vibe": "local"}, {"n": "ホー・ジア", "th": "หอเจี๊ยะ นราธิวาสฯ17", "tier": "lo", "a": "home", "t": ["ev", "lt"], "lat": 13.714037, "lng": 100.5345541, "id": "ChIJffaFRbmf4jAR-U8O1vBxODs", "dish": "雑炊、トムヤムクン、カニ炒飯", "price": "安い", "hours": "毎日 17:00–翌3:00", "r": "4.7（83件）", "why": "宿から一番近い深夜営業。飲んだ後の締めに。", "ic": "bowl", "vibe": "local"}, {"n": "プレーウ・ナコンパトム", "th": "เปลวนครปฐม ก๋วยเตี๋ยวต้มยำโบราณ", "tier": "lo", "a": "home", "t": ["am", "lu"], "lat": 13.7135069, "lng": 100.5266649, "id": "ChIJUUaqOwCZ4jAR-8lsIuJqIkE", "dish": "昔ながらのトムヤム麺", "price": "安い", "hours": "月〜土 9:00–21:00（日休）", "r": "4.6（54件）", "why": "ミシュラン掲載店のサトーン支店。朝食や軽い昼に。", "ic": "noodle", "vibe": "local"}, {"n": "チムチュム・チャルンラート", "th": "จิ้มจุ่มเจริญราษฎร์", "tier": "lo", "a": "home", "t": ["ev", "lt"], "lat": 13.6944619, "lng": 100.5120218, "id": "ChIJwXqAVqGY4jARLB7ZH11onwg", "dish": "チムチュム鍋、豚トロ焼き、レバー", "price": "安い〜普通", "hours": "毎日 15:00–翌2:00", "r": "4.3（124件）", "why": "路上の鍋屋。ソムタムはかなり辛いので注意。", "ic": "pot", "vibe": "street"}, {"n": "Makor TumKongMueng", "th": "มะกอก ตำของเมือง", "tier": "lo", "a": "home", "t": ["lu", "ev"], "lat": 13.6908598, "lng": 100.5026027, "id": "ChIJU7FxF56Y4jARNoe9fVved7o", "dish": "イサーン料理、焼き魚、ソムタム・プー", "price": "安い〜普通", "hours": "毎日 10:30–21:30", "r": "4.3（273件）", "why": "地元の人が何年も通う店。辛いもの好き向け。", "ic": "somtam", "vibe": "local"}, {"n": "Som Tam Jay So", "th": "ส้มตำเจ๊โส", "tier": "lo", "a": "silom", "t": ["lu"], "lat": 13.7250673, "lng": 100.5325952, "id": "ChIJi6rkpi2f4jAR2Bf4L22I7As", "dish": "ソムタム、ガイヤーン、豚トロ", "price": "1品40〜80฿（約200〜400円）", "hours": "月〜土 11:00–17:30（日休）", "r": "4.2（1,133件）", "why": "オフィス街裏の屋外食堂。昼に売り切れ次第終了。", "warn": "辛さ調整なし", "ic": "somtam", "vibe": "street"}, {"n": "Baan Somtum Sathorn", "th": "บ้านส้มตำ สาทร", "tier": "lo", "a": "silom", "t": ["lu", "ev"], "lat": 13.7207012, "lng": 100.5205297, "id": "ChIJKyRwBs-Y4jARYGe3Dw40LoI", "dish": "ソムタム各種、手羽先", "price": "安い〜普通", "hours": "毎日 11:00–22:00", "r": "4.4（3,818件）", "why": "タイ人が外国人の同僚を連れて行く店。冷房あり、カード可。", "ic": "somtam", "vibe": "ac"}, {"n": "Grand Sanyod", "th": "แสนยอด", "tier": "lo", "a": "silom", "t": ["lu", "ev"], "lat": 13.7188385, "lng": 100.5176718, "id": "ChIJi8XyU9Oe4jARrOjDdixXim0", "dish": "炭火焼きのアヒル、広東料理", "price": "100〜500฿（約500〜2,500円）", "hours": "毎日 10:00–21:00", "r": "4.2（2,266件）", "why": "小さな麺屋から始まった60年の老舗。3人で取り分けるのに向く。", "ic": "duck", "vibe": "rest"}, {"n": "Laem Charoen Seafood（シーロム）", "th": "แหลมเจริญซีฟู้ด สีลม", "tier": "lo", "a": "silom", "t": ["lu", "ev"], "lat": 13.7283844, "lng": 100.5346196, "id": "ChIJ06KZDhuZ4jARqd0uECJtFAA", "dish": "名物の白身魚の揚げ物、カニ、トムヤム", "price": "3人で989฿（約4,950円）の口コミ", "hours": "Googleに記載なし（店に確認）", "r": "4.1（676件）", "why": "タイの家族連れが使う海鮮チェーン。BTSから近く、冷房のある店で海鮮を安く。", "ic": "seafood", "vibe": "ac"}, {"n": "Prachak（ローストダック）", "th": "ประจักษ์เป็ดย่าง", "tier": "lo", "a": "silom", "t": ["am", "lu"], "lat": 13.7203757, "lng": 100.5160568, "id": "ChIJVR1_rsWY4jAR0BqRhCK_sbM", "dish": "アヒルのせ麺、ワンタン、焼豚", "price": "安い", "hours": "毎日 8:00–20:30", "r": "4.3（4,326件）", "why": "1909年創業の4代目。BTSサパーンタクシン駅から歩ける。", "ic": "duck", "vibe": "ac"}, {"n": "Jok Prince", "th": "โจ๊กปรินซ์ บางรัก", "tier": "lo", "a": "silom", "t": ["am", "lt"], "lat": 13.7208579, "lng": 100.516151, "id": "ChIJ-bdNrsWY4jARg21vixZMkKc", "dish": "炭火で炊くお粥と肉団子", "price": "安い", "hours": "毎日 6:00–13:00／15:00–翌3:00", "r": "4.3（3,503件）", "why": "観光客が見落としがちという口コミ。朝食にも深夜にも使える。", "ic": "bowl", "vibe": "local"}, {"n": "ナイレック・ウアン", "th": "ก๋วยจั๊บนายเล็ก(อ้วน)", "tier": "lo", "a": "china", "t": ["ev", "lt"], "lat": 13.7409757, "lng": 100.5083863, "id": "ChIJ-WLr9CGZ4jARupTfwI9F3wg", "dish": "胡椒スープの巻き麺（クイジャップ）", "price": "60฿（約300円）", "hours": "火〜日 18:00–翌0:30（月休）", "r": "4.3（322件）", "why": "子どもの頃から通うという地元客の口コミ。スープはかなり胡椒が辛い。", "ic": "noodle", "vibe": "street"}, {"n": "Jok One Table", "th": "จกโต๊ะเดียว", "tier": "lo", "a": "china", "t": ["am", "lu"], "lat": 13.7434771, "lng": 100.5099772, "id": "ChIJB6taHcCZ4jARwVGY20Vy5dI", "dish": "エビワンタン、浮き袋のスープ", "price": "スープ100฿（約500円）", "hours": "毎日 8:00–18:30", "r": "4.4（589件）", "why": "市場の中の小さな店。フードツアーも来るので朝早めが空いている。", "ic": "noodle", "vibe": "local"}, {"n": "Kolun.H（海南麺）", "th": "ขนมจีนไหหลำโกหลุ่น", "tier": "lo", "a": "old", "t": ["am", "lu"], "lat": 13.7535363, "lng": 100.4999961, "id": "ChIJAeSw3ROZ4jARDkZrxFVX6JI", "dish": "海南風の米麺、カリカリ豚", "price": "安い", "hours": "火〜日 8:00–15:00（月休）", "r": "4.4（947件）", "why": "1997年から地域の人に愛される店。三大寺院の日の昼に。", "ic": "noodle", "vibe": "local"}, {"n": "カオゲーン・トンポー", "th": "ร้านข้าวแกงต้นโพธิ์", "tier": "lo", "a": "old", "t": ["am"], "lat": 13.7534812, "lng": 100.4894573, "id": "ChIJd-UucKaZ4jARbw7h2utFBZw", "dish": "ぶっかけ飯（カレー2品のせ）", "price": "2品40฿の口コミ（2023年）", "hours": "毎日 6:00–13:00", "r": "4.5（15件）", "why": "王宮近くの路地の大きな菩提樹の下の食堂。10時を過ぎると品切れが増える。", "ic": "rice", "vibe": "street"}, {"n": "タラートプルー市場", "th": "ตลาดพลู", "tier": "lo", "a": "thon", "t": ["lu", "ev"], "lat": 13.720867, "lng": 100.4773391, "id": "ChIJKbaIf16Y4jARc0vDYRX4Bi8", "dish": "屋台の食べ歩き、海鮮粥、卵黄のかき氷", "price": "安い", "hours": "毎日 9:00–24:00頃", "r": "4.5（4,963件）", "why": "「観光客を一人も見なかった」という口コミ。14時以降が店がそろう。", "ic": "market", "vibe": "market"}, {"n": "ピムムーチュム", "th": "พิมหมูจุ่ม เจริญนคร48", "tier": "lo", "a": "thon", "t": ["ev"], "lat": 13.7093023, "lng": 100.4953157, "id": "ChIJQ8y9l2KZ4jARth5Z20m6WRI", "dish": "ムーチュム鍋、豚トロ焼き、トムヤム", "price": "安い", "hours": "木〜火 16:30–23:00（水休）", "r": "4.3（129件）", "why": "扇風機だけの地元店。待ち時間は長め。", "warn": "12/30（水）休み", "ic": "pot", "vibe": "local"}], NG=[["Lon Lon Local Diner", "口コミに「観光客でいっぱい」「外国人向けの味」"], ["The Local Canteen", "Lon Lonと同じ系列・同じ場所。外国人客が中心"], ["Thai Lert ムーガタ（チャン通り）", "★4.9・3,139件と不自然に高評価。外国人への接客が悪いという口コミ"], ["Tuengnua Tuengtua", "TikTokで話題の眺め目当て。料理は普通との口コミ"], ["Aroy Tatien", "ワット・アルンの写真スポット横。★4.8と高すぎ"], ["Somsak Pu-ob", "料理まで3時間待ちの口コミ。費用対効果が低い"], ["タラートプルーのボートヌードル店", "★5.0・18件と件数が少なく評価が不自然"], ["Baan Ice（ICONSIAM店）", "★4.8・2,513件と高すぎ。観光モール内"], ["nahm", "ホテル内で、口コミの大半が宿泊客と旅行者"], ["Khua Kling Pak Sod（スリウォン店）", "ホテル内の店舗で口コミが旅行者中心。トンロー本店を採用"]], DAYS=[{"d": "12/29", "w": "火", "title": "到着＆ナイトマーケット", "plan": false, "items": [["02:00", "大関さんお迎え（八王子）", ""], ["05:20", "かずお迎え", ""], ["05:30", "日暮里駅に到着", ""], ["05:45", "スカイライナー3号 日暮里発", "座席指定済み"], ["06:22", "空港第2ビル駅に到着", ""], ["06:45", "成田空港に到着（出発2時間半前）", ""], ["09:15", "XJ601 成田発", "往路の座席は指定済み"], ["14:40", "ドンムアン空港着（現地時間）", "入国審査（TDACのQRコード）と最低限の両替"], ["15:00", "Grab / Bolt の車1台で宿へ", "渋滞込みで1〜1.5時間の想定"], ["16:30", "宿にチェックイン・身支度", "セルフチェックイン（16:00から）"], ["17:30", "ジョッドフェアーズ・ラチャダーで夕食＆ビール", "旧ラマ9世会場は閉鎖済み。19時前に着くと快適、現金必須"], ["21:00", "シーロム散策（パッポン → DJ Station）", "パスポート携帯。2階のピンポンショーの客引きには絶対ついて行かない"]]}, {"d": "12/30", "w": "水", "title": "王道寺院＋ルーフトップ＋夜遊び", "plan": true, "items": [["10:00", "ワット・ポー＆ワット・アルン", "渡し船で移動。途中でローカル飯・マッサージ。露出NG（長ズボン・羽織もの）"], ["17:00", "ティチュカ ルーフトップバーでサンセット", "大晦日を避けた通常日が高コスパ。ビーサン・タンクトップNG"], ["21:00", "Soi Cowboy・ナーナープラザ・カオサン通りなど", "2時間だけ別行動タイムを作るのもあり"]]}, {"d": "12/31", "w": "木", "title": "体力温存＆年越し花火", "plan": true, "items": [["午前", "ゆっくり起床、ショッピング、タイ古式マッサージ", "夜に向けて体力を温存"], ["17:00", "決めた年越し会場へ早めに移動", "会場は未定（年越しタブ参照）。渋滞・通行止めに注意"], ["0:00", "カウントダウン＆ニューイヤー花火", ""], ["深夜", "会場周辺かシーロムで新年の一杯", "0時直後は交通規制で車が捕まらない。人混みが引いてから帰宿"]]}, {"d": "1/1", "w": "金", "title": "お土産・最後のご飯・深夜便", "plan": true, "items": [["11:00", "チェックアウト・荷物を預ける", "レイトチェックアウト不可ならBounceやロッカーへ"], ["昼", "カフェ・お土産の買い出し・最後のタイ料理", ""], ["19:00", "シャワー付きのスパ・マッサージでさっぱり → 荷物回収", "深夜便の前にシャワーを浴びられる店を事前にピック"], ["22:00", "Grab / Bolt の車1台でドンムアン空港へ", "渋滞に備えて余裕を持つ（遅くとも23:10着）"]]}, {"d": "1/2", "w": "土", "title": "帰国", "plan": false, "items": [["01:40", "XJ602 ドンムアン発", "復路の座席は未確認"], ["09:45", "成田着（日本時間）・解散", ""]]}], TODO=[["Airbnbホスト（Mikeさん）へ返信", "優先度 高・今すぐ｜チェックイン時刻、緊急連絡先、1/1のレイトチェックアウトと荷物預かりの相談", false], ["年越しプランの決定・予約", "優先度 高・今週中｜クルーズの空き（Klook / KKday）、バー、無料観覧から3人で決める", false], ["Airbnbを続けるかの最終判断", "優先度 高・12/24まで（キャンセル無料の期限）｜チェックイン時のトラブルのレビューがないか確認", false], ["TDAC（タイ入国カード）を3人とも提出", "12/26〜12/29の間に公式サイトで", false], ["復路（XJ602）の座席指定", "往路は指定済み", false], ["受託手荷物の追加", "AirAsiaの表示：20kgで1人5,440円（通常6,050円）。12/20時点", false], ["Grab・Boltを事前登録", "優先度 中・出発前｜日本でSMS認証とクレカ登録まで済ませる（3人とも）", false], ["タイ用eSIMの購入・設定", "優先度 中・出発前｜空港に着いた直後からGrab・地図・別行動時の連絡に使う", false], ["ハウスガイドを保存", "優先度 中・到着前｜ホストからリンクが届いたらPDFかスクショで保存", false], ["服装チェック", "優先度 中・出発前｜ルーフトップ・クラブ用（かかとが固定の靴・きれいめの服）と寺院用の長ズボン", false], ["1/1の荷物預け先とシャワー付きスパを探す", "優先度 低・現地でも可｜レイトチェックアウトできない場合に備える", false], ["スカイライナーの座席指定", "3号（05:45日暮里発）", true], ["往路（XJ601）の座席指定", "", true]], NYE=[["The Salil Riverside", "川沿い・立ち見", "3,025฿〜（約15,000円）", "2ドリンク付き。ICONSIAMの花火方面", "https://megatix.in.th/events/new-years-eve-party-2027", "river"], ["Bangkok Island Party Boat", "DJ船", "料金要確認", "船上パーティー", "https://megatix.in.th/events/nye-boat-party", "river"], ["Viva Alangka / Opulence", "クルーズ", "5,900 / 6,900฿", "過去の候補", "https://praewbkk.com/event.php?e=newyear&lang=en", "river"], ["sala rattanakosin", "川沿い・ワットアルン方面", "8,900฿++", "高め", "https://www.salahospitality.com/rattanakosin-bangkok/happenings/chao-phraya-new-years-eve/", "river"], ["The Siam", "ディナー・船", "19,710฿++", "かなり高額", "https://www.thesiamhotel.com/offers/new-years-eve-dinner-countdown-celebration", "river"], ["MIDNIGHT BLOOM（Gaysorn Tower）", "屋外ガーデン・DJ", "2,350฿〜（約11,750円）", "CentralWorld方面の花火", "https://megatix.in.th/events/midnight-bloom-nye-countdown-gathering-27", "outdoor"], ["RedSquare", "DJ・飲み放題", "4,950฿", "街の花火", "https://megatix.in.th/events/midnight-luminance-new-years-eve-party-2027", "outdoor"], ["Bar.Yard（キンプトン・マーライ）", "40階", "1,590฿〜", "開催年を要確認", "https://megatix.in.th/events/countdown-party-2026-at-baryard-kimpton-maa-lai-bangkok", "outdoor"], ["Pastel", "DJ", "3,500฿", "街の花火", "https://pastelbangkok.com/new-year-eve/", "outdoor"], ["Nimitr Terrace", "立ち見・飲み放題", "2,000฿++", "", "https://137pillarshotels.com/ja/offers/nimitr-countdown-beverage-package/", "outdoor"], ["Westin Beyond Altitude", "アソーク・DJ", "1,000฿〜", "花火が見えるか未確認", "https://megatix.in.th/events/madstashwestin-nye2027", "outdoor"], ["Rum & Orange Rooftop", "アフロ系DJ", "700฿〜", "花火の方向未確認", "https://megatix.in.th/events/afro-groove-new-year-rum-orange-rooftop", "outdoor"], ["la Luna", "BBQ・DJ", "早割1,290฿", "花火未確認", "https://www.lumenbkkudomsuk.com/copy-of-offer/udomsuk-muanjoy-rooftop-countdown-part", "outdoor"], ["Sky on 20", "DJ・飲み放題", "早割4,500฿", "", "https://www.novotelbangkoksukhumvit20.com/festive-season-in-bangkok/midnight-snowfall/", "outdoor"], ["View Rooftop", "CentralWorld至近", "条件要確認", "ディナー予約特典・VIP席", "https://viewrooftopbarbangkok.com/offer/bangkok-new-years-eve-countdown/", "outdoor"], ["Sky Beach Mahanakhon", "高層ルーフトップ", "12,000฿++〜", "高額", "https://megatix.in.th/events/new-years-eve-skybeach", "outdoor"], ["Cloud 36", "川を見下ろす高層", "4人席35,000฿", "高額", "https://megatix.in.th/events/take-off-above-the-river-into-2027", "outdoor"], ["Octave", "ルーフトップ", "10,999฿〜", "高額", "https://megatix.in.th/events/octave-rooftop-present-wonderscape-countdown-party-2027", "outdoor"]], PREP=[["TDAC（タイ入国カード）", "到着前3日以内に、3人それぞれ公式サイトで提出。QRコードを保存。名前の似た代行サイトに注意", "https://tdac.immigration.go.th/"], ["配車アプリ", "Grab と Bolt。日本でSMS認証とクレカ登録まで済ませておく", ""], ["通信", "タイ用eSIM。別行動やバイクタクシーのときのために3人全員分あると安心", ""], ["お金", "空港で最低限だけ両替し、市内のレートの良い両替所でまとめて両替。屋台・ナイトマーケットは現金のみが多い", ""], ["服装", "ルーフトップ・クラブ用にかかとが固定の靴ときれいめの服を1セット。寺院用に長ズボンと羽織もの", ""], ["機内持ち込み", "AirAsiaは7kgまで。空港で超えると追加料金", ""], ["電子タバコ", "タイでは規制が厳しいので持ち込まない", ""]];
@@ -663,6 +744,11 @@ document.querySelector("#dial").style.setProperty("--n",DIAL.length);
 const split=(s)=>[...s].map((c,i)=>`<span class="l"><span style="--i:${i}">${c===" "?"&nbsp;":c}</span></span>`).join("");
 const PH={plan:["palace","50% 40%"],food:["padthai","45% 60%"],map:["tuktuk","42% 60%"],nye:["fireworks","50% 40%"],flight:["night","55% 50%"],prep:["buddha","62% 45%"]};
 $("bgs").innerHTML=DIAL.map(([k])=>`<div class="bg">${PH[k]?`<img src="img/${PH[k][0]}.jpg" alt="" decoding="async" style="object-position:${PH[k][1]}">`:`<svg viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${SCENE[k]}</svg>`}</div>`).join("");
+/* section bands */
+const PILL={plan:"5 DAYS",flight:"NRT ⇄ DMK",food:"29 SPOTS",map:"GOOGLE MAPS",nye:"12.31 → 1.1",prep:"CHECKLIST"};
+DIAL.forEach(([k,en,jp],i)=>{const s=document.querySelector(`section[data-tab="${k}"]`);if(!s)return;const d=document.createElement("div");d.className="sh";
+  d.innerHTML=`${PH[k]?`<img src="img/${PH[k][0]}.jpg" alt="" style="object-position:${PH[k][1]}">`:`<svg class="sc" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${SCENE[k]}</svg>`}<div class="ring"></div><div class="no">${String(i+1).padStart(2,"0")} / ${String(DIAL.length).padStart(2,"0")}</div><div class="tx"><h1>${split(en)}</h1><div class="jp">${jp}</div></div><span class="pl">${PILL[k]}</span>`;
+  s.prepend(d)});
 $("arc").innerHTML=`<svg aria-hidden="true"><circle class="ring" id="ring"/></svg><div class="cur" id="curm"></div>`+DIAL.map(([k,en],i)=>`<div class="dot" data-i="${i}"></div><button class="lab" data-i="${i}">${en}</button>`).join("");
 $("mq").textContent="SAWASDEE KRAP • BANGKOK 2026 • 12.29 — 1.02 • ".repeat(6);
 $("ttl").innerHTML=[..."BANGKOK"].map((c,i)=>`<span class="l"><span style="transition-delay:${.1+i*.06}s">${c}</span></span>`).join("");
