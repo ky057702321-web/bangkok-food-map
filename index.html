@@ -506,11 +506,17 @@ section[data-tab].on{display:block}
 .form{background:var(--card);border:1.5px solid var(--ink);border-radius:20px;padding:18px}
 .form .lb{font-size:13px;color:var(--sub);font-weight:600;margin:0 0 8px}
 .ppl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:16px}
-.ppl button{min-height:52px;border-radius:14px;border:1.5px solid var(--ink);background:transparent;cursor:pointer;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px;font-size:15px}
-.ppl button .av{width:26px;height:26px;font-size:12px}
-#sp-who .all{grid-column:1/-1;font-weight:800;min-height:46px}
-.ppl button[aria-pressed=true] .av{box-shadow:0 0 0 2px #fff}
-.ppl button[aria-pressed=true]{background:var(--ink);color:#fff}
+.ppl button{position:relative;min-height:56px;border-radius:14px;border:1.5px dashed #b99891;background:#fff;color:#8a706b;cursor:pointer;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px;font-size:15px;transition:background .15s,color .15s,transform .15s}
+.ppl button .av{width:26px;height:26px;font-size:12px;opacity:.35;filter:grayscale(1)}
+.ppl button .mk2{position:absolute;top:-8px;right:-8px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800;background:#fff;color:#8a706b;border:1.5px dashed #b99891}
+.ppl button[aria-pressed=true]{background:var(--acc);border:1.5px solid var(--acc);color:#fff}
+.ppl button[aria-pressed=true] .av{opacity:1;filter:none;box-shadow:0 0 0 2px #fff}
+.ppl button[aria-pressed=true] .mk2{background:var(--ink);color:#fff;border:2px solid #fff}
+.ppl button.pop{animation:pp .28s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pp{0%{transform:scale(.92)}100%{transform:none}}
+#sp-who .all{grid-column:1/-1;min-height:50px;font-weight:800}
+.wsum{margin:-6px 0 16px;padding:10px 14px;border-radius:12px;background:var(--bg);font-size:14px;font-weight:600}
+.wsum b{color:var(--acc)}
 .amtrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-bottom:16px}
 .form input[type=text],.form input[type=number]{width:100%;min-height:52px;border:1.5px solid var(--ink);border-radius:14px;background:var(--bg);padding:0 14px;font-size:20px;font-weight:700}
 .form input#sp-memo{font-size:16px;font-weight:500;margin-bottom:10px}
@@ -553,8 +559,9 @@ section[data-tab].on{display:block}
     <p class="lb">何に使った？</p>
     <input id="sp-memo" type="text" placeholder="例：Grab、夕食、ビール" aria-label="メモ">
     <div class="quick" id="sp-quick"></div>
-    <p class="lb">誰の分？</p>
+    <p class="lb">誰の分？（タップで選ぶ・外す）</p>
     <div class="ppl" id="sp-who" role="group" aria-label="誰の分"></div>
+    <div class="wsum" id="sp-wsum" aria-live="polite"></div>
     <button class="btn" type="submit" style="width:100%">記録する</button>
     <div class="rate"><label for="sp-rate">換算：1฿＝</label><input id="sp-rate" type="number" inputmode="decimal" step="0.01" value="5"><span>円</span></div>
   </form>
@@ -806,7 +813,10 @@ function settle(){
   const tx=[];let i=0,j=0;while(i<db.length&&j<cr.length){const v=Math.min(db[i][1],cr[j][1]);if(v>=1)tx.push([db[i][0],cr[j][0],v]);db[i][1]-=v;cr[j][1]-=v;if(db[i][1]<0.5)i++;if(cr[j][1]<0.5)j++}
   return{b,paid,owe,tx};
 }
-const pick=(id,sel,multi)=>$(id).innerHTML=M.map(([k,n])=>`<button type="button" data-k="${k}" aria-pressed="${multi?sel.includes(k):sel===k}">${av(k)}${n}</button>`).join("");
+const pick=(id,sel,multi)=>$(id).innerHTML=M.map(([k,n])=>{const on=multi?sel.includes(k):sel===k;return `<button type="button" data-k="${k}" aria-pressed="${on}">${av(k)}${n}<span class="mk2">${on?"✓":"＋"}</span></button>`}).join("");
+let popK=null;
+function wsum(){const a=parseFloat($("sp-amt").value),n=who.length,names=who.map(w=>MN[w][1]).join("・");
+  $("sp-wsum").innerHTML=`${n===3?"<b>全員（3人）</b>":`<b>${esc(names)}</b>の${n}人`}で割る`+(a>0?`　→　1人 <b>${cur==="JPY"?fmt(a/n)+"円":fmt(a/n)+"฿"}</b>`:"")}
 function render(){
   const r=settle(),tot=ex.reduce((s,e)=>s+yen(e),0);
   $("sp-total").textContent=fmt(tot)+"円";$("sp-count").textContent=`${ex.length}件の合計`;
@@ -814,13 +824,16 @@ function render(){
   $("sp-bal").innerHTML=M.map(([k,n])=>{const d=r.b[k];return `<div class="r">${av(k)}<span class="nm">${n}</span><span class="df ${d>0.5?"pos":d<-0.5?"neg":""}">${d>0.5?"+":d<-0.5?"−":""}${fmt(Math.abs(d))}<small>${d>0.5?"もらう":d<-0.5?"払う":"精算なし"}</small></span><span class="sub">立て替え ${fmt(r.paid[k])}円 ／ 負担 ${fmt(r.owe[k])}円</span></div>`}).join("");
   $("sp-list").innerHTML=ex.length?ex.slice().reverse().map(e=>`<li>${av(e.payer)}<span class="m">${esc(e.memo||"（メモなし）")}</span><span class="y">${e.cur==="JPY"?fmt(e.amt)+"円":fmt(e.amt)+"฿"}${e.cur==="THB"?`<small>約${fmt(yen(e))}円</small>`:""}</span><button class="del" type="button" data-id="${esc(e.id)}" aria-label="削除">×</button><span class="s">${MN[e.payer][1]}が立て替え ・ ${e.who.length===3?"3人で割る":e.who.map(w=>MN[w][1]).join("・")+"の分"}</span></li>`).join(""):`<li style="display:block;color:var(--sub)">まだありません</li>`;
   pick("sp-payer",payer,false);pick("sp-who",who,true);
-  $("sp-who").insertAdjacentHTML("afterbegin",`<button type="button" data-k="all" class="all" aria-pressed="${who.length===3}">全員</button>`);
+  $("sp-who").insertAdjacentHTML("afterbegin",`<button type="button" data-k="all" class="all" aria-pressed="${who.length===3}">${who.length===3?"全員（3人）を選択中":"全員を選ぶ"}<span class="mk2">${who.length===3?"✓":"＋"}</span></button>`);
+  if(popK){document.querySelectorAll(popK).forEach(b=>b.classList.add("pop"));popK=null}
+  wsum();
   document.querySelectorAll("#sp-cur button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.c===cur));
 }
 const save=()=>store.set("bkk-split-v1",ex);
-$("sp-payer").addEventListener("click",e=>{const b=e.target.closest("button");if(b){payer=b.dataset.k;render()}});
-$("sp-who").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const k=b.dataset.k;if(k==="all")who=["yama","kazu","ozeki"];else who=who.includes(k)?(who.length>1?who.filter(x=>x!==k):who):[...who,k];render()});
+$("sp-payer").addEventListener("click",e=>{const b=e.target.closest("button");if(b){payer=b.dataset.k;popK=`#sp-payer button[data-k="${payer}"]`;render()}});
+$("sp-who").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const k=b.dataset.k;if(k==="all"){who=["yama","kazu","ozeki"];popK="#sp-who button"}else{who=who.includes(k)?(who.length>1?who.filter(x=>x!==k):who):[...who,k];popK=`#sp-who button[data-k="${k}"],#sp-who .all`}render()});
 $("sp-cur").addEventListener("click",e=>{const b=e.target.closest("button");if(b){cur=b.dataset.c;render()}});
+$("sp-amt").addEventListener("input",wsum);
 $("sp-rate").addEventListener("input",()=>{store.set("bkk-rate-v1",rate());render()});
 const Q=[["航空券",348836,"JPY"],["宿",77000,"JPY"],["Grab",0,"THB"],["夕食",0,"THB"],["ビール",0,"THB"],["マッサージ",0,"THB"]];
 $("sp-quick").innerHTML=Q.map(([m,a],i)=>`<button type="button" data-i="${i}">${m}${a?" "+a.toLocaleString("ja-JP")+"円":""}</button>`).join("");
