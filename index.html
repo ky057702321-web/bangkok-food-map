@@ -533,6 +533,31 @@ section[data-tab].on{display:block}
 .hist .ck{width:30px;height:30px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;font-weight:800}
 .hist .undo2{grid-row:1/3;grid-column:4;min-height:36px;padding:0 10px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;font-size:12px;cursor:pointer}
 .lk{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.lk .btn{min-height:44px;font-size:14px}
+#ask-fab{position:fixed;right:16px;bottom:calc(78px + env(safe-area-inset-bottom,0px));z-index:6;display:flex;align-items:center;gap:8px;height:48px;padding:0 18px 0 14px;border-radius:999px;border:1.5px solid #151515;background:#151515;color:#fff;font:700 14px/1 inherit;font-family:inherit;box-shadow:0 6px 18px rgba(0,0,0,.18);cursor:pointer}
+body.home #ask-fab{bottom:calc(20px + env(safe-area-inset-bottom,0px))}
+#ask-fab svg{width:20px;height:20px;fill:none;stroke:#ff4f1f;stroke-width:2;stroke-linecap:round}
+#ask{position:fixed;inset:0;z-index:40;display:none}
+#ask.on{display:block}
+#ask .bd{position:absolute;inset:0;background:rgba(21,21,21,.35)}
+#ask .sh2{position:absolute;left:0;right:0;bottom:0;max-height:86vh;overflow:auto;background:#fbe5e1;color:#151515;border-top:1.5px solid #151515;border-radius:24px 24px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom,0px));animation:askup .32s cubic-bezier(.2,.8,.2,1)}
+@keyframes askup{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+#ask .top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+#ask .top b{font-family:Anton,"BIZ UDPGothic",sans-serif;font-size:22px;letter-spacing:.02em}
+#ask .x{width:40px;height:40px;border-radius:50%;border:1.5px solid #151515;background:none;font-size:18px;cursor:pointer;color:#151515}
+#ask form{display:flex;gap:8px}
+#ask input{flex:1;min-width:0;height:50px;border-radius:14px;border:1.5px solid #151515;background:#fffaf8;padding:0 14px;font-size:16px;font-family:inherit;color:#151515}
+#ask form button{height:50px;padding:0 18px;border-radius:14px;border:0;background:#ff4f1f;color:#fff;font-weight:700;font-size:15px;font-family:inherit;cursor:pointer}
+#ask .sg{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+#ask .sg button{border:1.5px solid #151515;background:#fffaf8;border-radius:999px;padding:8px 14px;font-size:13px;font-family:inherit;color:#151515;cursor:pointer}
+#ask .out{margin-top:14px;white-space:pre-wrap;line-height:1.75;font-size:15px}
+#ask .out:empty{display:none}
+#ask .out.wait{color:#6b4a45}
+#ask .jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+#ask .jump a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:#151515;color:#fff;text-decoration:none;font-weight:700;font-size:14px}
+#ask .note{margin:14px 0 0;padding:0;border:0;background:none;font-size:12px;color:#6b4a45}
+#ask .note:empty,#ask .jump:empty{display:none}
+.flash{animation:flash 1.6s ease}
+@keyframes flash{0%,40%{background:#ffd9cc}100%{background:transparent}}
 .toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:999px;padding:8px 8px 8px 18px;display:none;align-items:center;gap:12px;font-size:14px;z-index:30}
 .toast.on{display:flex}
 .toast button{border:0;border-radius:999px;background:var(--acc);color:#fff;font-weight:700;padding:8px 14px;cursor:pointer}
@@ -619,6 +644,18 @@ nav.tabs a{display:flex;flex-direction:column;align-items:center;justify-content
 nav.tabs a svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 nav.tabs a[aria-current=page]{color:var(--acc)}
 </style>
+<button id="ask-fab" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>聞く</button>
+<div id="ask" role="dialog" aria-modal="true" aria-label="旅のことを聞く">
+  <div class="bd"></div>
+  <div class="sh2">
+    <div class="top"><b>ASK</b><button class="x" type="button" aria-label="閉じる">✕</button></div>
+    <form id="ask-f"><input id="ask-q" type="text" placeholder="例：明日の予定は？" autocomplete="off" aria-label="質問"><button type="submit">聞く</button></form>
+    <div class="sg" id="ask-sg"></div>
+    <div class="out" id="ask-out" aria-live="polite"></div>
+    <div class="jump" id="ask-jump"></div>
+    <p class="note" id="ask-note"></p>
+  </div>
+</div>
 <nav class="tabs" aria-label="タブ"><div class="in">
   <a href="#plan"><svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg>旅程</a>
   <a href="#flight"><svg viewBox="0 0 24 24"><path d="M2 14l20-5-2-2-6 1-5-5H7l2 6-5 1-2-2v6z"/></svg>フライト</a>
@@ -754,7 +791,7 @@ $("thb").addEventListener("input",()=>{const v=parseFloat($("thb").value);$("jpy
 $("jpy").addEventListener("input",()=>{const v=parseFloat($("jpy").value);$("thb").value=isNaN(v)?"":Math.round(v/RATE)});
 
 /* plan */
-$("days").innerHTML=DAYS.map(d=>`<h2 class="h2">${esc(d.d)}（${esc(d.w)}）</h2><p class="lead">${esc(d.title)}${d.plan?'　<span class="draft">たたき台</span>':""}</p><ul class="tl">${d.items.map(([t,x,n])=>`<li><div class="t">${esc(t)}</div><div class="dot"></div><div class="x">${esc(x)}${n?`<span class="n">${esc(n)}</span>`:""}</div></li>`).join("")}</ul>`).join("");
+$("days").innerHTML=DAYS.map(d=>`<h2 class="h2" id="d-${esc(d.d.replace("/","-"))}">${esc(d.d)}（${esc(d.w)}）</h2><p class="lead">${esc(d.title)}${d.plan?'　<span class="draft">たたき台</span>':""}</p><ul class="tl">${d.items.map(([t,x,n])=>`<li><div class="t">${esc(t)}</div><div class="dot"></div><div class="x">${esc(x)}${n?`<span class="n">${esc(n)}</span>`:""}</div></li>`).join("")}</ul>`).join("");
 
 /* todo */
 let done=store.get("bkk-todo-v1",null);if(!done){done={};TODO.forEach(([t,,d])=>{if(d)done[t]=1})}
@@ -1043,6 +1080,106 @@ function route(){
   c.className="";void c.offsetWidth;c.className="go";
   setTimeout(()=>{show(k);c.className="go up";setTimeout(()=>{c.className=""},600)},560);
 }
+
+/* ask */
+const TABN={plan:"旅程",flight:"フライト",food:"ご飯",map:"マップ",nye:"年越し",prep:"やること",split:"割り勘",rate:"฿→円"};
+const AREAK=Object.keys(A);
+const tripDays=DAYS.map(d=>d.d);
+const md2=dt=>`${dt.getMonth()+1}/${dt.getDate()}`;
+function dayFor(text){
+  const now=new Date();let t=null,label="";
+  const m=text.match(/(1[0-2]|[1-9])\s*[\/月]\s*([0-3]?\d)/);
+  if(m){t=`${+m[1]}/${+m[2]}`;label=t}
+  else if(/明日|あした|あす/.test(text)){const d=new Date(now);d.setDate(d.getDate()+1);t=md2(d);label="明日（"+t+"）"}
+  else if(/明後日|あさって/.test(text)){const d=new Date(now);d.setDate(d.getDate()+2);t=md2(d);label="あさって（"+t+"）"}
+  else if(/今日|きょう|本日/.test(text)){t=md2(now);label="今日（"+t+"）"}
+  else if(/初日|1日目/.test(text)){t=tripDays[0];label="初日"}
+  else if(/最終日|最後の日|帰りの日/.test(text)){t=tripDays[tripDays.length-1];label="最終日"}
+  else if(/大晦日|おおみそか/.test(text)){t="12/31";label="大晦日"}
+  else if(/元日|元旦|正月/.test(text)){t="1/1";label="元日"}
+  return t?{t,label,ok:tripDays.includes(t)}:null;
+}
+function intent(raw){
+  const s=raw.replace(/\s/g,"");
+  const day=dayFor(s);
+  const near=/(宿|ホテル|泊まる|airbnb|サトーン)/i.test(s)&&/(近|周辺|付近|そば|まわり|周り)/.test(s);
+  const eat=/(ご飯|ごはん|飯|めし|食|店|レストラン|ランチ|ディナー|朝|昼|夜|屋台|カフェ|おすすめ|オススメ)/.test(s);
+  if(near&&eat)return{tab:"food",food:{fa:"home",sort:"near"},msg:"宿の近くのお店を、近い順に並べました。"};
+  if(day&&/(予定|日程|スケジュール|旅程|何する|なにする|行程|プラン)/.test(s)||day&&!eat){
+    if(day.ok)return{tab:"plan",anchor:"d-"+day.t.replace("/","-"),msg:`${day.label}の予定を開きます。`};
+    return{tab:"plan",anchor:"d-"+tripDays[0].replace("/","-"),msg:`${day.label}は旅行の日程（${tripDays[0]}〜${tripDays[tripDays.length-1]}）の外です。初日の予定を開きます。`};
+  }
+  if(/(予定|日程|スケジュール|旅程|行程)/.test(s))return{tab:"plan",msg:"旅程を開きます。"};
+  if(/(割り勘|わりかん|精算|清算|立て替え|立替|建て替え|払った|貸し)/.test(s))return{tab:"split",msg:"割り勘を開きます。"};
+  if(/(バーツ|฿|換算|レート|両替|何円|いくら)/.test(s))return{tab:"rate",msg:"バーツ→円の換算を開きます。"};
+  if(/(年越し|カウントダウン|花火|クルーズ|大晦日)/.test(s))return{tab:"nye",msg:"年越しの候補を開きます。"};
+  if(/(フライト|飛行機|便|搭乗|座席|荷物|スカイライナー|空港|XJ|エアアジア)/i.test(s))return{tab:"flight",msg:"フライトを開きます。"};
+  if(/(準備|持ち物|やること|todo|eSIM|保険|両替)/i.test(s))return{tab:"prep",msg:"やることを開きます。"};
+  if(/(観光|寺|ワット|地図|マップ|行き方|夜遊び|ナイト|ルーフトップ|バー|マッサージ)/.test(s))return{tab:"map",msg:"マップを開きます。"};
+  if(eat){const f={};if(/高級|贅沢|記念/.test(s))f.fr="hi";else if(/安い|安く|屋台|低単価/.test(s))f.fr="lo";else if(/中堅/.test(s))f.fr="mid";if(/深夜|夜中|遅く/.test(s))f.ft="lt";return{tab:"food",food:f,msg:"ご飯のリストを開きます。"}}
+  return null;
+}
+function goTo(it){
+  if(it.food){fr=it.food.fr||"all";ft=it.food.ft||"all";fv="all";fa=it.food.fa||"all";q="";$("q").value="";sort=it.food.sort||"rec";$("sort").value=sort;food()}
+  closeAsk();
+  const after=()=>{if(!it.anchor)return;const el=$(it.anchor);if(el){el.scrollIntoView({block:"start",behavior:RM?"auto":"smooth"});el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash")}};
+  if(location.hash==="#"+it.tab){show(it.tab);setTimeout(after,80)}
+  else{location.hash=it.tab;setTimeout(after,RM?120:1250)}
+}
+function jumpBtn(it){
+  const a=document.createElement("a");a.href="#"+it.tab;
+  const d=it.anchor?it.anchor.slice(2).replace("-","/"):"";
+  a.textContent=`${TABN[it.tab]}${d?"の"+d:""}を開く →`;
+  a.addEventListener("click",e=>{e.preventDefault();goTo(it)});$("ask-jump").appendChild(a);
+}
+const SUG=["明日の予定は？","宿の近くでおすすめのご飯は？","年越しどうする？","深夜でも開いてる店は？","割り勘を見たい"];
+$("ask-sg").innerHTML=SUG.map(t=>`<button type="button">${esc(t)}</button>`).join("");
+let smp=null,ctl=null;
+function openAsk(){$("ask").classList.add("on");document.body.style.overflow="hidden";setTimeout(()=>$("ask-q").focus(),60)}
+function closeAsk(){$("ask").classList.remove("on");document.body.style.overflow="";if(ctl)ctl.abort()}
+$("ask-fab").addEventListener("click",openAsk);
+$("ask").querySelector(".bd").addEventListener("click",closeAsk);
+$("ask").querySelector(".x").addEventListener("click",closeAsk);
+addEventListener("keydown",e=>{if(e.key==="Escape"&&$("ask").classList.contains("on"))closeAsk()});
+$("ask-sg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;$("ask-q").value=b.textContent;ask(b.textContent)});
+$("ask-f").addEventListener("submit",e=>{e.preventDefault();const t=$("ask-q").value.trim();if(t)ask(t)});
+function ctx(){
+  const sec=k=>{const el=document.querySelector(`section[data-tab="${k}"]`);return el?el.textContent.replace(/\s+/g," ").trim().slice(0,4000):""};
+  const shops=S.map(s=>`${s.n}｜${TIER[s.tier][0]}｜${A[s.a]}｜宿から${s.km.toFixed(1)}km｜${s.dish}｜${s.price}｜${s.hours}｜${s.t.map(t=>T[t]).join("・")}${s.warn?"｜"+s.warn:""}`).join("\n");
+  const days=DAYS.map(d=>`■${d.d}（${d.w}）${d.title}${d.plan?"［たたき台］":""}\n`+d.items.map(([t,x,n])=>`${t} ${x}${n?"（"+n+"）":""}`).join("\n")).join("\n");
+  return `今日の日付：${new Date().toLocaleDateString("ja-JP",{year:"numeric",month:"long",day:"numeric",weekday:"short"})}\n旅行：バンコク 2026/12/29〜2027/1/2、3人（山下・かず・大関）。宿はサトーン（36 Thanon Naradhiwat Rajanagarindra、ソイ10付近）。両替の目安は1バーツ=約5円。\n\n【旅程】\n${days}\n\n【ご飯リスト（観光客向けの店は除外済み）】\n${shops}\n\n【マップ（観光・夜遊びなど）】\n${sec("map")}\n\n【年越し】\n${sec("nye")}\n\n【フライト】\n${sec("flight")}\n\n【やること】\n${sec("prep")}`;
+}
+async function ask(text){
+  $("ask-out").textContent="";$("ask-jump").innerHTML="";$("ask-note").textContent="";$("ask-out").classList.remove("wait");
+  const it=intent(text);
+  if(!smp){
+    if(it){$("ask-out").textContent=it.msg;setTimeout(()=>goTo(it),500)}
+    else{$("ask-out").textContent="うまく見つけられませんでした。「明日の予定」「宿の近くのご飯」「年越し」「割り勘」などで聞いてみてください。"}
+    return;
+  }
+  if(it)jumpBtn(it);
+  if(ctl)ctl.abort();ctl=new AbortController();
+  $("ask-out").classList.add("wait");$("ask-out").textContent="考え中…";
+  const tools=[{name:"open_page",description:"回答に関係するページを開くボタンを出す。tabは plan|flight|food|map|nye|prep|split|rate。planでは day に \"12/30\" のような日付を指定できる。foodでは area（home=宿の近く, silom, city, china, old, thon）と tier（hi|mid|lo）と near（trueで宿から近い順）を指定できる。",
+    inputSchema:{type:"object",properties:{tab:{type:"string",enum:Object.keys(TABN)},day:{type:"string"},area:{type:"string"},tier:{type:"string"},near:{type:"boolean"}},required:["tab"]},
+    execute(x){if(!TABN[x.tab])throw new Error("unknown tab");const j={tab:x.tab};
+      if(x.tab==="plan"&&x.day&&tripDays.includes(x.day))j.anchor="d-"+x.day.replace("/","-");
+      if(x.tab==="food")j.food={fa:AREAK.includes(x.area)?x.area:undefined,fr:["hi","mid","lo"].includes(x.tier)?x.tier:undefined,sort:x.near?"near":undefined};
+      $("ask-jump").innerHTML="";jumpBtn(j);return "ボタンを表示しました"}}];
+  const prompt=`あなたはこのバンコク旅行のしおりページに住むアシスタントです。下の資料だけを根拠に、日本語で短く（スマホ1画面以内、箇条書きOK、Markdown記号の#や**は使わない）答えてください。資料にないことは推測と明記し、営業時間や料金は変わる可能性があると一言添えてください。答えに関係するページがあれば open_page ツールを1回だけ呼んでボタンを出してください。\n\n${ctx()}\n\n質問：${text}`;
+  try{
+    const r=await smp(prompt,{tools,signal:ctl.signal,cache:false,onText:({text:t})=>{$("ask-out").classList.remove("wait");$("ask-out").textContent=t}});
+    $("ask-out").classList.remove("wait");$("ask-out").textContent=r.text||"（答えが空でした）";
+    $("ask-note").textContent="Claudeが答えています。内容は念のため確認してください。";
+  }catch(e){
+    if(e&&e.name==="AbortError")return;
+    $("ask-out").classList.remove("wait");
+    if(e&&e.code==="not_granted")smp=null;
+    $("ask-out").textContent=it?it.msg+"（Claudeに聞けなかったので、該当ページへのボタンを出しました）":"Claudeに聞けませんでした"+(e&&e.code==="rate_limited"?"（少し時間をおいてください）":"")+"。「明日の予定」「宿の近くのご飯」などで聞くと、ページへ案内できます。";
+    if(it&&!$("ask-jump").children.length)jumpBtn(it);
+  }
+}
+(async()=>{try{const s=await self.claude?.use?.("sample");if(s){smp=s;$("ask-q").placeholder="例：明日の予定は？ 宿の近くでおすすめは？"}}catch(e){}})();
 addEventListener("hashchange",route);route();
 addEventListener("claude:export",e=>e.detail.setRows("#shops",S.map(s=>({"価格帯":TIER[s.tier][0],"店名":s.n,"雰囲気":VB[s.vibe][0],"名物":s.dish,"価格":s.price,"営業":s.hours,"Google評価":s.r,"お気に入り":fav[s.n]?"♥":"","地図":gm(s)}))));
 }
