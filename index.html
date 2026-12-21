@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>バンコク旅行 2026</title>
-<meta name="claude:search" content="男3人のバンコク旅行（12/29〜1/2）を一括管理する、白ベースの旅行アプリ風ページ。ローダーと大きな見出しのアニメーション、等角のスーツケースのイラスト、王宮やパッタイ、トゥクトゥク、夜景、年越し花火の写真が切り替わる弧のダイヤルで各ページへ進むメニュー、出発日の予定、搭乗券風のフライト情報、検索とお気に入りができるご飯屋リスト（高級・中堅・低単価、店の雰囲気つき）、観光地や空港へのGoogleマップ道案内、年越し会場の候補、やることリストと準備、3人の割り勘と清算、バーツと円の換算をタブで使える。旅のしおり。">
+<meta name="claude:search" content="男3人のバンコク旅行（12/29〜1/2）を一括管理する、白ベースの旅行アプリ風ページ。ローダーと大きな見出しのアニメーション、等角のスーツケースのイラスト、王宮やパッタイ、トゥクトゥク、夜景、年越し花火の写真が切り替わる弧のダイヤルで各ページへ進むメニュー、出発日の予定、搭乗券風のフライト情報、検索とお気に入りができるご飯屋リスト（高級・中堅・低単価、店の雰囲気つき）、観光地や空港へのGoogleマップ道案内、年越し会場の候補、やることリストと準備、3人の割り勘と清算・サマリ、バーツを円にする換算ページをタブで使える。旅のしおり。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -216,7 +216,7 @@ header .q svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:
     <a class="back" href="#home" aria-label="トップに戻る"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a>
     <a class="ttl disp" href="#home">BKK ’26</a>
     <a class="q" href="https://www.google.com/maps/dir/?api=1&destination=36+Thanon+Naradhiwat+Rajanagarindra+Sathon+Bangkok+10120" target="_blank" rel="noopener">( 宿へ )</a>
-    <button class="q" id="convBtn" aria-expanded="false" aria-controls="conv">( ฿⇄円 )</button>
+    <a class="q" href="#rate">( ฿→円 )</a>
   </div>
   <div class="wrap conv" id="conv">
     <div class="in">
@@ -520,6 +520,7 @@ section[data-tab].on{display:block}
 .amtrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-bottom:16px}
 .form input[type=text],.form input[type=number]{width:100%;min-height:52px;border:1.5px solid var(--ink);border-radius:14px;background:var(--bg);padding:0 14px;font-size:20px;font-weight:700}
 .form input#sp-memo{font-size:16px;font-weight:500;margin-bottom:10px}
+.amtrow.yen{grid-template-columns:minmax(0,1fr) auto;align-items:center}.amtrow .unit{font-weight:800;font-size:18px;padding:0 6px}
 .ccy{display:grid;grid-template-columns:1fr 1fr;border:1.5px solid var(--ink);border-radius:14px;overflow:hidden}
 .ccy button{min-width:56px;border:0;background:transparent;font-weight:700;font-size:16px;cursor:pointer}
 .ccy button[aria-pressed=true]{background:var(--acc);color:#fff}
@@ -532,6 +533,24 @@ section[data-tab].on{display:block}
 .spl .y{grid-row:1/3;grid-column:3;text-align:right;font:400 18px/1.2 "Anton","Inter",sans-serif}
 .spl .y small{display:block;font:500 11px/1 "Noto Sans JP",sans-serif;color:var(--sub)}
 .spl .del{grid-row:1/3;grid-column:4;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--ink);background:transparent;cursor:pointer;font-size:18px;line-height:1}
+.sumg{display:grid;gap:12px}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.kpi{background:var(--card);border:1.5px solid var(--ink);border-radius:16px;padding:12px}
+.kpi span{display:block;font-size:12px;color:var(--sub);font-weight:600}
+.kpi b{display:block;font:400 22px/1.15 "Anton","Inter",sans-serif;margin-top:4px;overflow-wrap:anywhere}
+.kpi b small{font:700 12px "Noto Sans JP",sans-serif}
+.bars{background:var(--card);border:1.5px solid var(--ink);border-radius:16px;padding:14px 16px}
+.bars h4{margin:0 0 10px;font-size:14px}
+.bar{display:grid;grid-template-columns:5.5em minmax(0,1fr) auto;gap:10px;align-items:center;margin:8px 0;font-size:14px}
+.bar .tr{height:12px;border-radius:99px;background:var(--bg);overflow:hidden}
+.bar .tr i{display:block;height:100%;border-radius:99px;background:var(--acc)}
+.bar em{font-style:normal;font-weight:700;font-variant-numeric:tabular-nums}
+.bar .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.xfer .paid{min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--ink);background:#fff;font-weight:700;font-size:13px;cursor:pointer}
+.xfer .paid:active{background:var(--ok);color:#fff;border-color:var(--ok)}
+.hist li{grid-template-columns:auto minmax(0,1fr) auto auto}
+.hist .ck{width:30px;height:30px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;font-weight:800}
+.hist .undo2{grid-row:1/3;grid-column:4;min-height:36px;padding:0 10px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;font-size:12px;cursor:pointer}
 .toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:999px;padding:8px 8px 8px 18px;display:none;align-items:center;gap:12px;font-size:14px;z-index:30}
 .toast.on{display:flex}
 .toast button{border:0;border-radius:999px;background:var(--acc);color:#fff;font-weight:700;padding:8px 14px;cursor:pointer}
@@ -540,13 +559,54 @@ section[data-tab].on{display:block}
 .tot{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 4px}
 .tot b{font:400 30px/1 "Anton","Inter",sans-serif}
 </style>
+<style>
+.cv{background:var(--card);border:1.5px solid var(--ink);border-radius:22px;padding:20px}
+.cv label{display:block;font-size:13px;color:var(--sub);font-weight:600;margin-bottom:6px}
+.cv .in{display:flex;align-items:center;gap:8px;border-bottom:2px solid var(--ink);padding-bottom:6px}
+.cv .in input{flex:1;min-width:0;border:0;background:transparent;font:400 48px/1.1 "Anton","Inter",sans-serif;outline:none;padding:0}
+.cv .in span{font:400 32px/1 "Anton","Noto Sans JP",sans-serif}
+.cv .eq{display:flex;align-items:center;gap:10px;margin:14px 0 6px;color:var(--sub);font-size:13px;font-weight:600}
+.cv .eq::after{content:"";flex:1;height:1.5px;background:var(--line)}
+.cv .out{font:400 56px/1.05 "Anton","Inter",sans-serif;color:var(--acc);overflow-wrap:anywhere}
+.cv .out small{font:800 22px "Noto Sans JP",sans-serif;margin-left:4px}
+.cv .chips2{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.cv .chips2 button{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;font-weight:700;cursor:pointer}
+.ref{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px;margin-top:6px}
+.ref div{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1.5px solid var(--line);font-variant-numeric:tabular-nums}
+.ref div b{font-weight:700}.ref div span{color:var(--acc);font-weight:700}
+.rt{display:flex;align-items:center;gap:8px;margin-top:16px;font-size:14px;color:var(--sub);flex-wrap:wrap}
+.rt input{width:90px;min-height:44px;border:1.5px solid var(--ink);border-radius:12px;background:var(--bg);padding:0 10px;font-size:16px;font-weight:700}
+</style>
+<section data-tab="rate">
+  <h2 class="h2 t0">換算</h2>
+  <p class="lead">バーツの金額を入れると、日本円がすぐわかります。</p>
+  <div class="cv">
+    <label for="cv-thb">バーツ</label>
+    <div class="in"><input id="cv-thb" type="number" inputmode="decimal" min="0" value="100" aria-label="バーツ"><span>฿</span></div>
+    <div class="eq">日本円だと</div>
+    <div class="out" id="cv-out"></div>
+    <div class="chips2" id="cv-quick"></div>
+  </div>
+  <h2 class="h2">早見表</h2>
+  <p class="lead" id="cv-note"></p>
+  <div class="ref" id="cv-ref"></div>
+  <div class="rt"><label for="cv-rate">レート：1฿＝</label><input id="cv-rate" type="number" inputmode="decimal" step="0.01" value="5"><span>円</span></div>
+  <p class="sub" style="margin-top:8px">初期値の5円は、両替やカードの手数料を見込んだ目安です（12/20時点の市場レートは1฿≒4.714円）。変えるとこのスマホに保存されます。</p>
+</section>
+
 <section data-tab="split">
   <h2 class="h2 t0">割り勘</h2>
-  <p class="lead">立て替えたものを記録すると、最後に「誰が誰にいくら払うか」が自動で出ます。記録はこのスマホに保存されます。精算はLINEに貼って共有してください。</p>
+  <p class="lead">立て替えたものを円で記録すると、「誰が誰にいくら払うか」が自動で出ます。バーツの金額は「換算」ページで円にしてから入れてください。記録はこのスマホに保存されます。</p>
   <h2 class="h2">精算</h2>
   <div class="tot"><span class="sub" id="sp-count"></span><b id="sp-total"></b></div>
   <div class="sp-res" id="sp-res"></div>
   <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="sp-copy" type="button">精算をLINE用にコピー</button></div>
+  <h2 class="h2">支払いの履歴</h2>
+  <p class="lead">「支払い済み」にした精算がここに残ります</p>
+  <ul class="spl hist" id="sp-hist"></ul>
+  <h2 class="h2">サマリ</h2>
+  <p class="lead">ここまでに使ったお金</p>
+  <div class="sumg" id="sp-sum"></div>
   <h2 class="h2">ひとりずつ</h2>
   <p class="lead">立て替えた額と、本来の負担額の差</p>
   <div class="bal" id="sp-bal"></div>
@@ -554,8 +614,8 @@ section[data-tab].on{display:block}
   <form class="form" id="sp-form">
     <p class="lb">払った人</p>
     <div class="ppl" id="sp-payer" role="group" aria-label="払った人"></div>
-    <p class="lb">金額</p>
-    <div class="amtrow"><input id="sp-amt" type="number" inputmode="decimal" min="0" placeholder="0" aria-label="金額"><div class="ccy" id="sp-cur" role="group" aria-label="通貨"><button type="button" data-c="THB" aria-pressed="true">฿</button><button type="button" data-c="JPY" aria-pressed="false">円</button></div></div>
+    <p class="lb">金額（円）</p>
+    <div class="amtrow yen"><input id="sp-amt" type="number" inputmode="numeric" min="0" placeholder="0" aria-label="金額（円）"><span class="unit">円</span></div>
     <p class="lb">何に使った？</p>
     <input id="sp-memo" type="text" placeholder="例：Grab、夕食、ビール" aria-label="メモ">
     <div class="quick" id="sp-quick"></div>
@@ -563,7 +623,6 @@ section[data-tab].on{display:block}
     <div class="ppl" id="sp-who" role="group" aria-label="誰の分"></div>
     <div class="wsum" id="sp-wsum" aria-live="polite"></div>
     <button class="btn" type="submit" style="width:100%">記録する</button>
-    <div class="rate"><label for="sp-rate">換算：1฿＝</label><input id="sp-rate" type="number" inputmode="decimal" step="0.01" value="5"><span>円</span></div>
   </form>
   <h2 class="h2">明細</h2>
   <ul class="spl" id="sp-list"></ul>
@@ -708,7 +767,7 @@ const CHECK='<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 
 /* converter */
 const RATE=5;
-$("convBtn").addEventListener("click",()=>{const o=$("conv").classList.toggle("on");$("convBtn").setAttribute("aria-expanded",o);if(o)$("thb").focus()});
+
 $("thb").addEventListener("input",()=>{const v=parseFloat($("thb").value);$("jpy").value=isNaN(v)?"":Math.round(v*RATE)});
 $("jpy").addEventListener("input",()=>{const v=parseFloat($("jpy").value);$("thb").value=isNaN(v)?"":Math.round(v/RATE)});
 
@@ -796,56 +855,75 @@ const PIMG={"王宮・エメラルド寺院":["palace","50% 35%"],"ワット・�
 const simg=n=>PIMG[n]?`<img src="img/${PIMG[n][0]}.jpg" alt="" loading="lazy" style="object-position:${PIMG[n][1]}">`:SIL[n]?`<svg viewBox="0 0 300 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${SIL[n]}</svg>`:"";
 $("spots").innerHTML=SP.map(([g,list])=>g==="観光"?`<div class="grp"><h3>${esc(g)}</h3><div class="scards">${list.map(([ic,n,d,q])=>`<article class="scard"><div class="im">${simg(n)}</div><b>${esc(n)}</b><span class="sub">${esc(d)}</span><div class="bt"><a href="${esc(mq(q))}" target="_blank" rel="noopener">地図</a><a class="go" href="${esc(md(q))}" target="_blank" rel="noopener">行く</a></div></article>`).join("")}</div></div>`:`<div class="grp"><h3>${esc(g)}</h3>${list.map(([ic,n,d,q,x])=>`<div class="spot"><div class="ic"><svg viewBox="0 0 24 24">${SI[ic]}</svg></div><div class="tx"><b>${esc(n)}</b><span class="sub">${esc(d)}</span></div><div class="bt">${(x||[["地図",mq(q)],["行く",md(q)]]).map(([l,u],i)=>`<a class="${i?"go":""}" href="${esc(u)}" target="_blank" rel="noopener">${esc(l)}</a>`).join("")}</div></div>`).join("")}</div>`).join("");
 
+/* converter page */
+{
+const fmt=n=>Math.round(n).toLocaleString("ja-JP");
+const rate=()=>{const r=parseFloat($("cv-rate").value);return r>0?r:5};
+$("cv-rate").value=store.get("bkk-rate-v1",5);
+function cv(){const t=parseFloat($("cv-thb").value);$("cv-out").innerHTML=t>=0&&!isNaN(t)?`${fmt(t*rate())}<small>円</small>`:`0<small>円</small>`;
+  $("cv-ref").innerHTML=[20,50,100,200,300,500,1000,2000,3000,5000].map(v=>`<div><b>${v.toLocaleString("ja-JP")}฿</b><span>${fmt(v*rate())}円</span></div>`).join("");
+  $("cv-note").textContent=`1฿＝${rate()}円で計算`;}
+$("cv-quick").innerHTML=[60,100,300,500,1000].map(v=>`<button type="button" data-v="${v}">${v.toLocaleString("ja-JP")}฿</button>`).join("");
+$("cv-quick").addEventListener("click",e=>{const b=e.target.closest("button");if(b){$("cv-thb").value=b.dataset.v;cv()}});
+$("cv-thb").addEventListener("input",cv);
+$("cv-rate").addEventListener("input",()=>{store.set("bkk-rate-v1",rate());cv()});
+cv();
+}
 /* split */
 {
 const M=[["yama","山下","#ff4f1f"],["kazu","かず","#151515"],["ozeki","大関","#2f6fdb"]];
 const MN=Object.fromEntries(M.map(m=>[m[0],m]));
 const av=id=>`<span class="av" style="background:${MN[id][2]}">${MN[id][1][0]}</span>`;
-let ex=store.get("bkk-split-v1",[]),payer="yama",who=["yama","kazu","ozeki"],cur="THB",undo=null,ut=0;
-const rate=()=>{const r=parseFloat($("sp-rate").value);return r>0?r:5};
-$("sp-rate").value=store.get("bkk-rate-v1",5);
+let st=store.get("bkk-settled-v1",[]),ex=store.get("bkk-split-v1",[]),payer="yama",who=["yama","kazu","ozeki"],cur="JPY",undo=null,ut=0;
+const rate=()=>{const r=parseFloat(store.get("bkk-rate-v1",5));return r>0?r:5};
 const yen=e=>e.cur==="JPY"?e.amt:e.amt*rate();
 const fmt=n=>Math.round(n).toLocaleString("ja-JP");
 function settle(){
   const b={yama:0,kazu:0,ozeki:0},paid={yama:0,kazu:0,ozeki:0},owe={yama:0,kazu:0,ozeki:0};
-  ex.forEach(e=>{const y=yen(e);paid[e.payer]+=y;b[e.payer]+=y;const s=y/e.who.length;e.who.forEach(w=>{b[w]-=s;owe[w]+=s})});
+  ex.forEach(e=>{const y=Math.round(yen(e));paid[e.payer]+=y;b[e.payer]+=y;const n=e.who.length,s=Math.floor(y/n);let rem=y-s*n;const ord=e.who.includes(e.payer)?[e.payer,...e.who.filter(w=>w!==e.payer)]:e.who;ord.forEach(w=>{const v=s+(rem>0?1:0);if(rem>0)rem--;b[w]-=v;owe[w]+=v})});
+  const done={yama:0,kazu:0,ozeki:0};st.forEach(s=>{b[s.from]+=s.amt;b[s.to]-=s.amt;done[s.from]+=s.amt;done[s.to]-=s.amt});
   const cr=M.map(m=>[m[0],b[m[0]]]).filter(x=>x[1]>0.5).sort((a,c)=>c[1]-a[1]),db=M.map(m=>[m[0],-b[m[0]]]).filter(x=>x[1]>0.5).sort((a,c)=>c[1]-a[1]);
   const tx=[];let i=0,j=0;while(i<db.length&&j<cr.length){const v=Math.min(db[i][1],cr[j][1]);if(v>=1)tx.push([db[i][0],cr[j][0],v]);db[i][1]-=v;cr[j][1]-=v;if(db[i][1]<0.5)i++;if(cr[j][1]<0.5)j++}
-  return{b,paid,owe,tx};
+  return{b,paid,owe,tx,done};
 }
 const pick=(id,sel,multi)=>$(id).innerHTML=M.map(([k,n])=>{const on=multi?sel.includes(k):sel===k;return `<button type="button" data-k="${k}" aria-pressed="${on}">${av(k)}${n}<span class="mk2">${on?"✓":"＋"}</span></button>`}).join("");
 let popK=null;
 function wsum(){const a=parseFloat($("sp-amt").value),n=who.length,names=who.map(w=>MN[w][1]).join("・");
-  $("sp-wsum").innerHTML=`${n===3?"<b>全員（3人）</b>":`<b>${esc(names)}</b>の${n}人`}で割る`+(a>0?`　→　1人 <b>${cur==="JPY"?fmt(a/n)+"円":fmt(a/n)+"฿"}</b>`:"")}
+  $("sp-wsum").innerHTML=`${n===3?"<b>全員（3人）</b>":`<b>${esc(names)}</b>の${n}人`}で割る`+(a>0?`　→　1人 <b>${fmt(a/n)}円</b>`:"")}
 function render(){
   const r=settle(),tot=ex.reduce((s,e)=>s+yen(e),0);
   $("sp-total").textContent=fmt(tot)+"円";$("sp-count").textContent=`${ex.length}件の合計`;
-  $("sp-res").innerHTML=!ex.length?`<div class="even">まだ記録がありません。下の「立て替えを記録」から追加してください。</div>`:r.tx.length?r.tx.map(([f,t,v])=>`<div class="xfer"><div class="who">${av(f)}${MN[f][1]}</div><div class="arr"><i></i>払う</div><div class="who">${av(t)}${MN[t][1]}</div><div class="amt"><b>${fmt(v)}円</b><span>約${fmt(v/rate())}฿</span></div></div>`).join(""):`<div class="even">ちょうど同じ額なので、精算はありません。</div>`;
-  $("sp-bal").innerHTML=M.map(([k,n])=>{const d=r.b[k];return `<div class="r">${av(k)}<span class="nm">${n}</span><span class="df ${d>0.5?"pos":d<-0.5?"neg":""}">${d>0.5?"+":d<-0.5?"−":""}${fmt(Math.abs(d))}<small>${d>0.5?"もらう":d<-0.5?"払う":"精算なし"}</small></span><span class="sub">立て替え ${fmt(r.paid[k])}円 ／ 負担 ${fmt(r.owe[k])}円</span></div>`}).join("");
-  $("sp-list").innerHTML=ex.length?ex.slice().reverse().map(e=>`<li>${av(e.payer)}<span class="m">${esc(e.memo||"（メモなし）")}</span><span class="y">${e.cur==="JPY"?fmt(e.amt)+"円":fmt(e.amt)+"฿"}${e.cur==="THB"?`<small>約${fmt(yen(e))}円</small>`:""}</span><button class="del" type="button" data-id="${esc(e.id)}" aria-label="削除">×</button><span class="s">${MN[e.payer][1]}が立て替え ・ ${e.who.length===3?"3人で割る":e.who.map(w=>MN[w][1]).join("・")+"の分"}</span></li>`).join(""):`<li style="display:block;color:var(--sub)">まだありません</li>`;
+  $("sp-res").innerHTML=!ex.length?`<div class="even">まだ記録がありません。下の「立て替えを記録」から追加してください。</div>`:r.tx.length?r.tx.map(([f,t,v])=>`<div class="xfer"><div class="who">${av(f)}${MN[f][1]}</div><div class="arr"><i></i>払う</div><div class="who">${av(t)}${MN[t][1]}</div><div class="amt"><b>${fmt(v)}円</b><button class="paid" type="button" data-f="${f}" data-t="${t}" data-v="${Math.round(v)}">支払い済み ✓</button></div></div>`).join(""):st.length?`<div class="even"><b style="color:var(--ok)">✓ 精算はすべて完了しました</b></div>`:`<div class="even">ちょうど同じ額なので、精算はありません。</div>`;
+  $("sp-hist").innerHTML=st.length?st.slice().reverse().map(s=>{const d=new Date(s.ts);return `<li><span class="ck">✓</span><span class="m">${MN[s.from][1]} → ${MN[s.to][1]}</span><span class="y">${fmt(s.amt)}円</span><button class="undo2" type="button" data-id="${esc(s.id)}">取り消し</button><span class="s">${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")} 支払い済み</span></li>`}).join(""):`<li style="display:block;color:var(--sub)">まだありません</li>`;
+  {const tot=ex.reduce((s,e)=>s+yen(e),0),cat={};ex.forEach(e=>{const k=e.memo||"その他";cat[k]=(cat[k]||0)+yen(e)});
+   const cats=Object.entries(cat).sort((a,c)=>c[1]-a[1]),mx=Math.max(1,...cats.map(c=>c[1])),pmx=Math.max(1,...M.map(m=>r.paid[m[0]]));
+   $("sp-sum").innerHTML=!ex.length?`<div class="even">記録するとここに合計や内訳が出ます。</div>`:`<div class="kpis"><div class="kpi"><span>合計</span><b>${fmt(tot)}<small>円</small></b></div><div class="kpi"><span>1人あたり</span><b>${fmt(tot/3)}<small>円</small></b></div><div class="kpi"><span>記録</span><b>${ex.length}<small>件</small></b></div></div>
+   <div class="bars"><h4>何に使ったか</h4>${cats.map(([k,v])=>`<div class="bar"><span class="nm">${esc(k)}</span><span class="tr"><i style="width:${v/mx*100}%"></i></span><em>${fmt(v)}円</em></div>`).join("")}</div>
+   <div class="bars"><h4>誰が立て替えたか</h4>${M.map(([k,n,c])=>`<div class="bar"><span class="nm">${n}</span><span class="tr"><i style="width:${r.paid[k]/pmx*100}%;background:${c}"></i></span><em>${fmt(r.paid[k])}円</em></div>`).join("")}</div>`;}
+  $("sp-bal").innerHTML=M.map(([k,n])=>{const d=r.b[k];return `<div class="r">${av(k)}<span class="nm">${n}</span><span class="df ${d>0.5?"pos":d<-0.5?"neg":""}">${d>0.5?"+":d<-0.5?"−":""}${fmt(Math.abs(d))}<small>${d>0.5?"もらう":d<-0.5?"払う":"精算なし"}</small></span><span class="sub">立て替え ${fmt(r.paid[k])}円 ／ 負担 ${fmt(r.owe[k])}円${r.done[k]?` ／ 精算${r.done[k]>0?"で払った":"で受け取った"} ${fmt(Math.abs(r.done[k]))}円`:""}</span></div>`}).join("");
+  $("sp-list").innerHTML=ex.length?ex.slice().reverse().map(e=>`<li>${av(e.payer)}<span class="m">${esc(e.memo||"（メモなし）")}</span><span class="y">${fmt(yen(e))}円</span><button class="del" type="button" data-id="${esc(e.id)}" aria-label="削除">×</button><span class="s">${MN[e.payer][1]}が立て替え ・ ${e.who.length===3?"3人で割る":e.who.map(w=>MN[w][1]).join("・")+"の分"}</span></li>`).join(""):`<li style="display:block;color:var(--sub)">まだありません</li>`;
   pick("sp-payer",payer,false);pick("sp-who",who,true);
   $("sp-who").insertAdjacentHTML("afterbegin",`<button type="button" data-k="all" class="all" aria-pressed="${who.length===3}">${who.length===3?"全員（3人）を選択中":"全員を選ぶ"}<span class="mk2">${who.length===3?"✓":"＋"}</span></button>`);
   if(popK){document.querySelectorAll(popK).forEach(b=>b.classList.add("pop"));popK=null}
   wsum();
-  document.querySelectorAll("#sp-cur button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.c===cur));
 }
 const save=()=>store.set("bkk-split-v1",ex);
 $("sp-payer").addEventListener("click",e=>{const b=e.target.closest("button");if(b){payer=b.dataset.k;popK=`#sp-payer button[data-k="${payer}"]`;render()}});
 $("sp-who").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const k=b.dataset.k;if(k==="all"){who=["yama","kazu","ozeki"];popK="#sp-who button"}else{who=who.includes(k)?(who.length>1?who.filter(x=>x!==k):who):[...who,k];popK=`#sp-who button[data-k="${k}"],#sp-who .all`}render()});
-$("sp-cur").addEventListener("click",e=>{const b=e.target.closest("button");if(b){cur=b.dataset.c;render()}});
 $("sp-amt").addEventListener("input",wsum);
-$("sp-rate").addEventListener("input",()=>{store.set("bkk-rate-v1",rate());render()});
-const Q=[["航空券",348836,"JPY"],["宿",77000,"JPY"],["Grab",0,"THB"],["夕食",0,"THB"],["ビール",0,"THB"],["マッサージ",0,"THB"]];
+const Q=[["航空券",348836,"JPY"],["宿",77000,"JPY"],["Grab",0,"JPY"],["夕食",0,"JPY"],["ビール",0,"JPY"],["マッサージ",0,"JPY"],["年越し",0,"JPY"]];
 $("sp-quick").innerHTML=Q.map(([m,a],i)=>`<button type="button" data-i="${i}">${m}${a?" "+a.toLocaleString("ja-JP")+"円":""}</button>`).join("");
 $("sp-quick").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const[m,a,c]=Q[+b.dataset.i];$("sp-memo").value=m;if(a)$("sp-amt").value=a;cur=c;render();$("sp-amt").focus()});
 $("sp-form").addEventListener("submit",e=>{e.preventDefault();const a=parseFloat($("sp-amt").value);if(!(a>0)){$("sp-amt").focus();return}
   ex.push({id:Date.now().toString(36),payer,amt:a,cur,who:who.slice(),memo:$("sp-memo").value.trim()});save();$("sp-amt").value="";$("sp-memo").value="";who=["yama","kazu","ozeki"];render();
   document.getElementById("sp-res").scrollIntoView({behavior:RM?"auto":"smooth",block:"center"})});
-$("sp-list").addEventListener("click",e=>{const b=e.target.closest(".del");if(!b)return;const i=ex.findIndex(x=>x.id===b.dataset.id);if(i<0)return;undo=[i,ex[i]];ex.splice(i,1);save();render();
-  $("sp-toast").classList.add("on");clearTimeout(ut);ut=setTimeout(()=>$("sp-toast").classList.remove("on"),6000)});
-$("sp-undo").addEventListener("click",()=>{if(undo){ex.splice(undo[0],0,undo[1]);undo=null;save();render()}$("sp-toast").classList.remove("on")});
+$("sp-list").addEventListener("click",e=>{const b=e.target.closest(".del");if(!b)return;const i=ex.findIndex(x=>x.id===b.dataset.id);if(i<0)return;undo=[i,ex[i]];ex.splice(i,1);save();render();toast("削除しました")});
+$("sp-undo").addEventListener("click",()=>{if(undo){if(undo[0]==="st"){st=st.filter(s=>s.id!==undo[1]);store.set("bkk-settled-v1",st)}else if(undo[0]==="unst"){st.splice(undo[1],0,undo[2]);store.set("bkk-settled-v1",st)}else{ex.splice(undo[0],0,undo[1]);save()}undo=null;render()}$("sp-toast").classList.remove("on")});
+const toast=t=>{$("sp-toast").firstElementChild.textContent=t;$("sp-toast").classList.add("on");clearTimeout(ut);ut=setTimeout(()=>$("sp-toast").classList.remove("on"),6000)};
+$("sp-res").addEventListener("click",e=>{const b=e.target.closest(".paid");if(!b)return;const s={id:"s"+Date.now().toString(36),from:b.dataset.f,to:b.dataset.t,amt:+b.dataset.v,ts:Date.now()};st.push(s);store.set("bkk-settled-v1",st);undo=["st",s.id];render();toast(`${MN[s.from][1]} → ${MN[s.to][1]} を完了にしました`)});
+$("sp-hist").addEventListener("click",e=>{const b=e.target.closest(".undo2");if(!b)return;const i=st.findIndex(s=>s.id===b.dataset.id);if(i<0)return;undo=["unst",i,st[i]];st.splice(i,1);store.set("bkk-settled-v1",st);render();toast("支払い済みを取り消しました")});
 $("sp-copy").addEventListener("click",async()=>{const r=settle();
-  const t=["【バンコク割り勘】",`合計 ${fmt(ex.reduce((s,e)=>s+yen(e),0))}円（${ex.length}件・1฿=${rate()}円）`,"","▼精算",...(r.tx.length?r.tx.map(([f,to,v])=>`${MN[f][1]} → ${MN[to][1]}：${fmt(v)}円`):["精算なし"]),"","▼明細",...ex.map(e=>`・${e.memo||"メモなし"} ${e.cur==="JPY"?fmt(e.amt)+"円":fmt(e.amt)+"฿"}（${MN[e.payer][1]}が立替・${e.who.length===3?"3人":e.who.map(w=>MN[w][1]).join("・")}）`)].join("\n");
+  const t=["【バンコク割り勘】",`合計 ${fmt(ex.reduce((s,e)=>s+yen(e),0))}円（${ex.length}件・1人あたり ${fmt(ex.reduce((s,e)=>s+yen(e),0)/3)}円）`,"","▼精算",...(r.tx.length?r.tx.map(([f,to,v])=>`${MN[f][1]} → ${MN[to][1]}：${fmt(v)}円`):["精算なし"]),...(st.length?["","▼支払い済み",...st.map(s=>`${MN[s.from][1]} → ${MN[s.to][1]}：${fmt(s.amt)}円 ✓`)]:[]),"","▼明細",...ex.map(e=>`・${e.memo||"メモなし"} ${fmt(yen(e))}円（${MN[e.payer][1]}が立替・${e.who.length===3?"3人":e.who.map(w=>MN[w][1]).join("・")}）`)].join("\n");
   try{await navigator.clipboard.writeText(t);$("sp-copy").textContent="コピーしました"}catch(err){$("sp-copy").textContent="コピーできませんでした"}
   setTimeout(()=>$("sp-copy").textContent="精算をLINE用にコピー",2200)});
 render();
@@ -888,6 +966,9 @@ nye:SK("#0e1236","#2a2e6d")+`<g fill="none" stroke-width="4" stroke-linecap="rou
 <g fill="#070a22"><path d="M0 620 H60 V560 H90 V620 H120 V520 l10 -30 l10 30 V620 H160 V600 l14 -24 l4 -50 l4 50 l14 24 V620 H240 V470 H280 V620 H300 V540 H340 V620 H400 V660 H0Z"/></g>
 <rect y="660" width="400" height="140" fill="#141a4a"/>
 <g stroke="#ffb03b" stroke-width="3" opacity=".5"><path d="M110 690 h30M270 700 h40M200 730 h24M60 760 h30"/></g>`,
+rate:SK("#2f8f5b","#8fd0a8")+`<g transform="rotate(-10 200 330)"><rect x="60" y="250" width="280" height="150" rx="14" fill="#eaf7ef"/><rect x="74" y="264" width="252" height="122" rx="10" fill="none" stroke="#2f8f5b" stroke-width="4"/><text x="200" y="352" text-anchor="middle" font-family="Anton,sans-serif" font-size="72" fill="#2f8f5b">฿</text></g>
+<path d="M200 450 v70 M170 495 l30 30 l30 -30" fill="none" stroke="#151515" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="rotate(8 200 640)"><rect x="60" y="570" width="280" height="150" rx="14" fill="#fffaf5"/><rect x="74" y="584" width="252" height="122" rx="10" fill="none" stroke="#ff4f1f" stroke-width="4"/><text x="200" y="676" text-anchor="middle" font-family="Anton,sans-serif" font-size="72" fill="#ff4f1f">円</text></g>`,
 split:SK("#f2a516","#ffd77a")+`<g transform="rotate(-8 200 420)"><rect x="70" y="300" width="250" height="130" rx="12" fill="#2f8f5b"/><rect x="82" y="312" width="226" height="106" rx="8" fill="none" stroke="#bfe8cf" stroke-width="3"/><circle cx="195" cy="365" r="30" fill="#bfe8cf"/><text x="195" y="377" text-anchor="middle" font-family="Anton,sans-serif" font-size="34" fill="#2f8f5b">฿</text></g>
 <g transform="rotate(10 220 520)"><rect x="90" y="450" width="250" height="130" rx="12" fill="#fffaf5"/><rect x="102" y="462" width="226" height="106" rx="8" fill="none" stroke="#ff4f1f" stroke-width="3"/><circle cx="215" cy="515" r="30" fill="#ff4f1f"/><text x="215" y="527" text-anchor="middle" font-family="Anton,sans-serif" font-size="34" fill="#fff">円</text></g>
 <g><circle cx="120" cy="650" r="44" fill="#151515"/><circle cx="120" cy="650" r="32" fill="none" stroke="#ffd77a" stroke-width="4"/><circle cx="270" cy="680" r="34" fill="#151515"/><circle cx="270" cy="680" r="24" fill="none" stroke="#ffd77a" stroke-width="4"/></g>
@@ -906,14 +987,15 @@ const DIAL=[
  ["map","Map","マップ","宿からの移動のコツと、寺院・夜遊び・花火のスポットへの道案内。","#2c6a5c"],
  ["nye","New Year","年越し","12/31の夜。おすすめ3案、2大会場、見送った候補の比較。","#1b1f52"],
  ["prep","To-do","やること","出発までのチェックリストと、TDACなどの準備。","#7a6ee0"],
- ["split","Split","割り勘","誰が立て替えて、誰が誰にいくら払えばいいか。記録すると清算がひと目でわかる。","#e8a317"]
+ ["split","Split","割り勘","誰が立て替えて、誰が誰にいくら払えばいいか。記録すると清算とサマリがひと目でわかる。","#e8a317"],
+ ["rate","Exchange","換算","バーツの金額を入れると、日本円がすぐわかる。よく使う金額の早見表つき。","#2f8f5b"]
 ];
 document.querySelector("#dial").style.setProperty("--n",DIAL.length);
 const split=(s)=>[...s].map((c,i)=>`<span class="l"><span style="--i:${i}">${c===" "?"&nbsp;":c}</span></span>`).join("");
 const PH={plan:["palace","50% 40%"],food:["padthai","45% 60%"],map:["tuktuk","42% 60%"],nye:["fireworks","50% 40%"],flight:["night","55% 50%"],prep:["buddha","62% 45%"]};
 $("bgs").innerHTML=DIAL.map(([k])=>`<div class="bg">${PH[k]?`<img src="img/${PH[k][0]}.jpg" alt="" decoding="async" style="object-position:${PH[k][1]}">`:`<svg viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${SCENE[k]}</svg>`}</div>`).join("");
 /* section bands */
-const PILL={plan:"5 DAYS",flight:"NRT ⇄ DMK",food:"29 SPOTS",map:"GOOGLE MAPS",nye:"12.31 → 1.1",prep:"CHECKLIST",split:"3人で割り勘"};
+const PILL={plan:"5 DAYS",flight:"NRT ⇄ DMK",food:"29 SPOTS",map:"GOOGLE MAPS",nye:"12.31 → 1.1",prep:"CHECKLIST",split:"3人で割り勘",rate:"฿ → 円"};
 DIAL.forEach(([k,en,jp],i)=>{const s=document.querySelector(`section[data-tab="${k}"]`);if(!s)return;const d=document.createElement("div");d.className="sh";
   d.innerHTML=`${PH[k]?`<img src="img/${PH[k][0]}.jpg" alt="" style="object-position:${PH[k][1]}">`:`<svg class="sc" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${SCENE[k]}</svg>`}<div class="ring"></div><div class="no">${String(i+1).padStart(2,"0")} / ${String(DIAL.length).padStart(2,"0")}</div><div class="tx"><h1>${split(en)}</h1><div class="jp">${jp}</div></div><span class="pl">${PILL[k]}</span>`;
   s.prepend(d)});
@@ -954,7 +1036,7 @@ addEventListener("resize",()=>{if(document.body.classList.contains("home"))dial(
 const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
 setTimeout(()=>$("ld").classList.add("out"),RM?0:1700);
 
-const tabs=["plan","flight","food","map","nye","prep","split"];
+const tabs=["plan","flight","food","map","nye","prep","split","rate"];
 let first=true,lastK=null,px=innerWidth/2,py=innerHeight/2;
 addEventListener("pointerdown",e=>{px=e.clientX;py=e.clientY},true);
 const rvSel=".card,.pass,.shop,.spot,.nye,.prep,.todo li,.tl li,.hero,.callout,.h2";
