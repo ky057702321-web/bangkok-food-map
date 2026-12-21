@@ -974,7 +974,7 @@ const DIAL=[
 ];
 document.querySelector("#dial").style.setProperty("--n",DIAL.length);
 const split=(s)=>[...s].map((c,i)=>`<span class="l"><span style="--i:${i}">${c===" "?"&nbsp;":c}</span></span>`).join("");
-const PH={plan:["palace","50% 40%"],food:["padthai","45% 60%"],map:["tuktuk","42% 60%"],nye:["fireworks","50% 40%"],flight:["night","55% 50%"],prep:["buddha","62% 45%"]};
+const PH={plan:["palace","50% 40%"],food:["padthai","45% 60%"],map:["tuktuk","42% 60%"],nye:["fireworks","50% 40%"],flight:["night","55% 50%"],prep:["buddha","62% 45%"],rate:["baht","45% 58%"]};
 $("bgs").innerHTML=DIAL.map(([k])=>`<div class="bg">${PH[k]?`<img src="img/${PH[k][0]}.jpg" alt="" decoding="async" style="object-position:${PH[k][1]}">`:`<svg viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${SCENE[k]}</svg>`}</div>`).join("");
 /* section bands */
 const PILL={plan:"5 DAYS",flight:"NRT ⇄ DMK",food:"29 SPOTS",map:"GOOGLE MAPS",nye:"12.31 → 1.1",prep:"CHECKLIST",split:"3人で割り勘",rate:"฿ → 円"};
