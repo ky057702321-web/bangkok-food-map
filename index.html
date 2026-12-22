@@ -1086,6 +1086,12 @@ async function flush(){
   syncing=false;synStat();
   if(pend.length&&!syncErr)flush();
 }
+if(SYNC_URL.startsWith("https://")&&!store.get("bkk-synced-v1",0)){
+  store.get("bkk-split-v1",[]).forEach(e=>{if(e&&e.id){pend.push({k:"ex",id:e.id,v:e})}});
+  store.get("bkk-settled-v1",[]).forEach(s=>{if(s&&s.id){pend.push({k:"st",id:s.id,v:s})}});
+  Object.keys(store.get("bkk-fav-v1",{})).forEach(n=>pend.push({k:"fav",id:n,v:1}));
+  store.set("bkk-pend-v1",pend);store.set("bkk-synced-v1",1);
+}
 synStat();flush();
 setInterval(()=>{if(!document.hidden)flush()},20000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)flush()});
