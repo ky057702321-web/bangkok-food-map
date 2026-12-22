@@ -331,6 +331,7 @@ section[data-tab].on{display:block}
 .tiers button small{font-weight:400;font-size:12px;margin-left:4px}
 .tiers button[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--ink)}
 .spb{display:inline-block;margin-right:6px;padding:2px 8px;border-radius:999px;background:#151515;color:#fff;font-size:11px;font-weight:700;vertical-align:1px}
+.syn{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:12px;font-weight:700;color:#6b4a45}.syn:empty{display:none}.syn i{width:8px;height:8px;border-radius:50%;background:#9a8a86;flex:none}.syn.ok i{background:#22a06b}.syn.err i{background:#ff4f1f}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:12px 0 2px;scrollbar-width:none}
 .chips button{flex:none;min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:14px}
 .chips button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);font-weight:600}
@@ -579,8 +580,9 @@ section[data-tab].on{display:block}
 </section>
 
 <section data-tab="split">
+  <p class="syn" id="syn"></p>
   <h2 class="h2 t0">割り勘</h2>
-  <p class="lead">立て替えたものを円で記録すると、「誰が誰にいくら払うか」が自動で出ます。バーツの金額は「換算」ページで円にしてから入れてください。記録はこのスマホに保存されます。</p>
+  <p class="lead">立て替えたものを円で記録すると、「誰が誰にいくら払うか」が自動で出ます。バーツの金額は「換算」ページで円にしてから入れてください。記録は3人で共有されます（公開URLで開いたとき）。</p>
   <h2 class="h2">精算</h2>
   <div class="tot"><span class="sub" id="sp-count"></span><b id="sp-total"></b></div>
   <div class="sp-res" id="sp-res"></div>
@@ -762,8 +764,9 @@ $("days").innerHTML=DAYS.map(d=>`<h2 class="h2" id="d-${esc(d.d.replace("/","-")
 let done=store.get("bkk-todo-v1",null);if(!done){done={};TODO.forEach(([t,,d])=>{if(d)done[t]=1})}
 function todo(){const n=TODO.filter(([t])=>done[t]).length;$("todoTxt").textContent=`${n} / ${TODO.length} 完了`;$("todoBar").style.width=(n/TODO.length*100)+"%";
   $("todo").innerHTML=TODO.map(([t,note])=>`<li><button data-t="${esc(t)}" aria-pressed="${!!done[t]}"><span class="mk">${CHECK}</span><span><b>${esc(t)}</b>${note?`<span class="s">${esc(note)}</span>`:""}</span></button></li>`).join("")}
-$("todo").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const t=b.dataset.t;if(done[t])delete done[t];else done[t]=1;store.set("bkk-todo-v1",done);todo()});
+$("todo").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const t=b.dataset.t;if(done[t])delete done[t];else done[t]=1;store.set("bkk-todo-v1",done);put("todo",t,done[t]?1:0);todo()});
 todo();
+window.bkkTodo={get:()=>done,apply:m=>{TODO.forEach(([t])=>{if(t in m){if(m[t])done[t]=1;else delete done[t]}});store.set("bkk-todo-v1",done);todo()}};
 $("prep").innerHTML=PREP.map(([t,n,u])=>`<div class="prep"><b>${esc(t)}</b><p>${esc(n)}</p>${u?`<a href="${esc(u)}" target="_blank" rel="noopener">公式サイトを開く</a>`:""}</div>`).join("");
 
 /* food */
@@ -793,7 +796,8 @@ const on=(id,f)=>$(id).addEventListener("click",e=>{const b=e.target.closest("bu
 on("seg",k=>{fr=k;food()});on("schips",k=>{fs=k;food()});on("tchips",k=>{ft=k;food()});on("vchips",k=>{fv=k;food()});on("achips",k=>{fa=k;food()});
 $("q").addEventListener("input",()=>{q=$("q").value;food()});
 $("sort").addEventListener("change",()=>{sort=$("sort").value;food()});
-$("shops").addEventListener("click",e=>{const b=e.target.closest(".fav");if(!b)return;const n=b.dataset.n;if(fav[n])delete fav[n];else fav[n]=1;store.set("bkk-fav-v1",fav);food()});
+$("shops").addEventListener("click",e=>{const b=e.target.closest(".fav");if(!b)return;const n=b.dataset.n;if(fav[n])delete fav[n];else fav[n]=1;store.set("bkk-fav-v1",fav);put("fav",n,fav[n]?1:0);food()});
+window.bkkFav={apply:m=>{fav={};Object.entries(m).forEach(([n,v])=>{if(v)fav[n]=1});store.set("bkk-fav-v1",fav);food()}};
 $("ng").innerHTML=NG.map(([n,w])=>`<li><b>${esc(n)}</b>：${esc(w)}</li>`).join("");$("ngc").textContent=NG.length;
 food();
 
@@ -901,19 +905,19 @@ const Q=[["航空券",348836,"JPY"],["宿",77000,"JPY"],["Grab",0,"JPY"],["夕�
 $("sp-quick").innerHTML=Q.map(([m,a],i)=>`<button type="button" data-i="${i}">${m}${a?" "+a.toLocaleString("ja-JP")+"円":""}</button>`).join("");
 $("sp-quick").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const[m,a,c]=Q[+b.dataset.i];$("sp-memo").value=m;if(a)$("sp-amt").value=a;cur=c;render();$("sp-amt").focus()});
 $("sp-form").addEventListener("submit",e=>{e.preventDefault();const a=parseFloat($("sp-amt").value);if(!(a>0)){$("sp-amt").focus();return}
-  ex.push({id:Date.now().toString(36),payer,amt:a,cur,who:who.slice(),memo:$("sp-memo").value.trim()});save();$("sp-amt").value="";$("sp-memo").value="";who=["yama","kazu","ozeki"];render();
+  {const it={id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),ts:Date.now(),payer,amt:a,cur,who:who.slice(),memo:$("sp-memo").value.trim()};ex.push(it);save();put("ex",it.id,it)}$("sp-amt").value="";$("sp-memo").value="";who=["yama","kazu","ozeki"];render();
   document.getElementById("sp-res").scrollIntoView({behavior:RM?"auto":"smooth",block:"center"})});
-$("sp-list").addEventListener("click",e=>{const b=e.target.closest(".del");if(!b)return;const i=ex.findIndex(x=>x.id===b.dataset.id);if(i<0)return;undo=[i,ex[i]];ex.splice(i,1);save();render();toast("削除しました")});
-$("sp-undo").addEventListener("click",()=>{if(undo){if(undo[0]==="st"){st=st.filter(s=>s.id!==undo[1]);store.set("bkk-settled-v1",st)}else if(undo[0]==="unst"){st.splice(undo[1],0,undo[2]);store.set("bkk-settled-v1",st)}else{ex.splice(undo[0],0,undo[1]);save()}undo=null;render()}$("sp-toast").classList.remove("on")});
+$("sp-list").addEventListener("click",e=>{const b=e.target.closest(".del");if(!b)return;const i=ex.findIndex(x=>x.id===b.dataset.id);if(i<0)return;undo=[i,ex[i]];put("ex",ex[i].id,null);ex.splice(i,1);save();render();toast("削除しました")});
+$("sp-undo").addEventListener("click",()=>{if(undo){if(undo[0]==="st"){st=st.filter(s=>s.id!==undo[1]);store.set("bkk-settled-v1",st);put("st",undo[1],null)}else if(undo[0]==="unst"){st.splice(undo[1],0,undo[2]);store.set("bkk-settled-v1",st);put("st",undo[2].id,undo[2])}else{ex.splice(undo[0],0,undo[1]);save();put("ex",undo[1].id,undo[1])}undo=null;render()}$("sp-toast").classList.remove("on")});
 const toast=t=>{$("sp-toast").firstElementChild.textContent=t;$("sp-toast").classList.add("on");clearTimeout(ut);ut=setTimeout(()=>$("sp-toast").classList.remove("on"),6000)};
-$("sp-res").addEventListener("click",e=>{const b=e.target.closest(".paid");if(!b)return;const s={id:"s"+Date.now().toString(36),from:b.dataset.f,to:b.dataset.t,amt:+b.dataset.v,ts:Date.now()};st.push(s);store.set("bkk-settled-v1",st);undo=["st",s.id];render();toast(`${MN[s.from][1]} → ${MN[s.to][1]} を完了にしました`)});
-$("sp-hist").addEventListener("click",e=>{const b=e.target.closest(".undo2");if(!b)return;const i=st.findIndex(s=>s.id===b.dataset.id);if(i<0)return;undo=["unst",i,st[i]];st.splice(i,1);store.set("bkk-settled-v1",st);render();toast("支払い済みを取り消しました")});
+$("sp-res").addEventListener("click",e=>{const b=e.target.closest(".paid");if(!b)return;const s={id:"s"+Date.now().toString(36),from:b.dataset.f,to:b.dataset.t,amt:+b.dataset.v,ts:Date.now()};st.push(s);store.set("bkk-settled-v1",st);put("st",s.id,s);undo=["st",s.id];render();toast(`${MN[s.from][1]} → ${MN[s.to][1]} を完了にしました`)});
+$("sp-hist").addEventListener("click",e=>{const b=e.target.closest(".undo2");if(!b)return;const i=st.findIndex(s=>s.id===b.dataset.id);if(i<0)return;undo=["unst",i,st[i]];put("st",st[i].id,null);st.splice(i,1);store.set("bkk-settled-v1",st);render();toast("支払い済みを取り消しました")});
 $("sp-copy").addEventListener("click",async()=>{const r=settle();
   const t=["【バンコク割り勘】",`合計 ${fmt(ex.reduce((s,e)=>s+yen(e),0))}円（${ex.length}件・1人あたり ${fmt(ex.reduce((s,e)=>s+yen(e),0)/3)}円）`,"","▼精算",...(r.tx.length?r.tx.map(([f,to,v])=>`${MN[f][1]} → ${MN[to][1]}：${fmt(v)}円`):["精算なし"]),...(st.length?["","▼支払い済み",...st.map(s=>`${MN[s.from][1]} → ${MN[s.to][1]}：${fmt(s.amt)}円 ✓`)]:[]),"","▼明細",...ex.map(e=>`・${e.memo||"メモなし"} ${fmt(yen(e))}円（${MN[e.payer][1]}が立替・${e.who.length===3?"3人":e.who.map(w=>MN[w][1]).join("・")}）`)].join("\n");
   try{await navigator.clipboard.writeText(t);$("sp-copy").textContent="コピーしました"}catch(err){$("sp-copy").textContent="コピーできませんでした"}
   setTimeout(()=>$("sp-copy").textContent="精算をLINE用にコピー",2200)});
 render();
-window.bkkSplit={settle,set:v=>{ex=v;render()}};
+window.bkkSplit={settle,set:v=>{ex=v;render()},apply:(nex,nst)=>{ex=nex;st=nst;store.set("bkk-split-v1",ex);store.set("bkk-settled-v1",st);render()}};
 }
 /* nye */
 let nk="all";const NK={all:"すべて",river:"川沿い・船",outdoor:"屋外・ルーフトップ"};
@@ -1048,6 +1052,44 @@ function route(){
   setTimeout(()=>{show(k);c.className="go up";setTimeout(()=>{c.className=""},600)},560);
 }
 
+
+/* sync：3人で共有（Googleスプレッドシート） */
+const SYNC_URL="https://script.google.com/macros/s/AKfycbyymBaz3FK78knHyQjigVzuo5mVfU7-65zp62SOJk_3C0dticVmneY_Tk5yWRpQ5SHG/exec";
+const SYNC_KEY="bkk2026-yama-kazu-ozeki";
+let pend=store.get("bkk-pend-v1",[]),syncing=false,lastSync=0,syncErr=false;
+function put(k,id,v){if(!SYNC_URL.startsWith("https://"))return;pend=pend.filter(o=>!(o.k===k&&o.id===id));pend.push({k,id,v});store.set("bkk-pend-v1",pend);flush()}
+function synStat(){const el=$("syn");if(!el)return;
+  if(!SYNC_URL.startsWith("https://")){el.textContent="";return}
+  el.className="syn "+(syncErr?"err":lastSync?"ok":"");
+  const t=lastSync?new Date(lastSync):null;
+  el.innerHTML=`<i></i>${syncErr?"つながりません。このスマホに保存して、つながったら送ります":lastSync?`3人で共有中（${String(t.getHours()).padStart(2,"0")}:${String(t.getMinutes()).padStart(2,"0")} 更新）`:"共有データを読み込み中…"}${pend.length?`・未送信 ${pend.length}件`:""}`}
+function applyRemote(d){
+  const rex=d.ex||{},rst=d.st||{},rtd=d.todo||{},rfv=d.fav||{};
+  const P=k=>pend.filter(o=>o.k===k);
+  const mrg=(r,k)=>{const m=Object.assign({},r);P(k).forEach(o=>{if(o.v===null)delete m[o.id];else m[o.id]=o.v});return m};
+  const byTs=(a,b)=>(a.ts||parseInt(a.id,36)||0)-(b.ts||parseInt(b.id,36)||0);
+  window.bkkSplit.apply(Object.values(mrg(rex,"ex")).filter(x=>x&&x.payer&&x.who).sort(byTs),Object.values(mrg(rst,"st")).filter(x=>x&&x.from&&x.to).sort(byTs));
+  window.bkkTodo.apply(mrg(rtd,"todo"));
+  window.bkkFav.apply(mrg(rfv,"fav"));
+}
+async function flush(){
+  if(syncing||!SYNC_URL.startsWith("https://"))return;syncing=true;
+  try{
+    let r;
+    if(pend.length){const ops=pend.slice(0,50);
+      r=await (await fetch(SYNC_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({key:SYNC_KEY,ops})})).json();
+      if(r&&r.ok){pend=pend.filter(o=>!ops.includes(o));store.set("bkk-pend-v1",pend)}
+    }else r=await (await fetch(SYNC_URL+"?t="+Date.now())).json();
+    if(!r||!r.ok)throw new Error("bad");
+    syncErr=false;lastSync=Date.now();applyRemote(r.data||{});
+  }catch(e){syncErr=true}
+  syncing=false;synStat();
+  if(pend.length&&!syncErr)flush();
+}
+synStat();flush();
+setInterval(()=>{if(!document.hidden)flush()},20000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)flush()});
+addEventListener("online",flush);
 addEventListener("hashchange",route);route();
 addEventListener("claude:export",e=>e.detail.setRows("#shops",S.map(s=>({"価格帯":TIER[s.tier][0],"店名":s.n,"雰囲気":VB[s.vibe][0],"名物":s.dish,"価格":s.price,"営業":s.hours,"Google評価":s.r,"お気に入り":fav[s.n]?"♥":"","地図":gm(s)}))));
 }
