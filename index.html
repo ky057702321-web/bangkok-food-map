@@ -530,6 +530,21 @@ section[data-tab].on{display:block}
 .bar .tr i{display:block;height:100%;border-radius:99px;background:var(--acc)}
 .bar em{font-style:normal;font-weight:700;font-variant-numeric:tabular-nums}
 .bar .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.xfer .brk{grid-column:1/-1;border-top:1.5px dashed var(--line);padding-top:10px;font-size:13px}
+.xfer .brk summary{cursor:pointer;list-style:none;display:flex;gap:8px;align-items:center;color:var(--sub);line-height:1.5}
+.xfer .brk summary::-webkit-details-marker{display:none}
+.xfer .brk summary span{flex:none;padding:3px 10px;border-radius:999px;background:var(--ink);color:#fff;font-weight:700;font-size:12px}
+.xfer .brk summary::after{content:"▼";margin-left:auto;font-size:10px;color:var(--ink)}
+.xfer .brk[open] summary::after{content:"▲"}
+.xfer .brk ul{list-style:none;margin:10px 0 0;padding:0}
+.xfer .brk li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--line)}
+.xfer .brk li span{font-weight:700}
+.xfer .brk li small{display:block;font-weight:400;color:var(--sub);font-size:11px}
+.xfer .brk li em{font-style:normal;font-weight:700;white-space:nowrap}
+.xfer .brk li em.neg{color:var(--ok)}
+.xfer .brk li.sum{border-bottom:0}
+.xfer .brk li.sum em{color:var(--acc);font-size:15px}
+.xfer .brk p{margin:8px 0 0;color:var(--sub);font-size:12px;line-height:1.6}
 .xfer .paid{min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--ink);background:#fff;font-weight:700;font-size:13px;cursor:pointer}
 .xfer .paid:active{background:var(--ok);color:#fff;border-color:var(--ok)}
 .hist li{grid-template-columns:auto minmax(0,1fr) auto auto}
@@ -880,10 +895,25 @@ const pick=(id,sel,multi)=>$(id).innerHTML=M.map(([k,n])=>{const on=multi?sel.in
 let popK=null;
 function wsum(){const a=parseFloat($("sp-amt").value),n=who.length,names=who.map(w=>MN[w][1]).join("・");
   $("sp-wsum").innerHTML=`${n===3?"<b>全員（3人）</b>":`<b>${esc(names)}</b>の${n}人`}で割る`+(a>0?`　→　1人 <b>${fmt(a/n)}円</b>`:"")}
+function alloc(e){const y=Math.round(yen(e)),n=e.who.length,s=Math.floor(y/n);let rem=y-s*n;const o={};const ord=e.who.includes(e.payer)?[e.payer,...e.who.filter(w=>w!==e.payer)]:e.who;ord.forEach(w=>{o[w]=s+(rem>0?1:0);if(rem>0)rem--});return o}
+function brk(f,t,v,r){
+  const L=[],pay=new Set();
+  ex.forEach(e=>{const a=alloc(e);
+    if(e.payer!==f&&a[f]){L.push([`${esc(e.memo||"（メモなし）")}<small>${MN[e.payer][1]}が立て替え</small>`,a[f]]);pay.add(e.payer)}
+    else if(e.payer===f){const o=e.who.filter(w=>w!==f),sum=o.reduce((s,w)=>s+a[w],0);if(sum)L.push([`${esc(e.memo||"（メモなし）")}<small>${o.map(w=>MN[w][1]).join("・")}の分を立て替え</small>`,-sum])}});
+  st.forEach(s=>{const d=new Date(s.ts),ds=`${d.getMonth()+1}/${d.getDate()}`;
+    if(s.from===f)L.push([`支払い済み<small>${MN[s.to][1]}へ・${ds}</small>`,-s.amt]);
+    if(s.to===f)L.push([`受け取り済み<small>${MN[s.from][1]}から・${ds}</small>`,s.amt])});
+  const tot=L.reduce((s,x)=>s+x[1],0),mine=r.tx.filter(x=>x[0]===f).length;
+  const names=ex.filter(e=>e.payer!==f&&e.who.includes(f)).map(e=>e.memo||"メモなし");
+  const sumtxt=[...new Set(names)].slice(0,4).join("・")+(new Set(names).size>4?" など":"");
+  const others=[...pay].filter(p=>p!==t).map(p=>MN[p][1]);
+  return `<details class="brk"><summary><span>何の分？</span>${esc(sumtxt)}</summary><ul>${L.map(([k,y])=>`<li><span>${k}</span><em class="${y<0?"neg":""}">${y<0?"−":"＋"}${fmt(Math.abs(y))}円</em></li>`).join("")}<li class="sum"><span>${MN[f][1]}の払う残り</span><em>${fmt(tot)}円</em></li></ul>${mine>1?`<p>このうち ${fmt(v)}円を${MN[t][1]}に払います。</p>`:""}${others.length?`<p>※${others.join("・")}が立て替えた分も、送金の回数を減らすため${MN[t][1]}にまとめて払う形にしています。</p>`:""}</details>`;
+}
 function render(){
   const r=settle(),tot=ex.reduce((s,e)=>s+yen(e),0);
   $("sp-total").textContent=fmt(tot)+"円";$("sp-count").textContent=`${ex.length}件の合計`;
-  $("sp-res").innerHTML=!ex.length?`<div class="even">まだ記録がありません。下の「立て替えを記録」から追加してください。</div>`:r.tx.length?r.tx.map(([f,t,v])=>`<div class="xfer"><div class="who">${av(f)}${MN[f][1]}</div><div class="arr"><i></i>払う</div><div class="who">${av(t)}${MN[t][1]}</div><div class="amt"><b>${fmt(v)}円</b><button class="paid" type="button" data-f="${f}" data-t="${t}" data-v="${Math.round(v)}">支払い済み ✓</button></div></div>`).join(""):st.length?`<div class="even"><b style="color:var(--ok)">✓ 精算はすべて完了しました</b></div>`:`<div class="even">ちょうど同じ額なので、精算はありません。</div>`;
+  $("sp-res").innerHTML=!ex.length?`<div class="even">まだ記録がありません。下の「立て替えを記録」から追加してください。</div>`:r.tx.length?r.tx.map(([f,t,v])=>`<div class="xfer"><div class="who">${av(f)}${MN[f][1]}</div><div class="arr"><i></i>払う</div><div class="who">${av(t)}${MN[t][1]}</div><div class="amt"><b>${fmt(v)}円</b><button class="paid" type="button" data-f="${f}" data-t="${t}" data-v="${Math.round(v)}">支払い済み ✓</button></div>${brk(f,t,v,r)}</div>`).join(""):st.length?`<div class="even"><b style="color:var(--ok)">✓ 精算はすべて完了しました</b></div>`:`<div class="even">ちょうど同じ額なので、精算はありません。</div>`;
   $("sp-hist").innerHTML=st.length?st.slice().reverse().map(s=>{const d=new Date(s.ts);return `<li><span class="ck">✓</span><span class="m">${MN[s.from][1]} → ${MN[s.to][1]}</span><span class="y">${fmt(s.amt)}円</span><button class="undo2" type="button" data-id="${esc(s.id)}">取り消し</button><span class="s">${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")} 支払い済み</span></li>`}).join(""):`<li style="display:block;color:var(--sub)">まだありません</li>`;
   {const tot=ex.reduce((s,e)=>s+yen(e),0),cat={};ex.forEach(e=>{const k=e.memo||"その他";cat[k]=(cat[k]||0)+yen(e)});
    const cats=Object.entries(cat).sort((a,c)=>c[1]-a[1]),mx=Math.max(1,...cats.map(c=>c[1])),pmx=Math.max(1,...M.map(m=>r.paid[m[0]]));
