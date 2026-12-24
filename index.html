@@ -544,6 +544,8 @@ section[data-tab].on{display:block}
 .xfer .brk li em.neg{color:var(--ok)}
 .xfer .brk li.sum{border-bottom:0}
 .xfer .brk li.sum em{color:var(--acc);font-size:15px}
+.xfer .note2{grid-column:1/-1;margin:0;padding:10px 12px;border-radius:12px;background:#fbe5e1;font-size:12px;line-height:1.7;color:var(--ink)}
+.xfer .note2 b{color:var(--acc)}
 .xfer .brk p{margin:8px 0 0;color:var(--sub);font-size:12px;line-height:1.6}
 .xfer .paid{min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--ink);background:#fff;font-weight:700;font-size:13px;cursor:pointer}
 .xfer .paid:active{background:var(--ok);color:#fff;border-color:var(--ok)}
@@ -908,7 +910,7 @@ function brk(f,t,v,r){
   const names=ex.filter(e=>e.payer!==f&&e.who.includes(f)).map(e=>e.memo||"メモなし");
   const sumtxt=[...new Set(names)].slice(0,4).join("・")+(new Set(names).size>4?" など":"");
   const others=[...pay].filter(p=>p!==t).map(p=>MN[p][1]);
-  return `<details class="brk"><summary><span>何の分？</span>${esc(sumtxt)}</summary><ul>${L.map(([k,y])=>`<li><span>${k}</span><em class="${y<0?"neg":""}">${y<0?"−":"＋"}${fmt(Math.abs(y))}円</em></li>`).join("")}<li class="sum"><span>${MN[f][1]}の払う残り</span><em>${fmt(tot)}円</em></li></ul>${mine>1?`<p>このうち ${fmt(v)}円を${MN[t][1]}に払います。</p>`:""}${others.length?`<p>※${others.join("・")}が立て替えた分も、送金の回数を減らすため${MN[t][1]}にまとめて払う形にしています。</p>`:""}</details>`;
+  return `<details class="brk"><summary><span>何の分？</span>${esc(sumtxt)}</summary><ul>${L.map(([k,y])=>`<li><span>${k}</span><em class="${y<0?"neg":""}">${y<0?"−":"＋"}${fmt(Math.abs(y))}円</em></li>`).join("")}<li class="sum"><span>${MN[f][1]}の払う残り</span><em>${fmt(tot)}円</em></li></ul>${mine>1?`<p>このうち ${fmt(v)}円を${MN[t][1]}に払います。</p>`:""}</details>${others.length?`<p class="note2">※${MN[f][1]}の分の一部は${others.join("・")}が立て替えていますが、<b>払う回数を減らすため</b>、まとめて${MN[t][1]}に払う形にしています。そのぶん${others.join("・")}が${MN[t][1]}に払う額を減らしているので、3人の損得は変わりません。</p>`:""}`;
 }
 function render(){
   const r=settle(),tot=ex.reduce((s,e)=>s+yen(e),0);
