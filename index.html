@@ -332,6 +332,18 @@ section[data-tab].on{display:block}
 .tiers button[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--ink)}
 .spb{display:inline-block;margin-right:6px;padding:2px 8px;border-radius:999px;background:#151515;color:#fff;font-size:11px;font-weight:700;vertical-align:1px}
 .syn{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:12px;font-weight:700;color:#6b4a45}.syn:empty{display:none}.syn i{width:8px;height:8px;border-radius:50%;background:#9a8a86;flex:none}.syn.ok i{background:#22a06b}.syn.err i{background:#ff4f1f}
+.fxarea{font-size:15px;font-weight:700;margin:22px 0 8px;color:var(--ink)}
+.fxlist{padding:4px 18px}
+.fx{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.fx:last-child{border-bottom:0}
+.fx .fxt{flex:1;min-width:0}
+.fx .fxt b{display:block;font-size:15px}
+.fx .fxt span{display:block;font-size:12px;color:var(--sub);margin-top:2px}
+.fx .fxt p{margin:6px 0 0;font-size:13px;line-height:1.6;color:var(--ink)}
+.fx .btn{flex:none;min-height:40px;padding:0 16px;font-size:13px}
+.fxwarn{border:1.5px solid var(--acc)}
+.fxwarn b{color:var(--acc)}
+.fxwarn p{margin:6px 0 0;font-size:13px;line-height:1.6}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:12px 0 2px;scrollbar-width:none}
 .chips button{flex:none;min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:14px}
 .chips button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);font-weight:600}
@@ -594,6 +606,39 @@ section[data-tab].on{display:block}
   <div class="ref" id="cv-ref"></div>
   <div class="rt"><label for="cv-rate">レート：1฿＝</label><input id="cv-rate" type="number" inputmode="decimal" step="0.01" value="5"><span>円</span></div>
   <p class="sub" style="margin-top:8px">初期値の5円は、両替やカードの手数料を見込んだ目安です（12/20時点の市場レートは1฿≒4.714円）。変えるとこのスマホに保存されます。</p>
+  <h2 class="h2">両替所マップ</h2>
+  <p class="lead">口コミでレートが良いと評判の両替所を、地域ごとにまとめました。どこもパスポートが必要です。1万円札などの大きいお札・きれいなお札ほどレートが良くなります。年末年始は営業時間が変わることがあります。</p>
+  <div class="card fxwarn"><b>避けたほうがいい所</b><p>バンラックのロビンソン内「Value Plus」…「お札をすり替えられた」「額面でレートを下げられた」という被害の口コミあり。空港内の銀行の両替もレートが低め。</p></div>
+  <h3 class="fxarea">宿の近く・シーロム</h3>
+  <div class="card fxlist">
+    <div class="fx"><div class="fxt"><b>SuperRich @Silom Plaza</b><span>★4.7（636件）・9:00–20:00（日曜は18:00まで）</span><p>宿から一番行きやすい。「バンコクで一番の両替所」「銀行みたいにきちんとしている」と好評</p></div><a class="btn line" href="https://www.google.com/maps/search/?api=1&query=SuperRich%20%40Silom%20Plaza&query_place_id=ChIJfdDileiZ4jARIrnxWlR779o" target="_blank" rel="noopener">地図</a></div>
+    <div class="fx"><div class="fxt"><b>SuperRich @Baan Silom</b><span>★4.7（117件）・9:00–20:00（日曜は11:00から）</span><p>シーロム通りとチャルンクルン通りの近く。バンラックへ行く前に。14〜15時は休憩のことあり</p></div><a class="btn line" href="https://www.google.com/maps/search/?api=1&query=SuperRich%20%40Baan%20Silom&query_place_id=ChIJiUZQKXiZ4jARBD9-71GFPVw" target="_blank" rel="noopener">地図</a></div>
+    <div class="fx"><div class="fxt"><b>X-One（スラウォン通り）</b><span>★4.6（318件）・8:30–21:00（土日は20:30まで）</span><p>「近くの両替所よりレートが良い」という口コミ。夜9時までと遅くまで開いている</p></div><a class="btn line" href="https://www.google.com/maps/search/?api=1&query=X-One%EF%BC%88%E3%82%B9%E3%83%A9%E3%82%A6%E3%82%A9%E3%83%B3%E9%80%9A%E3%82%8A%EF%BC%89&query_place_id=ChIJoRY1ZNOY4jARYkGmjhb9GxY" target="_blank" rel="noopener">地図</a></div>
+  </div>
+  <h3 class="fxarea">バンラック・チャルンクルン</h3>
+  <div class="card fxlist">
+    <div class="fx"><div class="fxt"><b>SuperRich @Baan Silom</b><span>★4.7（117件）・9:00–20:00</span><p>バンラックのフードコートから車で5分。この辺りではここが一番安心</p></div><a class="btn line" href="https://www.google.com/maps/search/?api=1&query=SuperRich%20%40Baan%20Silom&query_place_id=ChIJiUZQKXiZ4jARBD9-71GFPVw" target="_blank" rel="noopener">地図</a></div>
+  </div>
+  <h3 class="fxarea">アイコンサイアム（川向こう）</h3>
+  <div class="card fxlist">
+    <div class="fx"><div class="fxt"><b>SuperRich @ICONSIAM（5階）</b><span>★4.6（529件）・10:30〜</span><p>「レートが良く手数料なし」。最近5階に移転。週末は待つことがある</p></div><a class="btn line" href="https://www.google.com/maps/search/?api=1&query=SuperRich%20%40ICONSIAM%EF%BC%885%E9%9A%8E%EF%BC%89" target="_blank" rel="noopener">地図</a></div>
+    <div class="fx"><div class="fxt"><b>SuperRich @ICS（2階）</b><span>★4.5（72件）・11:00–20:00</span><p>アイコンサイアムの向かい。「混んでいなくて早い」という口コミ</p></div><a class="btn line" href="https://www.google.com/maps/search/?api=1&query=SuperRich%20%40ICS%EF%BC%882%E9%9A%8E%EF%BC%89&query_place_id=ChIJncssV2CZ4jAR4Lvr6cNxlH4" target="_blank" rel="noopener">地図</a></div>
+  </div>
+  <h3 class="fxarea">サイアム・ラーチャダムリ（中心部）</h3>
+  <div class="card fxlist">
+    <div class="fx"><div class="fxt"><b>SuperRich グリーン本店（ラーチャダムリ）</b><span>★4.3（857件）・9:00–18:00（土17:00まで・日休）</span><p>まとまった額ならバンコクで一番レートが良いと評判。12/31・1/1は休み</p></div><a class="btn line" href="https://www.google.com/maps/search/?api=1&query=SuperRich%20%E3%82%B0%E3%83%AA%E3%83%BC%E3%83%B3%E6%9C%AC%E5%BA%97%EF%BC%88%E3%83%A9%E3%83%BC%E3%83%81%E3%83%A3%E3%83%80%E3%83%A0%E3%83%AA%EF%BC%89&query_place_id=ChIJz79oncWe4jARPxyEmD0N-gk" target="_blank" rel="noopener">地図</a></div>
+    <div class="fx"><div class="fxt"><b>SuperRich @Ratchadamri（オレンジ）</b><span>★4.8（927件）・毎日 9:00–20:00</span><p>本店のすぐ隣。「空港の両替はぼったくり、ここに来て」という口コミ</p></div><a class="btn line" href="https://www.google.com/maps/search/?api=1&query=SuperRich%20%40Ratchadamri%EF%BC%88%E3%82%AA%E3%83%AC%E3%83%B3%E3%82%B8%EF%BC%89&query_place_id=ChIJn8VBdk2f4jARjIZgLnLedq8" target="_blank" rel="noopener">地図</a></div>
+    <div class="fx"><div class="fxt"><b>Siam Exchange（パヤタイ通り）</b><span>★4.7（565件）・9:30–18:00（土16:00まで・日休）</span><p>「SuperRichよりレートが良い」という声も。手続きが早い</p></div><a class="btn line" href="https://www.google.com/maps/search/?api=1&query=Siam%20Exchange%EF%BC%88%E3%83%91%E3%83%A4%E3%82%BF%E3%82%A4%E9%80%9A%E3%82%8A%EF%BC%89&query_place_id=ChIJFxA-8Nye4jARLBbM3H3bjs8" target="_blank" rel="noopener">地図</a></div>
+  </div>
+  <h3 class="fxarea">スクンビット・アソーク</h3>
+  <div class="card fxlist">
+    <div class="fx"><div class="fxt"><b>SuperRich @MRTスクンビット駅</b><span>★4.5（260件）・毎日 10:30–20:00</span><p>メトロモール内。「アソークで一番レートが良い」「待ち時間が短い」</p></div><a class="btn line" href="https://www.google.com/maps/search/?api=1&query=SuperRich%20%40MRT%E3%82%B9%E3%82%AF%E3%83%B3%E3%83%93%E3%83%83%E3%83%88%E9%A7%85&query_place_id=ChIJv9_iPrOf4jARET9wtW8bonA" target="_blank" rel="noopener">地図</a></div>
+  </div>
+  <h3 class="fxarea">チャイナタウン（ヤワラート）</h3>
+  <div class="card fxlist">
+    <div class="fx"><div class="fxt"><b>ROONGSARP EXCHANGE</b><span>★4.5（20件）・夜8時ごろまで（要確認）</span><p>ヤワラート通り沿い。「バンコクで一番いいレート」「空港よりずっと良い」</p></div><a class="btn line" href="https://www.google.com/maps/search/?api=1&query=ROONGSARP%20EXCHANGE&query_place_id=ChIJryE8UACZ4jARmn3wCDUVXvY" target="_blank" rel="noopener">地図</a></div>
+    <div class="fx"><div class="fxt"><b>SuperRich @Station One Yaowarat</b><span>★4.3（125件）・9:00–18:00</span><p>レートは良いが、14〜15時に休憩で閉まることがあり、対応が遅いという口コミも</p></div><a class="btn line" href="https://www.google.com/maps/search/?api=1&query=SuperRich%20%40Station%20One%20Yaowarat&query_place_id=ChIJG_ilcIuZ4jARRQahSItV5vM" target="_blank" rel="noopener">地図</a></div>
+  </div>
 </section>
 
 <section data-tab="split">
